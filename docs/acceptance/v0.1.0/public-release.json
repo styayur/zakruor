@@ -1,0 +1,31 @@
+{
+  "project": "zakruor",
+  "version": "0.1.0",
+  "codename": "Genesis",
+  "status": "PENDING",
+  "checkedAt": null,
+  "repository": {
+    "url": null,
+    "visibility": null,
+    "defaultBranch": null,
+    "releaseCommit": null
+  },
+  "tag": {
+    "name": "v0.1.0",
+    "annotated": null,
+    "targetCommit": null
+  },
+  "ci": { "workflow": null, "status": "NOT_TESTED", "runUrl": null },
+  "codeql": { "status": "NOT_TESTED", "runUrl": null },
+  "pages": { "url": null, "status": "NOT_TESTED" },
+  "release": {
+    "url": null,
+    "draft": null,
+    "prerelease": null,
+    "assets": []
+  },
+  "redownload": { "status": "NOT_TESTED", "checks": [] },
+  "onlineE2e": { "status": "NOT_TESTED", "baseUrl": null, "tests": 0 },
+  "jointInterchange": { "status": "NOT_TESTED", "artifactSource": "public release assets" },
+  "verdict": "PENDING"
+}

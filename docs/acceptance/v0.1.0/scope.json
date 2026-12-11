@@ -1,0 +1,34 @@
+{
+  "project": "zakruor",
+  "version": "0.1.0",
+  "codename": "Genesis",
+  "implemented": [
+    "raw ICS parsing with UTF-8 validation, CRLF/LF, folding, parameters, components",
+    "byte-exact original restore with SHA-256",
+    "time kinds: date, floating, zoned, utc, numeric offset",
+    "VEVENT, VTIMEZONE, VALARM inspection and unknown preservation",
+    "DAILY/WEEKLY recurrence preview with COUNT, UNTIL, BYDAY, WKST, RDATE, EXDATE, overrides, cancellations",
+    "ICS to jCal and jCal to ICS with verification",
+    "Purqiek Discovery Bundle import with schema validation and reviewed ICS generation",
+    "CLI inspect, validate, convert, roundtrip, import-discovery",
+    "static browser workbench",
+    "lossy and blocked output gated by default"
+  ],
+  "implementedWithLimits": [
+    "recurrence expansion limited to DAILY/WEEKLY; other frequencies preserved with diagnostics",
+    "jCal subset of RFC 7265",
+    "VTIMEZONE rules preserved, not evaluated",
+    "banker-style semantic limits documented in docs/SCOPE.md"
+  ],
+  "notImplemented": [
+    "JSCalendar (RFC 8984)",
+    "CalDAV",
+    "time zone database expansion"
+  ],
+  "outOfScope": [
+    "accounts, OAuth, cloud services",
+    "backend or telemetry",
+    "LLM/OCR extraction"
+  ],
+  "verdict": "PASS with declared limitations"
+}

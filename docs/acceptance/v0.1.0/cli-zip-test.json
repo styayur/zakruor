@@ -1,0 +1,81 @@
+{
+  "format": "ical",
+  "engine": {
+    "name": "zakruor",
+    "version": "0.1.0"
+  },
+  "ok": true,
+  "input": {
+    "sha256": "4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c",
+    "bytes": 716,
+    "lineEnding": "\n"
+  },
+  "calendar": {
+    "version": "2.0",
+    "prodid": "-//Example Corp//Calendar 1.0//EN",
+    "method": "PUBLISH",
+    "counts": {
+      "VCALENDAR": 1,
+      "VTIMEZONE": 1,
+      "STANDARD": 1,
+      "DAYLIGHT": 1,
+      "VEVENT": 1
+    },
+    "unknownComponents": [],
+    "timezones": [
+      {
+        "tzid": "America/New_York",
+        "hasDefinition": true,
+        "observances": 2,
+        "referenced": true
+      }
+    ]
+  },
+  "events": [
+    {
+      "path": "VCALENDAR[0]/VEVENT@line:23",
+      "uid": "basic-1@example.com",
+      "summary": "Planning meeting",
+      "location": "Room 4",
+      "start": {
+        "kind": "zoned",
+        "value": "20240310T090000",
+        "timezone": "America/New_York"
+      },
+      "end": {
+        "kind": "zoned",
+        "value": "20240310T100000",
+        "timezone": "America/New_York"
+      },
+      "endSource": "dtend",
+      "recurring": false,
+      "status": "CONFIRMED",
+      "sequence": 0,
+      "alarms": 0,
+      "unknownProperties": [],
+      "extensionProperties": [],
+      "timezoneRefs": [
+        "America/New_York"
+      ]
+    }
+  ],
+  "diagnostics": [],
+  "capabilities": {
+    "understood": [
+      "iCalendar 2.0 structural parsing (RFC 5545 content lines)",
+      "VEVENT identity, UID, SEQUENCE, STATUS",
+      "DTSTART / DTEND / DURATION time semantics (DATE, FLOATING, ZONED, UTC)",
+      "VTIMEZONE definition presence and TZID references",
+      "VALARM presence",
+      "jCal conversion (RFC 7265 subset)",
+      "DAILY and WEEKLY recurrence expansion within declared limits"
+    ],
+    "preserved": [],
+    "unsupported": [],
+    "notes": [
+      "Preserved data is carried verbatim; it is not proof that a target calendar understands it.",
+      "No UTC instant is inferred for floating or zoned times.",
+      "IANA time zone rules are not embedded; VTIMEZONE definitions are preserved but not expanded across DST."
+    ]
+  }
+}

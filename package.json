@@ -1,0 +1,71 @@
+{
+  "name": "zakruor",
+  "version": "0.1.0",
+  "description": "An auditable, local-first calendar data interoperability engine.",
+  "keywords": [
+    "icalendar",
+    "ics",
+    "jcal",
+    "calendar",
+    "interoperability",
+    "local-first"
+  ],
+  "license": "Apache-2.0",
+  "author": "styayur",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/styayur/zakruor.git"
+  },
+  "homepage": "https://styayur.github.io/zakruor/",
+  "bugs": {
+    "url": "https://github.com/styayur/zakruor/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./schemas/purqiek-discovery-1.schema.json": "./schemas/purqiek-discovery-1.schema.json"
+  },
+  "files": [
+    "dist",
+    "schemas",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "npm run build:sdk && npm run build:cli && npm run build:web",
+    "build:sdk": "tsc -p tsconfig.build.json",
+    "build:cli": "node tools/build-cli.mjs",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:crosscheck": "node tools/crosscheck.mjs",
+    "license-audit": "node tools/license-audit.mjs",
+    "secret-scan": "node tools/secret-scan.mjs",
+    "bench": "node tools/bench.mjs",
+    "e2e": "playwright test",
+    "package:release": "node tools/package-release.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "ical.js": "^2.2.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

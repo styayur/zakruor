@@ -1,0 +1,100 @@
+{
+  "generatedAt": "2026-12-11T16:17:33.997Z",
+  "revision": "working tree before first commit",
+  "gates": [
+    {
+      "gate": "typecheck",
+      "command": "npm run typecheck",
+      "status": "PASS",
+      "detail": "root and web app, 0 errors"
+    },
+    {
+      "gate": "unit-tests",
+      "command": "npm test",
+      "status": "PASS",
+      "detail": "6 files, 86 tests"
+    },
+    {
+      "gate": "python-crosscheck",
+      "command": "npm run test:crosscheck",
+      "status": "PASS",
+      "detail": "12 fixtures, 0 failures, independent icalendar"
+    },
+    {
+      "gate": "build",
+      "command": "npm run build",
+      "status": "PASS",
+      "detail": "SDK, CLI, web"
+    },
+    {
+      "gate": "playwright-e2e",
+      "command": "npm run e2e",
+      "status": "PASS",
+      "detail": "7 Chromium tests"
+    },
+    {
+      "gate": "release-package",
+      "command": "npm run package:release",
+      "status": "PASS",
+      "detail": "ZIP entries verified, forward-slash paths, SHA256SUMS.txt"
+    },
+    {
+      "gate": "sdk-install",
+      "command": "npm install zakruor-sdk-v0.1.0.tgz",
+      "status": "PASS",
+      "detail": "1 event, sha256 4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c"
+    },
+    {
+      "gate": "cli-zip",
+      "command": "Expand-Archive + zakruor.js inspect",
+      "status": "PASS",
+      "detail": "1 event"
+    },
+    {
+      "gate": "license-audit",
+      "command": "npm run license-audit",
+      "status": "FAIL",
+      "detail": "undefined packages"
+    },
+    {
+      "gate": "secret-scan",
+      "command": "node tools/secret-scan.mjs",
+      "status": "PASS",
+      "detail": "93 files"
+    },
+    {
+      "gate": "dependency-audit",
+      "command": "npm audit --audit-level=high",
+      "status": "PASS",
+      "detail": "0 vulnerabilities"
+    },
+    {
+      "gate": "edge-smoke",
+      "command": "Playwright channel=msedge",
+      "status": "NOT_TESTED",
+      "detail": "Microsoft Edge is not installed"
+    },
+    {
+      "gate": "public-ci",
+      "command": "GitHub Actions",
+      "status": "NOT_TESTED",
+      "detail": "Not published yet"
+    },
+    {
+      "gate": "public-pages",
+      "command": "HTTPS fetch",
+      "status": "NOT_TESTED",
+      "detail": "Not published yet"
+    },
+    {
+      "gate": "public-release-assets",
+      "command": "gh release download + SHA-256",
+      "status": "NOT_TESTED",
+      "detail": "Not published yet"
+    }
+  ],
+  "joint": {
+    "file": "joint-interchange.json",
+    "status": "PASS"
+  }
+}

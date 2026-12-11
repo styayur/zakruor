@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-12-11T16:17:16.221Z",
+  "version": "0.1.0",
+  "assets": [
+    {
+      "name": "zakruor-sdk-v0.1.0.tgz",
+      "bytes": 60147
+    },
+    {
+      "name": "zakruor-cli-v0.1.0.zip",
+      "bytes": 139421
+    },
+    {
+      "name": "zakruor-web-v0.1.0.zip",
+      "bytes": 94994
+    }
+  ],
+  "cliEntries": [
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "zakruor.js"
+  ],
+  "webEntries": [
+    "assets/icon-VJuT2xot.svg",
+    "assets/index-CHY6RuZA.js",
+    "assets/index-MxHxLOhm.css",
+    "index.html"
+  ],
+  "checks": [
+    {
+      "name": "cli-contents",
+      "ok": true,
+      "detail": "CHANGELOG.md,LICENSE,README.md,zakruor.js"
+    },
+    {
+      "name": "web-contents",
+      "ok": true,
+      "detail": "4 entries"
+    },
+    {
+      "name": "forward-slash-paths",
+      "ok": true,
+      "detail": "no backslash separators"
+    }
+  ],
+  "verdict": "PASS"
+}

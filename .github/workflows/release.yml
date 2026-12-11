@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Verify version matches the tag
+        run: node tools/check-version.mjs --tag "$GITHUB_REF_NAME"
+
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - run: python -m pip install --disable-pip-version-check icalendar
+      - run: npm run test:crosscheck
+
+      - name: Package release assets
+        run: npm run package:release
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "release/zakruor-sdk-v0.1.0.tgz" \
+            "release/zakruor-cli-v0.1.0.zip" \
+            "release/zakruor-web-v0.1.0.zip" \
+            "release/SHA256SUMS.txt" \
+            --verify-tag \
+            --title "zakruor $GITHUB_REF_NAME — Genesis" \
+            --notes-file CHANGELOG.md

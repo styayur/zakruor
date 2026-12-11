@@ -1,0 +1,249 @@
+{
+  "schema": "purqiek-discovery/1",
+  "generator": {
+    "name": "purqiek",
+    "version": "0.1.0"
+  },
+  "createdAt": "2024-06-01T12:00:00Z",
+  "resources": [
+    {
+      "id": "r_1a2b3c4d",
+      "resourceType": "calendar-file",
+      "detectionMethod": "link",
+      "title": "Example calendar",
+      "sourceUrl": "https://example.com/cal/basic.ics",
+      "sourceKind": "url",
+      "pageUrl": "https://example.com/events",
+      "contentAccess": "parsed",
+      "sha256": "4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c",
+      "size": 716,
+      "coverageId": "c_11111111"
+    },
+    {
+      "id": "r_2b3c4d5e",
+      "resourceType": "structured-event-collection",
+      "detectionMethod": "json-ld",
+      "title": "Conference page",
+      "pageUrl": "https://example.com/conference",
+      "sourceKind": "page",
+      "contentAccess": "parsed",
+      "coverageId": "c_22222222"
+    },
+    {
+      "id": "r_3c4d5e6f",
+      "resourceType": "calendar-feed",
+      "detectionMethod": "webcal-link",
+      "title": "Private subscription",
+      "sourceUrl": "webcal://example.com/private.ics?token=SECRET_TOKEN",
+      "sourceKind": "url",
+      "pageUrl": "https://example.com/private",
+      "contentAccess": "not-read",
+      "sensitiveUrl": true,
+      "coverageId": "c_33333333"
+    }
+  ],
+  "eventCandidates": [
+    {
+      "id": "e_10000001",
+      "resourceId": "r_1a2b3c4d",
+      "uid": "basic-1@example.com",
+      "title": "Planning meeting",
+      "start": {
+        "kind": "date-time",
+        "value": "2024-03-10T09:00:00",
+        "timezone": "America/New_York"
+      },
+      "end": {
+        "kind": "date-time",
+        "value": "2024-03-10T10:00:00",
+        "timezone": "America/New_York"
+      },
+      "timeSemantics": "zoned",
+      "evidenceId": "ev_10000001",
+      "detector": {
+        "name": "ics",
+        "version": "0.1.0"
+      },
+      "status": "confirmed",
+      "warnings": []
+    },
+    {
+      "id": "e_10000002",
+      "resourceId": "r_2b3c4d5e",
+      "title": "Conference day",
+      "start": {
+        "kind": "date-time",
+        "value": "2024-06-01T09:00:00Z"
+      },
+      "end": {
+        "kind": "date-time",
+        "value": "2024-06-01T17:00:00Z"
+      },
+      "timeSemantics": "utc",
+      "evidenceId": "ev_10000002",
+      "detector": {
+        "name": "json-ld",
+        "version": "0.1.0"
+      },
+      "status": "confirmed",
+      "warnings": []
+    },
+    {
+      "id": "e_10000003",
+      "resourceId": "r_2b3c4d5e",
+      "title": "Cancelled workshop",
+      "start": {
+        "kind": "date-time",
+        "value": "2024-06-02T09:00:00Z"
+      },
+      "end": {
+        "kind": "date-time",
+        "value": "2024-06-02T11:00:00Z"
+      },
+      "timeSemantics": "utc",
+      "evidenceId": "ev_10000003",
+      "detector": {
+        "name": "json-ld",
+        "version": "0.1.0"
+      },
+      "status": "cancelled",
+      "warnings": []
+    },
+    {
+      "id": "e_10000004",
+      "resourceId": "r_2b3c4d5e",
+      "title": "Date to be announced",
+      "timeSemantics": "unknown",
+      "evidenceId": "ev_10000004",
+      "detector": {
+        "name": "json-ld",
+        "version": "0.1.0"
+      },
+      "status": "incomplete",
+      "warnings": [
+        "startDate is missing"
+      ]
+    },
+    {
+      "id": "e_10000005",
+      "resourceId": "r_2b3c4d5e",
+      "title": "All hands",
+      "start": {
+        "kind": "date",
+        "value": "2024-06-10"
+      },
+      "timeSemantics": "date",
+      "evidenceId": "ev_10000005",
+      "detector": {
+        "name": "json-ld",
+        "version": "0.1.0"
+      },
+      "status": "confirmed",
+      "warnings": []
+    },
+    {
+      "id": "e_10000006",
+      "resourceId": "r_2b3c4d5e",
+      "title": "Local meetup",
+      "start": {
+        "kind": "date-time",
+        "value": "2024-06-12T18:00:00"
+      },
+      "timeSemantics": "floating",
+      "evidenceId": "ev_10000006",
+      "detector": {
+        "name": "microformats",
+        "version": "0.1.0"
+      },
+      "status": "confirmed",
+      "warnings": []
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev_10000001",
+      "resourceId": "r_1a2b3c4d",
+      "candidateId": "e_10000001",
+      "sourceKind": "link",
+      "pageUrl": "https://example.com/events",
+      "selector": "a[href$='.ics']"
+    },
+    {
+      "id": "ev_10000002",
+      "resourceId": "r_2b3c4d5e",
+      "candidateId": "e_10000002",
+      "sourceKind": "json-ld",
+      "pageUrl": "https://example.com/conference",
+      "jsonPath": "$.@graph[0]"
+    },
+    {
+      "id": "ev_10000003",
+      "resourceId": "r_2b3c4d5e",
+      "candidateId": "e_10000003",
+      "sourceKind": "json-ld",
+      "pageUrl": "https://example.com/conference",
+      "jsonPath": "$.@graph[1]"
+    },
+    {
+      "id": "ev_10000004",
+      "resourceId": "r_2b3c4d5e",
+      "candidateId": "e_10000004",
+      "sourceKind": "json-ld",
+      "pageUrl": "https://example.com/conference",
+      "jsonPath": "$.@graph[2]"
+    },
+    {
+      "id": "ev_10000005",
+      "resourceId": "r_2b3c4d5e",
+      "candidateId": "e_10000005",
+      "sourceKind": "json-ld",
+      "pageUrl": "https://example.com/conference",
+      "jsonPath": "$.@graph[3]"
+    },
+    {
+      "id": "ev_10000006",
+      "resourceId": "r_2b3c4d5e",
+      "candidateId": "e_10000006",
+      "sourceKind": "microformats",
+      "pageUrl": "https://example.com/conference",
+      "selector": ".h-event"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "c_11111111",
+      "resourceId": "r_1a2b3c4d",
+      "scope": "complete",
+      "basis": "Whole ICS file downloaded and parsed."
+    },
+    {
+      "id": "c_22222222",
+      "resourceId": "r_2b3c4d5e",
+      "scope": "complete",
+      "basis": "All JSON-LD script blocks on the scanned page were inspected."
+    },
+    {
+      "id": "c_33333333",
+      "resourceId": "r_3c4d5e6f",
+      "scope": "unknown",
+      "basis": "Link-only resource; content was not fetched."
+    }
+  ],
+  "originals": [
+    {
+      "id": "o_10000001",
+      "resourceId": "r_1a2b3c4d",
+      "contentType": "text/calendar",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "encoding": "base64",
+      "data": "QkVHSU46VkNBTEVOREFSClZFUlNJT046Mi4wClBST0RJRDotLy9FeGFtcGxlIENvcnAvL0NhbGVuZGFyIDEuMC8vRU4KQ0FMU0NBTEU6R1JFR09SSUFOCk1FVEhPRDpQVUJMSVNICkJFR0lOOlZUSU1FWk9ORQpUWklEOkFtZXJpY2EvTmV3X1lvcmsKQkVHSU46U1RBTkRBUkQKRFRTVEFSVDoxOTcwMTEwMVQwMjAwMDAKUlJVTEU6RlJFUT1ZRUFSTFk7QllNT05USD0xMTtCWURBWT0xU1UKVFpPRkZTRVRGUk9NOi0wNDAwClRaT0ZGU0VUVE86LTA1MDAKVFpOQU1FOkVTVApFTkQ6U1RBTkRBUkQKQkVHSU46REFZTElHSFQKRFRTVEFSVDoxOTcwMDMwOFQwMjAwMDAKUlJVTEU6RlJFUT1ZRUFSTFk7QllNT05USD0zO0JZREFZPTJTVQpUWk9GRlNFVEZST006LTA1MDAKVFpPRkZTRVRUTzotMDQwMApUWk5BTUU6RURUCkVORDpEQVlMSUdIVApFTkQ6VlRJTUVaT05FCkJFR0lOOlZFVkVOVApVSUQ6YmFzaWMtMUBleGFtcGxlLmNvbQpEVFNUQU1QOjIwMjQwMTAyVDEwMTUwMFoKRFRTVEFSVDtUWklEPUFtZXJpY2EvTmV3X1lvcms6MjAyNDAzMTBUMDkwMDAwCkRURU5EO1RaSUQ9QW1lcmljYS9OZXdfWW9yazoyMDI0MDMxMFQxMDAwMDAKU1VNTUFSWTpQbGFubmluZyBtZWV0aW5nCkRFU0NSSVBUSU9OOkFnZW5kYTogcm9hZG1hcCBhbmQgYnVkZ2V0LgpMT0NBVElPTjpSb29tIDQKU0VRVUVOQ0U6MApTVEFUVVM6Q09ORklSTUVECkVORDpWRVZFTlQKRU5EOlZDQUxFTkRBUgo=",
+      "size": 716
+    }
+  ],
+  "warnings": [
+    {
+      "code": "RESOURCE_NOT_READ",
+      "message": "One subscription resource was saved as a link only."
+    }
+  ]
+}

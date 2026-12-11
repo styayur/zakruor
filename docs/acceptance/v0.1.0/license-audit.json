@@ -1,0 +1,37 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-11T16:16:39.167Z",
+  "project": {
+    "name": "zakruor",
+    "version": "0.1.0",
+    "license": "Apache-2.0"
+  },
+  "allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BlueOak-1.0.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "Zlib"
+  ],
+  "counts": {
+    "packages": 102,
+    "runtime": 7,
+    "dev": 95
+  },
+  "byLicense": {
+    "MIT": 80,
+    "Apache-2.0": 6,
+    "BSD-3-Clause": 2,
+    "MPL-2.0": 13,
+    "ISC": 1
+  },
+  "disallowed": [],
+  "missing": []
+}

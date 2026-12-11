@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-11T16:17:33.993Z",
+  "surface": "SDK, CLI, and static web workbench; no server, no accounts, no telemetry.",
+  "checks": [
+    {
+      "name": "secret scan",
+      "status": "PASS",
+      "detail": "93 files, 0 findings"
+    },
+    {
+      "name": "license audit",
+      "status": "PASS",
+      "detail": "undefined packages,  disallowed"
+    },
+    {
+      "name": "dependency audit",
+      "status": "PASS",
+      "detail": "npm audit --audit-level=high: 0 vulnerabilities"
+    },
+    {
+      "name": "no backend or remote services",
+      "status": "PASS",
+      "detail": "apps/web is static; E2E asserts no cross-origin requests"
+    },
+    {
+      "name": "raw bytes preserved",
+      "status": "PASS",
+      "detail": "restoreOriginal returns stored bytes; SHA-256 verified in tests"
+    },
+    {
+      "name": "lossy conversion gate",
+      "status": "PASS",
+      "detail": "CLI blocks LOSSY and BLOCKED import output by default; --allow-lossy required"
+    },
+    {
+      "name": "input limits",
+      "status": "PASS",
+      "detail": "parser diagnostics and size/instance limits covered by Vitest"
+    },
+    {
+      "name": "time semantics",
+      "status": "PASS",
+      "detail": "floating/zoned values never turned into implied UTC instants"
+    }
+  ],
+  "notes": [
+    "No extension permissions apply; this project is not a browser extension."
+  ],
+  "verdict": "PASS"
+}
