@@ -1,6 +1,6 @@
 # Zakruor 0.1.0 “Genesis” — Acceptance
 
-Status: local gates PASS; public release verification pending.
+Status: released with declared limitations; public verification PASS.
 
 ## Environment
 
@@ -27,9 +27,12 @@ Status: local gates PASS; public release verification pending.
 | Secret scan | PASS | 93 files, 0 findings |
 | Dependency audit | PASS | `npm audit --audit-level=high`, 0 vulnerabilities |
 | Edge smoke test | NOT_TESTED | Edge not installed |
-| Public CI / CodeQL | NOT_TESTED | Not published yet |
-| Public Pages | NOT_TESTED | Not published yet |
-| Public release asset re-download | NOT_TESTED | Not published yet |
+| Public CI | PASS | run 48823736194 on `f83f355` |
+| Public CodeQL | PASS | run 48823736221 |
+| Public Pages | PASS | https://styayur.github.io/zakruor/ (HTTP 200) |
+| Public release and asset re-download | PASS | `SHA256SUMS.txt` verified; CLI and SDK exercised |
+| Online Playwright E2E | PASS | 7 tests against Pages |
+| Public joint interchange | PASS | public CLI + fresh Purqiek export, 18/18 checks |
 
 ## Observed behavior
 
@@ -78,13 +81,34 @@ Evidence: `joint-interchange.json` and `joint/`.
 
 | File | SHA-256 | Bytes |
 | --- | --- | --- |
-| `zakruor-sdk-v0.1.0.tgz` | `d3b6c7d4ae2a4507679371b070b0618c96404d630366ef937a27d38496678600` | 60147 |
-| `zakruor-cli-v0.1.0.zip` | `608f9e4100f35f0af27ead00344d9afdcc5e293cd57bc8dada100a1b2da2a2ec` | 139421 |
+| `zakruor-sdk-v0.1.0.tgz` | `49e0aaa0e211c85f551d79e143cfa0b3aa2dde26ca3356f11f349e5d2846f39b` | 60133 |
+| `zakruor-cli-v0.1.0.zip` | `2ab85b93bde5874e2f76d41da84e7c724d3531e45e90e30f49e0b335aee8a70e` | 139407 |
 | `zakruor-web-v0.1.0.zip` | `b422d4520fbb2ef58b10da00c3c4ea3a74b26c1732b6fccf40fda775e22c4cab` | 94994 |
 
-ZIPs use fixed timestamps, forward-slash paths, and deflate level 9. The CLI
-and web ZIPs are verified by extraction and entry inspection; the SDK tarball
-is verified by installation into a clean project.
+These are the published asset hashes, verified by re-download against
+`SHA256SUMS.txt`. The Linux-built CLI and SDK archives differ from the
+Windows-local build because text files are checked out with LF line endings;
+the web archive is identical. Each archive is internally verified by
+extraction or installation, and ZIPs use fixed timestamps, forward-slash
+paths, and deflate level 9.
+
+## Public verification
+
+- Repository: https://github.com/styayur/zakruor (public, branch `main`).
+- Annotated tag `v0.1.0` targets `f83f355d9de0bfa782b8f42e82a0657d9bc95dd4`.
+- CI, CodeQL, and the Pages deployment all succeed on that commit.
+- Release https://github.com/styayur/zakruor/releases/tag/v0.1.0 is published,
+  not a draft and not a prerelease.
+- Re-downloaded assets match `SHA256SUMS.txt`. The extracted CLI ran
+  `inspect` on `fixtures/ics/basic.ics` (1 event, SHA-256 `4127a42c…`); the SDK
+  tarball installed in a clean project and returned 1 event with 0
+  diagnostics.
+- Playwright ran 7 tests against the Pages URL with no local server.
+- Joint interchange was repeated using the re-downloaded public CLI and a
+  fresh Purqiek export produced by the tagged revision's E2E harness. Default
+  import exited 3 with no ICS; `--allow-lossy` produced 8 events with 2
+  declared exclusions. Independent Python `icalendar` validation passed 18/18
+  checks. Evidence: `public-joint/`.
 
 ## Performance
 
@@ -107,17 +131,16 @@ operation above the 5 MB input limit. No memory or long-run claim is made.
 ## Limitations and unexecuted checks
 
 - Edge behavior is NOT_TESTED.
-- Public CI, CodeQL, Pages, release assets, and online E2E are NOT_TESTED until
-  publication.
 - Recurrence expansion is limited to DAILY/WEEKLY; other frequencies are
   preserved, not expanded.
 - jCal support is a declared RFC 7265 subset; JSCalendar (RFC 8984) and CalDAV
   are not implemented.
+- The workbench is supported in Chromium; other browsers are not claimed.
 
 ## Verdict
 
-Local acceptance: **PASS with declared limitations**.
+Public release: **RELEASED_WITH_DECLARED_LIMITATIONS**.
 
-Public release: **PENDING** until the repository, CI, Pages, tag, and assets
-are published and re-verified. This document will be updated with the final
-verdict and public URLs after verification.
+All local and public gates above ran in this revision. The release is complete
+and re-verified; Edge behavior and the listed scope limits remain declared
+limitations, not failures.

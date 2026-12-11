@@ -2,30 +2,100 @@
   "project": "zakruor",
   "version": "0.1.0",
   "codename": "Genesis",
-  "status": "PENDING",
-  "checkedAt": null,
+  "status": "VERIFIED",
+  "checkedAt": "2026-12-11T16:32:59.947Z",
   "repository": {
-    "url": null,
-    "visibility": null,
-    "defaultBranch": null,
-    "releaseCommit": null
+    "url": "https://github.com/styayur/zakruor",
+    "visibility": "public",
+    "defaultBranch": "main",
+    "releaseCommit": "f83f355d9de0bfa782b8f42e82a0657d9bc95dd4"
   },
   "tag": {
     "name": "v0.1.0",
-    "annotated": null,
-    "targetCommit": null
+    "annotated": true,
+    "targetCommit": "f83f355d9de0bfa782b8f42e82a0657d9bc95dd4"
   },
-  "ci": { "workflow": null, "status": "NOT_TESTED", "runUrl": null },
-  "codeql": { "status": "NOT_TESTED", "runUrl": null },
-  "pages": { "url": null, "status": "NOT_TESTED" },
+  "ci": {
+    "workflow": "CI",
+    "status": "PASS",
+    "runUrl": "https://github.com/styayur/zakruor/actions/runs/48823736194"
+  },
+  "codeql": {
+    "status": "PASS",
+    "runUrl": "https://github.com/styayur/zakruor/actions/runs/48823736221"
+  },
+  "pages": {
+    "url": "https://styayur.github.io/zakruor/",
+    "status": "PASS",
+    "httpStatus": 200,
+    "deployedCommit": "f83f355d9de0bfa782b8f42e82a0657d9bc95dd4"
+  },
   "release": {
-    "url": null,
-    "draft": null,
-    "prerelease": null,
-    "assets": []
+    "url": "https://github.com/styayur/zakruor/releases/tag/v0.1.0",
+    "draft": false,
+    "prerelease": false,
+    "workflowRunUrl": "https://github.com/styayur/zakruor/actions/runs/48823979673",
+    "assets": [
+      {
+        "name": "zakruor-sdk-v0.1.0.tgz",
+        "bytes": 60133,
+        "sha256": "49e0aaa0e211c85f551d79e143cfa0b3aa2dde26ca3356f11f349e5d2846f39b"
+      },
+      {
+        "name": "zakruor-cli-v0.1.0.zip",
+        "bytes": 139407,
+        "sha256": "2ab85b93bde5874e2f76d41da84e7c724d3531e45e90e30f49e0b335aee8a70e"
+      },
+      {
+        "name": "zakruor-web-v0.1.0.zip",
+        "bytes": 94994,
+        "sha256": "b422d4520fbb2ef58b10da00c3c4ea3a74b26c1732b6fccf40fda775e22c4cab"
+      }
+    ]
   },
-  "redownload": { "status": "NOT_TESTED", "checks": [] },
-  "onlineE2e": { "status": "NOT_TESTED", "baseUrl": null, "tests": 0 },
-  "jointInterchange": { "status": "NOT_TESTED", "artifactSource": "public release assets" },
-  "verdict": "PENDING"
+  "redownload": {
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "sha256sums",
+        "status": "PASS",
+        "detail": "all three assets match the published SHA256SUMS.txt"
+      },
+      {
+        "name": "cli-zip",
+        "status": "PASS",
+        "detail": "extracted and ran inspect: ok, 1 event, SHA-256 4127a42c…"
+      },
+      {
+        "name": "sdk-tarball",
+        "status": "PASS",
+        "detail": "installed in a clean project and imported as ESM: 0.1.0, 1 event, 0 diagnostics"
+      }
+    ],
+    "note": "The Linux-built CLI ZIP and SDK tarball differ from the Windows-local build because text files are checked out with LF; the published bytes are those in SHA256SUMS.txt."
+  },
+  "onlineE2e": {
+    "status": "PASS",
+    "baseUrl": "https://styayur.github.io/zakruor/",
+    "tests": 7
+  },
+  "jointInterchange": {
+    "status": "PASS",
+    "artifactSource": "Fresh Purqiek export from the tagged revision E2E harness, imported with the re-downloaded public Zakruor CLI; independent Python icalendar validation.",
+    "evidence": "public-joint/",
+    "bundleSha256": "345854f071a0bdaa90a48847fe104ad23e2b94b21108cc1b37291b259c789927",
+    "purqiekIcsSha256": "7d3ae97438b39f1e860428b0509786a471d62e0950556d9d283b4627d03a1c00",
+    "zakruorIcsSha256": "5926df7910d95e82c920770ba2e5eaebeb8d6b977002072250b0228e2b1778dc",
+    "checks": "18/18 PASS",
+    "defaultImport": {
+      "exitCode": 3,
+      "icsWritten": false
+    },
+    "allowLossyImport": {
+      "status": "LOSSY",
+      "included": 8,
+      "excluded": 2
+    }
+  },
+  "verdict": "RELEASED_WITH_DECLARED_LIMITATIONS"
 }
