@@ -7,7 +7,7 @@
     "python": "7.3.3"
   },
   "sdkEntrySha256": "ff81e8af31338c69e3706e726ea820c73e8598353b4ab751a354b85552d28cb6",
-  "verdictsSha256": "9a0f482274a06ed69862a433e23637340e6a1a39428ce3a5eeba07807455bbe2",
+  "verdictsSha256": "26d4bdadb45b835039f027a5b146498ada2314cc8244c5ac65a1fc2d19442b64",
   "categories": [
     "ZAKRUOR_RFC_VIOLATION",
     "RFC_EQUIVALENT",
@@ -1848,21 +1848,363 @@
       ],
       "unclassified": 0,
       "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/recurrence-complex.ics",
+      "sourceSha256": "10949b0f2e1789a7b69d70a11ad6dccc28555c703966b3d3d10d2298dd3e3c90",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "2a2e31c1c21c8c8fcecf412ae1244b5c4cc7d42bc48d408e057fd75229e5fb6a",
+      "sdkIcsSha256": "e4afb1460734a8849f31484072024bdd0c96376aaca5609e0f83683d6e593ac7",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1,\"count\":6}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":31,\"count\":4}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":\"2TU\",\"count\":3}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byweekno\":20,\"byday\":\"MO\",\"count\":3}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byyearday\":[1,-1],\"count\":4}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":15,\"count\":3}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "888fdb8c2259942ad09a99761451c64aff46b59b2f2efde6675644b2723d7792"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1,\"count\":6}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":31,\"count\":4}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":\"2TU\",\"count\":3}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byweekno\":20,\"byday\":\"MO\",\"count\":3}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byyearday\":[1,-1],\"count\":4}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":15,\"count\":3}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "888fdb8c2259942ad09a99761451c64aff46b59b2f2efde6675644b2723d7792"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1,\"count\":6}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":31,\"count\":4}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":\"2TU\",\"count\":3}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byweekno\":20,\"byday\":\"MO\",\"count\":3}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byyearday\":[1,-1],\"count\":4}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":15,\"count\":3}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "888fdb8c2259942ad09a99761451c64aff46b59b2f2efde6675644b2723d7792"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1,\"count\":6}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":31,\"count\":4}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"byday\":\"2TU\",\"count\":3}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byweekno\":20,\"byday\":\"MO\",\"count\":3}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byyearday\":[1,-1],\"count\":4}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":15,\"count\":3}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "888fdb8c2259942ad09a99761451c64aff46b59b2f2efde6675644b2723d7792"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"last-weekday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T10:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"MO\", \"TU\", \"WE\", \"TH\", \"FR\"], \"bysetpos\": [-1], \"count\": 6}], [\"summary\", {}, \"text\", \"Last weekday of the month\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"month-end@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T12:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [31], \"count\": 4}], [\"summary\", {}, \"text\", \"Months that have a 31st\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"second-tuesday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-09T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-09T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"2TU\"], \"count\": 3}], [\"exdate\", {}, \"date-time\", \"2024-02-13T10:00:00Z\"], [\"rdate\", {}, \"date-time\", \"2024-02-20T10:00:00Z\"], [\"summary\", {}, \"text\", \"Second Tuesday with one exception\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"iso-week@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-05-13T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-05-13T09:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byweekno\": [20], \"byday\": [\"MO\"], \"count\": 3}], [\"summary\", {}, \"text\", \"Monday of week 20\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"year-boundary@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T00:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T01:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byyearday\": [1, -1], \"count\": 4}], [\"summary\", {}, \"text\", \"First and last day of the year\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"leap-day@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-29T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-29T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"count\": 3}], [\"summary\", {}, \"text\", \"Leap day series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-monthly@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-15T09:30:00\"], [\"dtend\", {}, \"date-time\", \"2024-01-15T10:30:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [15], \"count\": 3}], [\"summary\", {}, \"text\", \"Floating monthly series\"]], []]]]",
+          "sha256": "8bb31b69b5eca33b3ff8ea5e8fb13727eef6acffb04d1e571fd3d36480e6913c"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"last-weekday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T10:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"MO\", \"TU\", \"WE\", \"TH\", \"FR\"], \"bysetpos\": [-1], \"count\": 6}], [\"summary\", {}, \"text\", \"Last weekday of the month\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"month-end@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T12:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [31], \"count\": 4}], [\"summary\", {}, \"text\", \"Months that have a 31st\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"second-tuesday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-09T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-09T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"2TU\"], \"count\": 3}], [\"exdate\", {}, \"date-time\", \"2024-02-13T10:00:00Z\"], [\"rdate\", {}, \"date-time\", \"2024-02-20T10:00:00Z\"], [\"summary\", {}, \"text\", \"Second Tuesday with one exception\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"iso-week@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-05-13T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-05-13T09:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byweekno\": [20], \"byday\": [\"MO\"], \"count\": 3}], [\"summary\", {}, \"text\", \"Monday of week 20\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"year-boundary@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T00:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T01:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byyearday\": [1, -1], \"count\": 4}], [\"summary\", {}, \"text\", \"First and last day of the year\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"leap-day@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-29T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-29T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"count\": 3}], [\"summary\", {}, \"text\", \"Leap day series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-monthly@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-15T09:30:00\"], [\"dtend\", {}, \"date-time\", \"2024-01-15T10:30:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [15], \"count\": 3}], [\"summary\", {}, \"text\", \"Floating monthly series\"]], []]]]",
+          "sha256": "8bb31b69b5eca33b3ff8ea5e8fb13727eef6acffb04d1e571fd3d36480e6913c"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"last-weekday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T10:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"MO\", \"TU\", \"WE\", \"TH\", \"FR\"], \"bysetpos\": [-1], \"count\": 6}], [\"summary\", {}, \"text\", \"Last weekday of the month\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"month-end@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-31T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-31T12:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [31], \"count\": 4}], [\"summary\", {}, \"text\", \"Months that have a 31st\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"second-tuesday@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-09T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-09T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"byday\": [\"2TU\"], \"count\": 3}], [\"exdate\", {}, \"date-time\", \"2024-02-13T10:00:00Z\"], [\"rdate\", {}, \"date-time\", \"2024-02-20T10:00:00Z\"], [\"summary\", {}, \"text\", \"Second Tuesday with one exception\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"iso-week@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-05-13T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-05-13T09:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byweekno\": [20], \"byday\": [\"MO\"], \"count\": 3}], [\"summary\", {}, \"text\", \"Monday of week 20\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"year-boundary@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T00:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T01:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"byyearday\": [1, -1], \"count\": 4}], [\"summary\", {}, \"text\", \"First and last day of the year\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"leap-day@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-29T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-29T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"count\": 3}], [\"summary\", {}, \"text\", \"Leap day series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-monthly@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-15T09:30:00\"], [\"dtend\", {}, \"date-time\", \"2024-01-15T10:30:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [15], \"count\": 3}], [\"summary\", {}, \"text\", \"Floating monthly series\"]], []]]]",
+          "sha256": "8bb31b69b5eca33b3ff8ea5e8fb13727eef6acffb04d1e571fd3d36480e6913c"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":6,\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":4,\"bymonthday\":31}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":3,\"byday\":\"2TU\"}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3,\"byday\":\"MO\",\"byweekno\":20}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":4,\"byyearday\":[1,-1]}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":3,\"bymonthday\":15}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "12274c2b2addec5a8f6d626703e4baa1fff64f6d312529ac51c7dd55d951d7ca"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"last-weekday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T10:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":6,\"byday\":[\"MO\",\"TU\",\"WE\",\"TH\",\"FR\"],\"bysetpos\":-1}],[\"summary\",{},\"text\",\"Last weekday of the month\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"month-end@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-31T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-31T12:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":4,\"bymonthday\":31}],[\"summary\",{},\"text\",\"Months that have a 31st\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"second-tuesday@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-09T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-09T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":3,\"byday\":\"2TU\"}],[\"exdate\",{},\"date-time\",\"2024-02-13T10:00:00Z\"],[\"rdate\",{},\"date-time\",\"2024-02-20T10:00:00Z\"],[\"summary\",{},\"text\",\"Second Tuesday with one exception\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"iso-week@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-05-13T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-05-13T09:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3,\"byday\":\"MO\",\"byweekno\":20}],[\"summary\",{},\"text\",\"Monday of week 20\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"year-boundary@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T00:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T01:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":4,\"byyearday\":[1,-1]}],[\"summary\",{},\"text\",\"First and last day of the year\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"leap-day@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-29T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-29T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"count\":3}],[\"summary\",{},\"text\",\"Leap day series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-monthly@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-15T09:30:00\"],[\"dtend\",{},\"date-time\",\"2024-01-15T10:30:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"count\":3,\"bymonthday\":15}],[\"summary\",{},\"text\",\"Floating monthly series\"]],[]]]]",
+          "sha256": "12274c2b2addec5a8f6d626703e4baa1fff64f6d312529ac51c7dd55d951d7ca"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/4/3/bysetpos",
+          "left": -1,
+          "right": [
+            -1
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/1/1/4/3/bymonthday",
+          "left": 31,
+          "right": [
+            31
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/2/1/4/3/byday",
+          "left": "2TU",
+          "right": [
+            "2TU"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/3/1/4/3/byweekno",
+          "left": 20,
+          "right": [
+            20
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/3/1/4/3/byday",
+          "left": "MO",
+          "right": [
+            "MO"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/6/1/4/3/bymonthday",
+          "left": 15,
+          "right": [
+            15
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/4/3/bysetpos",
+          "left": -1,
+          "right": [
+            -1
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/1/1/4/3/bymonthday",
+          "left": 31,
+          "right": [
+            31
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/2/1/4/3/byday",
+          "left": "2TU",
+          "right": [
+            "2TU"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/3/1/4/3/byweekno",
+          "left": 20,
+          "right": [
+            20
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/3/1/4/3/byday",
+          "left": "MO",
+          "right": [
+            "MO"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/6/1/4/3/bymonthday",
+          "left": 15,
+          "right": [
+            15
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/1/4/3/bysetpos",
+          "left": -1,
+          "right": [
+            -1
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/1/1/4/3/bymonthday",
+          "left": 31,
+          "right": [
+            31
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/2/1/4/3/byday",
+          "left": "2TU",
+          "right": [
+            "2TU"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/3/1/4/3/byweekno",
+          "left": 20,
+          "right": [
+            20
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/3/1/4/3/byday",
+          "left": "MO",
+          "right": [
+            "MO"
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/recurrence-complex.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/6/1/4/3/bymonthday",
+          "left": 15,
+          "right": [
+            15
+          ],
+          "verdict": "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/range-thisandfuture.ics",
+      "sourceSha256": "7aaab8055397e30fe0efc2c1549d667232ca09becf22c0c86bd704158aac44ba",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "6feae8938af4a046485304e6613bcf66dbb8cf57503856b5075c7e81e3c8e6d7",
+      "sdkIcsSha256": "721e65b282d34dbc85edf9971fec0343e49f0bd47c9ce180ed2e84cc3722f8d9",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {\"range\": \"THISANDFUTURE\"}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (tail moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "5ba013f9b55c3003f9e8fed7a5d8f978c086dbfe155ddf2336b49bea5bca579a"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {\"range\": \"THISANDFUTURE\"}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (tail moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "5ba013f9b55c3003f9e8fed7a5d8f978c086dbfe155ddf2336b49bea5bca579a"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-range@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {\"range\": \"THISANDFUTURE\"}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (tail moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "5ba013f9b55c3003f9e8fed7a5d8f978c086dbfe155ddf2336b49bea5bca579a"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-range@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{\"range\":\"THISANDFUTURE\"},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (tail moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "6ce7448b9fb7fe48284a925967533e49e43b1f00ee2813ca60c53aa4258a2bc6"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
     }
   ],
   "totals": {
-    "differences": 92,
+    "differences": 110,
     "unclassified": 0
   },
   "byCategory": {
     "ZAKRUOR_RFC_VIOLATION": 0,
-    "RFC_EQUIVALENT": 57,
+    "RFC_EQUIVALENT": 75,
     "THIRD_PARTY_NONCONFORMING": 23,
     "THIRD_PARTY_INCOMPLETE": 12,
     "UNDETERMINED": 0
   },
   "byVerdict": {
     "RECUR-SINGLE-VALUE-FORM": 24,
+    "RECUR-COMPLEX-SINGLE-VALUE-FORM": 18,
     "TZID-DROPPED-ON-JCAL-READ": 4,
     "BIWEEKLY-ZONED-WALL-TIME-SHIFT": 1,
     "COMPONENT-ORDER": 20,

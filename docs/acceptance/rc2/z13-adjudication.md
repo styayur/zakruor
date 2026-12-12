@@ -1,6 +1,6 @@
 # Z-13 adjudication
 
-Status: **ADJUDICATED** for the RC1 feature surface. 92 raw differences across 12 fixtures and 11 reader pairs, 0 unclassified, 0 `ZAKRUOR_RFC_VIOLATION`, 0 `UNDETERMINED`.
+Status: **ADJUDICATED** for the RC2 feature surface. 110 raw differences across 14 fixtures and 11 reader pairs, 0 unclassified, 0 `ZAKRUOR_RFC_VIOLATION`, 0 `UNDETERMINED`.
 
 The v1.0.0 ledger row Z-13 stays exactly as recorded at RC1. This document is the RC2 resolution and does not rewrite RC1 evidence.
 
@@ -8,7 +8,7 @@ The v1.0.0 ledger row Z-13 stays exactly as recorded at RC1. This document is th
 
 | Item | Value |
 | --- | --- |
-| Fixtures | 12 (`ics/timezone-custom`, `ics/basic`, `ics/utc-floating`, `ics/all-day`, `ics/recurring`, `ics/recurrences-overrides`, `ics/rdate-exdate`, `ics/valarm`, `ics/dst-boundary`, `ics/unicode-folded-defined`, `ics/unknown`, `jcal/typed`) |
+| Fixtures | 14 (`ics/timezone-custom`, `ics/basic`, `ics/utc-floating`, `ics/all-day`, `ics/recurring`, `ics/recurrences-overrides`, `ics/rdate-exdate`, `ics/valarm`, `ics/dst-boundary`, `ics/unicode-folded-defined`, `ics/unknown`, `jcal/typed`, `ics/recurrence-complex`, `ics/range-thisandfuture`) |
 | SDK under test | `dist/index.js` of this branch, SHA-256 recorded in the evidence file |
 | Reader 1 | ical.js 2.2.1 |
 | Reader 2 | Python icalendar 7.3.3, one fresh process per fixture |
@@ -29,7 +29,7 @@ The v1.0.0 ledger row Z-13 stays exactly as recorded at RC1. This document is th
 | Category | Differences |
 | --- | --- |
 | `ZAKRUOR_RFC_VIOLATION` | 0 |
-| `RFC_EQUIVALENT` | 57 |
+| `RFC_EQUIVALENT` | 75 |
 | `THIRD_PARTY_NONCONFORMING` | 23 |
 | `THIRD_PARTY_INCOMPLETE` | 12 |
 | `UNDETERMINED` | 0 |
@@ -37,9 +37,9 @@ The v1.0.0 ledger row Z-13 stays exactly as recorded at RC1. This document is th
 | Pair | Differences |
 | --- | --- |
 | `sdkJcal/javaJcal` | 26 |
-| `sdkJcal/pythonSource` | 16 |
-| `sdkJcal/pythonJcal` | 14 |
-| `icalJsSource/pythonSource` | 14 |
+| `sdkJcal/pythonSource` | 22 |
+| `sdkJcal/pythonJcal` | 20 |
+| `icalJsSource/pythonSource` | 20 |
 | `javaJcal/javaIcs` | 12 |
 | `pythonJcal/pythonRendered` | 4 |
 | `sdkJcal/icalJsSource` | 2 |
@@ -52,12 +52,18 @@ The v1.0.0 ledger row Z-13 stays exactly as recorded at RC1. This document is th
 | --- | --- |
 | `jcal/typed.ics` | 42 |
 | `ics/unicode-folded-defined.ics` | 21 |
+| `ics/recurrence-complex.ics` | 18 |
 | `ics/basic.ics` | 13 |
 | `ics/dst-boundary.ics` | 12 |
 | `ics/timezone-custom.ics` | 4 |
-| the other seven fixtures | 0 |
+| the other eight fixtures | 0 |
 
 Biweekly reported no warnings on either path for any fixture.
+
+## The RC2 fixtures
+
+- `ics/recurrence-complex.ics` exercises MONTHLY and YEARLY rules with BYSETPOS, BYDAY ordinals, BYMONTHDAY, BYWEEKNO, BYYEARDAY, EXDATE, RDATE, a leap-day series and a floating MONTHLY series. Its only differences are the single-valued rule-part form shared by Python icalendar and are classified by `RECUR-COMPLEX-SINGLE-VALUE-FORM`.
+- `ics/range-thisandfuture.ics` exercises a `RECURRENCE-ID;RANGE=THISANDFUTURE` override round-tripping through jCal. It produces zero differences against all three readers.
 
 ## The three symptoms recorded at RC1
 
@@ -72,6 +78,7 @@ Biweekly reported no warnings on either path for any fixture.
 | ID | Category | RFC | Count |
 | --- | --- | --- | --- |
 | `RECUR-SINGLE-VALUE-FORM` | `RFC_EQUIVALENT` | RFC 7265 3.6.10 | 24 |
+| `RECUR-COMPLEX-SINGLE-VALUE-FORM` | `RFC_EQUIVALENT` | RFC 7265 3.6.10 | 18 |
 | `COMPONENT-ORDER` | `RFC_EQUIVALENT` | RFC 7265 3.3 | 20 |
 | `BASE64-ON-TEXT-KEPT-BY-READER` | `THIRD_PARTY_NONCONFORMING` | RFC 7265 3.1 | 6 |
 | `REQUEST-STATUS-ESCAPED-SEMICOLON` | `THIRD_PARTY_NONCONFORMING` | RFC 5545 3.8.8.3, 3.3.11 | 6 |
@@ -95,14 +102,14 @@ The reason text for each verdict is in `tools/z13-verdicts.mjs` and is copied in
 
 ## Why no Zakruor violation was found
 
-- For all 12 fixtures, ical.js parses the SDK jCal and the SDK rendered ICS back to a jCal string that is byte-identical to the SDK's own jCal (`sdkJcal/icalJsJcal` and `icalJsJcal/icalJsRendered` produce zero differences).
+- For all 14 fixtures, ical.js parses the SDK jCal and the SDK rendered ICS back to a jCal string that is byte-identical to the SDK's own jCal (`sdkJcal/icalJsJcal` and `icalJsJcal/icalJsRendered` produce zero differences).
 - Every remaining difference is traced either to a named function in a third-party library or to a representation the RFC explicitly permits.
 - The one case where a reader changes a value rather than a representation is Biweekly's `DTSTART;TZID=America/New_York:20240310T090000`. The fixture's own `VTIMEZONE` puts the DAYLIGHT transition at 02:00 on the second Sunday of March, which is 2024-03-10, so the offset at 09:00 is -04:00 and the instant is 13:00Z. Biweekly writes `2024-03-10T08:00:00` while keeping `tzid=America/New_York`, which is 12:00Z. ical.js and Python icalendar both read 09:00.
 
 ## Limits
 
 - The verdict table was authored by the same engineer who wrote the SDK. Completeness is machine-enforced; independence of judgement is not.
-- The covered surface is the RC1 feature set. MONTHLY, YEARLY, BYSETPOS, `RANGE=THISANDFUTURE`, RDATE PERIOD completeness and full VTIMEZONE/DST handling are not implemented at RC1, so no fixture exercises them. They enter this tool as RC2 features land, and the adjudication must be re-run before any stable interoperability claim.
+- The covered surface is the RC2 feature set: MONTHLY and YEARLY rules with BYSETPOS, ordinal BYDAY, BYMONTHDAY, BYWEEKNO and BYYEARDAY enter through `ics/recurrence-complex.ics`, and `RANGE=THISANDFUTURE` enters through `ics/range-thisandfuture.ics`. RDATE PERIOD completeness is covered by the `jcal/typed.ics` period entries and VTIMEZONE/DST by the existing timezone fixtures. The adjudication must be re-run before any stable interoperability claim.
 - This is not a general RFC conformance certification.
 - The run uses the branch build `dist/index.js`, not an installed package. The RC1 evidence used an installed SDK; a release check must do the same.
 
@@ -120,5 +127,5 @@ The tool needs a JVM (`javac`, `java`) and a Python with `icalendar` importable;
 
 ## Evidence
 
-- `docs/acceptance/rc2/evidence/z13-adjudication.json`, SHA-256 `756389f1101ba3b0d10e53ab7d6a8b1ab0d96080fe09078bdbe2ec41a131dd17`
+- `docs/acceptance/rc2/evidence/z13-adjudication.json`, SHA-256 `9c459a9439674f3da9f5394fff9ce5c4b0bd29b0fc38cb0472c155edffa63e00`
 - The file holds, per fixture: source SHA-256, SDK jCal and rendered ICS SHA-256, the raw JSON of all nine reader results with their SHA-256, the Biweekly warnings, every difference with its JSON pointer and both sides, and the verdict id, category, RFC clause and reason.

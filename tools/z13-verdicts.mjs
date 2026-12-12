@@ -22,6 +22,16 @@ export const VERDICTS = [
       "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form.",
   },
   {
+    id: "RECUR-COMPLEX-SINGLE-VALUE-FORM",
+    fixture: "ics/recurrence-complex.ics",
+    pair: /^(sdkJcal\/pythonSource|icalJsSource\/pythonSource|sdkJcal\/pythonJcal)$/,
+    path: /\/3\/(bysetpos|bymonthday|byday|byweekno)$/,
+    category: "RFC_EQUIVALENT",
+    rfc: "RFC 7265 3.6.10",
+    reason:
+      "RFC 7265 3.6.10 permits a single-valued numeric rule part to be a bare number or a one-element array, and permits a single-valued byday to be a bare string or a one-element array; a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form.",
+  },
+  {
     id: "TZID-DROPPED-ON-JCAL-READ",
     fixture: "ics/timezone-custom.ics",
     pair: /^(sdkJcal\/pythonJcal|pythonJcal\/pythonRendered)$/,

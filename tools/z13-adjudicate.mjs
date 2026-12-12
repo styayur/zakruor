@@ -13,6 +13,7 @@ const FIXTURES = [
   "ics/timezone-custom.ics", "ics/basic.ics", "ics/utc-floating.ics", "ics/all-day.ics",
   "ics/recurring.ics", "ics/recurrences-overrides.ics", "ics/rdate-exdate.ics", "ics/valarm.ics",
   "ics/dst-boundary.ics", "ics/unicode-folded-defined.ics", "ics/unknown.ics", "jcal/typed.ics",
+  "ics/recurrence-complex.ics", "ics/range-thisandfuture.ics",
 ];
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const python = [".venv/Scripts/python.exe", ".venv/bin/python"].find((p) => existsSync(p))

@@ -31,19 +31,19 @@ Verified in this revision by `npm run typecheck`, `npm test` (178 tests, 10 file
 - Bounded raw layer and defensive originals with SHA-256 identity.
 - Honest capability reporting: `PRESERVED` is never described as `UNDERSTOOD`.
 - Time semantics that never coerce floating or zoned values into UTC instants.
-- Z-13 adjudication: 92 raw differences over 12 fixtures are classified with an RFC clause each, with zero Zakruor violations and zero undetermined differences. See [the adjudication](../acceptance/rc2/z13-adjudication.md).
+- Z-13 adjudication: 110 raw differences over 14 fixtures are classified with an RFC clause each, with zero Zakruor violations, zero undetermined differences and zero unclassified differences. See [the adjudication](../acceptance/rc2/z13-adjudication.md).
 
 ## 3. Missing capabilities that RC2 must add
 
-| ID | Capability | Why it is missing today |
-| --- | --- | --- |
-| Z-RC2-01 | MONTHLY expansion | `expandRecurrence` refuses any frequency other than DAILY or WEEKLY. |
-| Z-RC2-02 | YEARLY expansion, including BYYEARDAY, BYWEEKNO, ISO week numbering against WKST and leap years | Same refusal; `parseRruleParts` reports these parts as unsupported. |
-| Z-RC2-03 | BYSETPOS applied after the other BY parts | No position selection exists. |
-| Z-RC2-04 | RDATE PERIOD completeness for both DTSTART/DTEND and DTSTART/DURATION, keeping each period's own duration | Periods are parsed and used for instance ends, but the guarantee is not stated by tests for every form. |
-| Z-RC2-05 | `RANGE=THISANDFUTURE` overrides | `expandRecurrence` returns unavailable when any override carries RANGE. |
-| Z-RC2-06 | VTIMEZONE and DST completeness, including TZNAME reporting and the full observance surface | Observance RRULEs are restricted to a narrow annual shape and TZNAME is not reported. |
-| Z-RC2-07 | Z-13 adjudication extended to the RC2 surface | The current adjudication covers the RC1 feature set only. |
+| ID | Capability | Why it is missing today | Status |
+| --- | --- | --- | --- |
+| Z-RC2-01 | MONTHLY expansion | `expandRecurrence` refuses any frequency other than DAILY or WEEKLY. | DONE |
+| Z-RC2-02 | YEARLY expansion, including BYYEARDAY, BYWEEKNO, ISO week numbering against WKST and leap years | Same refusal; `parseRruleParts` reports these parts as unsupported. | DONE |
+| Z-RC2-03 | BYSETPOS applied after the other BY parts | No position selection exists. | DONE |
+| Z-RC2-04 | RDATE PERIOD completeness for both DTSTART/DTEND and DTSTART/DURATION, keeping each period's own duration | Periods are parsed and used for instance ends, but the guarantee is not stated by tests for every form. | DONE |
+| Z-RC2-05 | `RANGE=THISANDFUTURE` overrides | `expandRecurrence` returns unavailable when any override carries RANGE. | DONE |
+| Z-RC2-06 | VTIMEZONE and DST completeness, including TZNAME reporting and the full observance surface | Observance RRULEs are restricted to a narrow annual shape and TZNAME is not reported. | DONE |
+| Z-RC2-07 | Z-13 adjudication extended to the RC2 surface | The current adjudication covers the RC1 feature set only. | DONE |
 
 ## 4. New RC2 features and their design constraints
 
@@ -97,3 +97,15 @@ No breaking change. `purqiek-discovery/1` stays importable and its meaning is un
 | Type and build | `npm run typecheck`, `npm test`, `npm run build`. |
 | Joint interoperability | A real Purqiek capture imported by the SDK, expanded, exported to ICS and re-read by an independent parser. |
 | Not automatable | Anything requiring a human judgement is recorded as NOT_TESTED rather than assumed. |
+
+## 8. RC2 delivery status
+
+All Phase A items (Z-RC2-01 through Z-RC2-07) are implemented. Gates executed in this revision:
+
+| Gate | Result | Evidence |
+| --- | --- | --- |
+| `npm run typecheck` | PASS (root + web app) | — |
+| `npm test` | PASS, 195 tests, 10 files | — |
+| `npm run build:sdk` | PASS | `dist/index.js` |
+| `npm run test:recurrence` | PASS; every rule in `fixtures/recurrence/rules.json` expanded and diffed instance-by-instance against Python dateutil and ical.js, zero unadjudicated differences | `docs/acceptance/rc2/evidence/recurrence-crosscheck.json` |
+| `node tools/z13-adjudicate.mjs` | PASS; 110 raw differences over 14 fixtures, 0 unclassified | `docs/acceptance/rc2/evidence/z13-adjudication.json` |
