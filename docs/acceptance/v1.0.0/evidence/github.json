@@ -1,0 +1,47 @@
+{
+  "main": "4b10895ca95289784b6633cd8448a2fdc314c038",
+  "pr": {
+    "base": "4b10895ca95289784b6633cd8448a2fdc314c038",
+    "draft": true,
+    "head": "a58efe94039dcf26b36a62afff6528afeceb9b78",
+    "html_url": "https://github.com/styayur/zakruor/pull/2",
+    "state": "open"
+  },
+  "ci": {
+    "conclusion": "success",
+    "head_sha": "a58efe94039dcf26b36a62afff6528afeceb9b78",
+    "html_url": "https://github.com/styayur/zakruor/actions/runs/48954713189",
+    "name": "CI",
+    "status": "completed"
+  },
+  "codeQL": {
+    "conclusion": "success",
+    "head_sha": "a58efe94039dcf26b36a62afff6528afeceb9b78",
+    "html_url": "https://github.com/styayur/zakruor/actions/runs/48954713199",
+    "name": "CodeQL",
+    "status": "completed"
+  },
+  "prAlerts": [],
+  "defaultAlerts": [
+    {
+      "html_url": "https://github.com/styayur/zakruor/security/code-scanning/1",
+      "level": "high",
+      "ref": "refs/heads/main",
+      "rule": "js/file-system-race"
+    }
+  ],
+  "tags": [
+    {
+      "name": "v0.1.0",
+      "sha": "f83f355d9de0bfa782b8f42e82a0657d9bc95dd4"
+    }
+  ],
+  "releases": [
+    {
+      "draft": false,
+      "html_url": "https://github.com/styayur/zakruor/releases/tag/v0.1.0",
+      "prerelease": false,
+      "tag_name": "v0.1.0"
+    }
+  ]
+}

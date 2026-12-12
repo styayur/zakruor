@@ -1,0 +1,79 @@
+From 4b10895ca95289784b6633cd8448a2fdc314c038 to a58efe94039dcf26b36a62afff6528afeceb9b78 before the final evidence commit
+
+M	.gitattributes
+M	.github/workflows/ci.yml
+M	.github/workflows/codeql.yml
+M	.github/workflows/pages.yml
+M	.github/workflows/release.yml
+M	ARCHITECTURE.md
+M	CHANGELOG.md
+M	README.md
+M	SECURITY.md
+M	apps/cli/src/cli.ts
+M	apps/web/src/main.ts
+M	docs/SCOPE.md
+A	docs/acceptance/v1.0.0/defect-ledger.md
+A	docs/engineering/candidate.md
+A	docs/engineering/data-contract.md
+A	docs/engineering/final-stable-audit.md
+A	docs/engineering/jcal.md
+A	docs/engineering/time-semantics.md
+M	e2e/workbench.spec.ts
+A	fixtures/ics/unicode-folded-defined.ics
+M	fixtures/jcal/basic.json
+A	fixtures/jcal/legacy.json
+A	fixtures/jcal/rfc7265-b1.json
+A	fixtures/jcal/typed.ics
+A	fixtures/time/eastern.ics
+M	src/adapters/ical/semantic.ts
+M	src/adapters/jcal/jcal.ts
+A	src/adapters/jcal/json.ts
+A	src/adapters/jcal/properties.ts
+A	src/adapters/jcal/values.ts
+M	src/adapters/purqiek/bundle.ts
+M	src/document/raw.ts
+M	src/domain/model.ts
+M	src/domain/recurrence.ts
+A	src/domain/rrule.ts
+M	src/domain/time.ts
+A	src/domain/zone.ts
+M	src/index.ts
+M	src/interchange/compare.ts
+M	src/interchange/inspect.ts
+M	src/transform/convert.ts
+A	src/validation/components.ts
+M	src/validation/validate.ts
+M	tests/bundle.test.ts
+M	tests/convert.test.ts
+A	tests/integrity.test.ts
+A	tests/jcal.test.ts
+A	tests/recurrence-integrity.test.ts
+A	tests/time-integrity.test.ts
+A	tools/benchmark-integrity.mjs
+A	tools/biweekly-jcal.mjs
+M	tools/crosscheck.mjs
+A	tools/installed-smoke.mjs
+A	tools/jcal-crosscheck.mjs
+A	tools/jcal_crosscheck.py
+A	tools/joint-acceptance.mjs
+A	tools/joint_acceptance.py
+M	tools/joint_crosscheck.py
+M	tools/package-release.mjs
+M	tools/secret-scan.mjs
+A	tools/strict-jcal.mjs
+A	tools/time-crosscheck.mjs
+A	tools/time_crosscheck.py
+M	tools/zip.mjs
+
+a58efe9 Run the Java reader offline from verified jar bytes in a fresh directory
+63c1888 Check emitted jCal with a digest-pinned independent JVM reader
+6fd64aa Resolve DST gap identities and reject unverified recurrence periods
+9f13ec5 Reject orphaned overrides and unsafe offset recurrences and preserve raw reader deltas
+6a368b8 Measure calendar projection time and heap against the original main
+9fd35c2 Check real Chrome downloads against packaged SDK, CLI and independent calendar reader
+d514bab Document candidate migration and check the RFC 7265 component array in the browser
+90be044 Enforce verified projections, loss consent and bounded access in SDK, workbench and CLI
+7da753c Validate RFC 5545 event structure and bound zone-aware recurrence previews
+0b4a181 Implement typed RFC 7265 jCal conversion and cross-check independent readers
+919cdb9 Reuse reviewed workflow isolation from 37c019d00d981339231d79296ed68931ccabd683 on the RC branch
+ff4a2f2 Record remote Genesis baseline, engineering audit and defect ledger

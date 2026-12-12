@@ -1,0 +1,19 @@
+[
+  {
+    "archive": "zakruor-web-v0.1.0.zip",
+    "htmlCsp": [],
+    "localReferences": [
+      "./assets/icon-VJuT2xot.svg",
+      "./assets/index-dFnCFQcr.js",
+      "./assets/index-MxHxLOhm.css"
+    ],
+    "jsFindings": {
+      "assets/index-dFnCFQcr.js": {
+        "dynamicCode": 1,
+        "literalRemoteImport": 0,
+        "fetchCall": 1,
+        "beaconOrSocket": 0
+      }
+    }
+  }
+]

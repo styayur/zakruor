@@ -1,0 +1,92 @@
+{
+  "node": "v24.24.0",
+  "platform": "Windows x64",
+  "environment": {},
+  "checks": [
+    {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "log": "typecheck"
+    },
+    {
+      "command": "npm test",
+      "exit": 0,
+      "log": "unit"
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "log": "build"
+    },
+    {
+      "command": "npm run test:crosscheck",
+      "exit": 0,
+      "log": "crosscheck"
+    },
+    {
+      "command": "node tools/jcal-crosscheck.mjs",
+      "exit": 0,
+      "log": "differential"
+    },
+    {
+      "command": "node tools/time-crosscheck.mjs",
+      "exit": 0,
+      "log": "time"
+    },
+    {
+      "command": "npm run bench",
+      "exit": 0,
+      "log": "bench"
+    },
+    {
+      "command": "npm run license-audit",
+      "exit": 0,
+      "log": "license"
+    },
+    {
+      "command": "npm run secret-scan",
+      "exit": 0,
+      "log": "secrets"
+    },
+    {
+      "command": "npm audit --audit-level=high",
+      "exit": 0,
+      "log": "audit"
+    },
+    {
+      "command": "node tools/check-version.mjs",
+      "exit": 0,
+      "log": "version"
+    },
+    {
+      "command": "npm run e2e -- --output=test-results/rc-workbench3",
+      "exit": 0,
+      "log": "web"
+    },
+    {
+      "command": "npm run package:release -- --candidate",
+      "exit": 0,
+      "log": "package"
+    },
+    {
+      "command": "node tools/benchmark-integrity.mjs",
+      "exit": 0,
+      "log": "integrity"
+    },
+    {
+      "command": "node tools/installed-smoke.mjs release/candidate/zakruor-sdk-v0.1.0.tgz test-results/rc-extracted/zakruor.js",
+      "exit": 0,
+      "evidence": "rc-installed.json"
+    },
+    {
+      "command": "node tools/strict-jcal.mjs --sdk <isolated consumer>/node_modules/zakruor/dist/index.js",
+      "exit": 1,
+      "evidence": "strict-jcal.json"
+    },
+    {
+      "command": "node tools/biweekly-jcal.mjs",
+      "exit": 1,
+      "evidence": "biweekly-jcal.json"
+    }
+  ]
+}

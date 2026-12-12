@@ -1,0 +1,86 @@
+{
+  "ok": true,
+  "generatedAt": "2026-12-12T08:50:14.781Z",
+  "zakruorVersion": "0.1.0",
+  "python": {
+    "executable": ".venv/Scripts/python.exe",
+    "parser": "python-icalendar"
+  },
+  "fixtures": [
+    {
+      "file": "fixtures\\ics\\all-day.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\basic.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\dst-boundary.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\huge-attendee.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\rdate-exdate.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\recurrences-overrides.ics",
+      "events": 3,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\recurring.ics",
+      "events": 2,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\timezone-custom.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\unicode-folded-defined.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\unicode-folded.ics",
+      "events": 1,
+      "differences": [],
+      "rejection": [
+        "TZID_WITHOUT_VTIMEZONE: TZID has no VTIMEZONE in this calendar."
+      ]
+    },
+    {
+      "file": "fixtures\\ics\\unknown.ics",
+      "events": 1,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\utc-floating.ics",
+      "events": 2,
+      "differences": []
+    },
+    {
+      "file": "fixtures\\ics\\valarm.ics",
+      "events": 1,
+      "differences": []
+    }
+  ],
+  "bundle": {
+    "file": "fixtures/bundles/valid-bundle.json",
+    "included": 5,
+    "excluded": 1,
+    "icsSha256": "fd54db8e013b90b8fff4f196aadbc79afc80de8fd1c204585fde3431cd427112",
+    "differences": []
+  }
+}

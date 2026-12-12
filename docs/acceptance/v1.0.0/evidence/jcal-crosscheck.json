@@ -1,0 +1,195 @@
+{
+  "icalJs": "2.2.1",
+  "pythonIcalendar": "7.3.3",
+  "fixtures": [
+    {
+      "fixture": "ics/timezone-custom.ics",
+      "sourceSha256": "3d3a42e26dc35057a6caa9e6994bbc9f90ff47ee64f59b6520d09580f98a71d8",
+      "jcalSha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f",
+      "renderedSha256": "0e326a4ce60369e45e35d235593ef4102f19eb0db5a1e5383f70ce29d24c9a90",
+      "observations": [],
+      "python": {
+        "fixture": "ics/timezone-custom.ics",
+        "observations": [
+          "Python read DTSTART from jCal as floating despite explicit custom TZID.",
+          "Python read DTEND from jCal as floating despite explicit custom TZID."
+        ],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [
+          "3.DTEND",
+          "3.DTSTART"
+        ],
+        "jcalVsSource": [
+          "3.DTEND",
+          "3.DTSTART"
+        ]
+      }
+    },
+    {
+      "fixture": "ics/basic.ics",
+      "sourceSha256": "4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c",
+      "jcalSha256": "8b06519c65294e507894a182d250414d905f2d54163aa0dd20d70fbf0763d5a9",
+      "renderedSha256": "44a154c1d69cd20e7f6eff2897ec7348bb45e6e23db32313fe28756dbd6a9d91",
+      "observations": [],
+      "python": {
+        "fixture": "ics/basic.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/utc-floating.ics",
+      "sourceSha256": "e6e991c134c6439091e79aa31634908765f7f73e256444cbbe9a667712ce2bd1",
+      "jcalSha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7",
+      "renderedSha256": "272f086be012b91170688c05ab02a4ff4a845e7b3d7cb0bbd4f90df03f87d355",
+      "observations": [],
+      "python": {
+        "fixture": "ics/utc-floating.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/all-day.ics",
+      "sourceSha256": "2a0dc71ebdd4d88944c38edea434dcdc7cfc71337b0dd67c9f0e1880ea76b995",
+      "jcalSha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270",
+      "renderedSha256": "c7a0523fff7ef6dd13f8192d5ab9cef9795145b1f55f79e79c327501237c3760",
+      "observations": [],
+      "python": {
+        "fixture": "ics/all-day.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/recurring.ics",
+      "sourceSha256": "a684a606d90cce8d211b41de84411ca01f193d6d026be58744f5261af3260c33",
+      "jcalSha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6",
+      "renderedSha256": "9380c18312de5fa51d3c1ffe9cf3aeb9becb3adc0dafbf7bb9787c3cb92b44f1",
+      "observations": [],
+      "python": {
+        "fixture": "ics/recurring.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/recurrences-overrides.ics",
+      "sourceSha256": "c5366fb35b2fd1b6f75edfc624b053ca19098315d7c8c358f73bac8c2444fa36",
+      "jcalSha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520",
+      "renderedSha256": "8f5bbd1b1ddc545218792e1bf834dda9c4d40a67880f9c8032959a24fc5992b9",
+      "observations": [],
+      "python": {
+        "fixture": "ics/recurrences-overrides.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/rdate-exdate.ics",
+      "sourceSha256": "0464f5c4f48955e38903b5a013e91a723592d4f7eb0cd3b0792f0c4510121159",
+      "jcalSha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6",
+      "renderedSha256": "64a62146bdeb3a96d1d42c77a96ac85f1a41694cf7c5587980561f0cd25b04bd",
+      "observations": [],
+      "python": {
+        "fixture": "ics/rdate-exdate.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/valarm.ics",
+      "sourceSha256": "d2a1912c8062860601b7e343f7905bf15f89d52c7fc6b135bf6130b69114155f",
+      "jcalSha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd",
+      "renderedSha256": "11df0ff0783077fc6b621448c8b2564b1a5f02bf5cd3a86de31117ba5cd6e99a",
+      "observations": [],
+      "python": {
+        "fixture": "ics/valarm.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/dst-boundary.ics",
+      "sourceSha256": "751dd364f08f306df31ac2fb486c403305b406066c6a5debe64a462ddfd4aebc",
+      "jcalSha256": "c1def6c9f2dadaa5058933a4493cbb934e4c1c4f33baa38c815cef07582611e8",
+      "renderedSha256": "e698f7a5c311c602c9d1d552c714a0f293a80674820f918cf0c2a55f8059da53",
+      "observations": [],
+      "python": {
+        "fixture": "ics/dst-boundary.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/unicode-folded-defined.ics",
+      "sourceSha256": "e9dc06a1281bc9ae748d31a02727297f3aec1f550e5307befbb39b4821ecda20",
+      "jcalSha256": "798511bc0d48e322ad0bffc675f351f4ac2069f8a058d3c301335364361e0e19",
+      "renderedSha256": "e9dc06a1281bc9ae748d31a02727297f3aec1f550e5307befbb39b4821ecda20",
+      "observations": [],
+      "python": {
+        "fixture": "ics/unicode-folded-defined.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "ics/unknown.ics",
+      "sourceSha256": "f08ab457d63847ab17c07bdbd593d5af30663fcd6bc30647202da830f6d0353d",
+      "jcalSha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28",
+      "renderedSha256": "cb247326f6c639095c3d7653ec0b8a50281ba411b44d1db12db3023ac7a3f6b2",
+      "observations": [],
+      "python": {
+        "fixture": "ics/unknown.ics",
+        "observations": [],
+        "sourceVsRendered": [],
+        "jcalVsRendered": [],
+        "jcalVsSource": []
+      }
+    },
+    {
+      "fixture": "jcal/typed.ics",
+      "sourceSha256": "49d443a3f7183b5c90f6a6640746eb425074268ea6e4817bfcea3c4926bc8bab",
+      "jcalSha256": "2a5db92bb1579ea6b6ffebdbd87bececadd1e7c3f775cca64e0878fa9dbeb19f",
+      "renderedSha256": "c3296e6c409305ab6348eba7eb4c6635285a858ad12fd4e53caf4b90849adaa2",
+      "observations": [
+        "ical.js kept base64 on TEXT. Applied RFC 7265 section 3.1 to the reference value."
+      ],
+      "python": {
+        "fixture": "jcal/typed.ics",
+        "observations": [
+          "Python preserved base64 on source TEXT.",
+          "Python read only the first of two jCal RESOURCES values."
+        ],
+        "sourceVsRendered": [
+          "1.DESCRIPTION"
+        ],
+        "jcalVsRendered": [
+          "1.RESOURCES"
+        ],
+        "jcalVsSource": [
+          "1.DESCRIPTION",
+          "1.RESOURCES"
+        ]
+      }
+    }
+  ]
+}

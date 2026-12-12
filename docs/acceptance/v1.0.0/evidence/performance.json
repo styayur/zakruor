@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-12-12T08:50:18.118Z",
+  "declaredBaseline": "Interactive local workbench: median conversion under 50 ms for files below 1 MB; no operation may exceed the 5 MB input limit.",
+  "environment": {
+    "node": "v24.24.0",
+    "platform": "win32 10.0.26300 x64",
+    "iterations": 50
+  },
+  "inputs": {
+    "basicBytes": 716,
+    "recurringBytes": 426,
+    "dstBytes": 624,
+    "largeBytes": 208293,
+    "bundleBytes": 7326,
+    "jcalBytes": 3572
+  },
+  "results": [
+    {
+      "label": "inspect basic",
+      "iterations": 50,
+      "minMs": 0.13,
+      "medianMs": 0.294,
+      "p95Ms": 0.774,
+      "maxMs": 0.968
+    },
+    {
+      "label": "inspect recurring (weekly, overrides)",
+      "iterations": 50,
+      "minMs": 0.099,
+      "medianMs": 0.135,
+      "p95Ms": 0.352,
+      "maxMs": 0.589
+    },
+    {
+      "label": "inspect DST boundary",
+      "iterations": 50,
+      "minMs": 0.146,
+      "medianMs": 0.212,
+      "p95Ms": 0.491,
+      "maxMs": 0.808
+    },
+    {
+      "label": "inspect large attendee list",
+      "iterations": 50,
+      "minMs": 11.236,
+      "medianMs": 13.947,
+      "p95Ms": 20.315,
+      "maxMs": 24.475
+    },
+    {
+      "label": "convert ICS→jCal",
+      "iterations": 50,
+      "minMs": 0.617,
+      "medianMs": 0.849,
+      "p95Ms": 1.365,
+      "maxMs": 2.542
+    },
+    {
+      "label": "convert jCal→ICS",
+      "iterations": 50,
+      "minMs": 0.488,
+      "medianMs": 0.606,
+      "p95Ms": 1.004,
+      "maxMs": 1.086
+    },
+    {
+      "label": "convert ICS→ICS copy",
+      "iterations": 50,
+      "minMs": 0.092,
+      "medianMs": 0.128,
+      "p95Ms": 0.236,
+      "maxMs": 0.701
+    },
+    {
+      "label": "restore original",
+      "iterations": 50,
+      "minMs": 0.038,
+      "medianMs": 0.045,
+      "p95Ms": 0.085,
+      "maxMs": 0.101
+    },
+    {
+      "label": "import Discovery Bundle",
+      "iterations": 50,
+      "minMs": 1.04,
+      "medianMs": 1.537,
+      "p95Ms": 2.505,
+      "maxMs": 3.014
+    }
+  ],
+  "memory": {
+    "rssMiB": 198.2,
+    "heapUsedMiB": 65.5
+  }
+}

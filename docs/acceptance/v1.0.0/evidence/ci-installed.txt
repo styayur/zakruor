@@ -1,0 +1,1 @@
+verify	Run node tools/installed-smoke.mjs	2026-12-12T08:54:14.4232254Z {"sdk":"0.1.0","node":"v24.22.3","sdkDigest":"d770a265686e783439b21717969a32b8bc7ff7bdc305b3d5a328ad94b2aeffb7","cliDigest":"26aa198c335c55e9c3647a3ba5b646bd5359a28427d14d55f171e271043c38af","symlink":"PASS","inputDigest":"4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c","ok":true}
