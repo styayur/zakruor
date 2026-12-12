@@ -1,0 +1,142 @@
+{
+  "provenance": "Local RC2 joint acceptance. No public release provenance inferred.",
+  "generatedAt": "2026-12-12T17:51:54.012Z",
+  "sdkVersion": "0.1.0",
+  "bundle": {
+    "path": "E:\\GitHub\\Purqiek\\test-results\\joint\\rc2-bundle.json",
+    "sha256": "ee236e28f39dc80602e1669b1c74788c14486aef62f2d0a4fc5cccb2d7871f8e"
+  },
+  "fixture": {
+    "path": "E:\\GitHub\\Purqiek\\fixtures\\ics\\rc2-complex.ics",
+    "sha256": "5df87ebaafc37d7e061aef7c0eaaf3a55a2e501a0cb03a35581adacd9d05cd6f"
+  },
+  "schema": "purqiek-discovery/1",
+  "references": {
+    "dateutil": "4.0.0",
+    "icalJs": "2.2.1"
+  },
+  "import": {
+    "defaultBlocked": {
+      "status": "BLOCKED",
+      "codes": [
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_UNKNOWN_FIELD",
+        "BUNDLE_CANDIDATE_EXCLUDED",
+        "BUNDLE_LOSSY_BLOCKED"
+      ]
+    },
+    "authorized": {
+      "status": "LOSSY",
+      "eventCount": 2,
+      "included": [
+        "evt_a59da9821b94ade5bbc12bdb09e7086a988f843507c73fbba503102c8d8fcf91",
+        "evt_6eeea08b966c9d979a973ae532440c2d03d4cd90c2cb73d1016c207cb4ccbcd7"
+      ],
+      "excluded": [
+        {
+          "id": "evt_52363d094b9e3d89dcbe7421a22235fcdc9810504ea31e118c778be0eefcd627",
+          "code": "MISSING_START",
+          "reason": "Candidate has no start time."
+        }
+      ],
+      "icsSha256": "e85a6f45f702a2e1879498a645e8aa0fb6105ad1da0640ddde4a834b3abbd0c7"
+    },
+    "resources": {
+      "parsedResource": {
+        "id": "res_c5e60bdbcc1ccda7add8e8d73b8192143843017534f37d30a9eeec4b763b2215",
+        "contentAccess": "parsed",
+        "events": 2
+      },
+      "crossOriginResource": {
+        "id": "res_c18175b8ff66230a7d17ea6124e885e1049cf42c94905faf21b1b91e99f966a3",
+        "contentAccess": "read",
+        "candidateCount": 1,
+        "placeholderOnly": true
+      }
+    }
+  },
+  "expansion": [
+    {
+      "id": "rc2-yearly@joint",
+      "dtstart": "20260316T090000Z",
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYDAY=MO;COUNT=4",
+      "total": 4,
+      "instances": [
+        "20260316T090000Z",
+        "20260323T090000Z",
+        "20260330T090000Z",
+        "20270301T090000Z"
+      ],
+      "readers": {
+        "dateutil": [
+          "20260316T090000Z",
+          "20260323T090000Z",
+          "20260330T090000Z",
+          "20270301T090000Z"
+        ],
+        "icalJs": [
+          "20260316T090000Z",
+          "20260323T090000Z",
+          "20260330T090000Z",
+          "20270301T090000Z"
+        ]
+      },
+      "differences": []
+    },
+    {
+      "id": "rc2-monthly@joint",
+      "dtstart": "20260105T090000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=MO;COUNT=3",
+      "total": 3,
+      "instances": [
+        "20260105T090000Z",
+        "20260112T090000Z",
+        "20260119T090000Z"
+      ],
+      "readers": {
+        "dateutil": [
+          "20260105T090000Z",
+          "20260112T090000Z",
+          "20260119T090000Z"
+        ],
+        "icalJs": [
+          "20260105T090000Z",
+          "20260112T090000Z",
+          "20260119T090000Z"
+        ]
+      },
+      "differences": []
+    }
+  ],
+  "originalBytes": [
+    {
+      "resourceId": "res_c18175b8ff66230a7d17ea6124e885e1049cf42c94905faf21b1b91e99f966a3",
+      "captureKind": "http-response",
+      "sha256": "15fec6ebc81bc0623f6d53e25465ce673b0948b66a4b663e0b246baedea4baf1",
+      "size": 216,
+      "recovery": "EXACT",
+      "matchesFixture": false
+    },
+    {
+      "resourceId": "res_c5e60bdbcc1ccda7add8e8d73b8192143843017534f37d30a9eeec4b763b2215",
+      "captureKind": "http-response",
+      "sha256": "5df87ebaafc37d7e061aef7c0eaaf3a55a2e501a0cb03a35581adacd9d05cd6f",
+      "size": 419,
+      "recovery": "EXACT",
+      "matchesFixture": true
+    }
+  ],
+  "status": "PASS"
+}
