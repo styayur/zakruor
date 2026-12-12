@@ -9,6 +9,12 @@ inventing data.
 
 **v0.1.0 · Genesis** · Apache-2.0 · Web workbench: https://styayur.github.io/zakruor/
 
+## Unreleased candidate
+
+[Candidate guide](docs/engineering/candidate.md) · [Data contract](docs/engineering/data-contract.md) · [Release decision](docs/acceptance/v1.0.0/final-report.md)
+
+This branch contains unreleased changes. The typed jCal representation and validation results have changed. Review the exclusion report and explicitly authorize any lossy conversion. The Genesis instructions below describe the public release.
+
 ## What works in v0.1.0
 
 | Capability | Status |

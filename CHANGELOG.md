@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+Typed jCal, temporal validation and bounded recurrence, byte and loss checks, Bundle graph checks, and CLI atomic writes. See the [candidate migration guide](docs/engineering/candidate.md).
+
 All notable changes to this project are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 

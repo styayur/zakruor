@@ -1,5 +1,7 @@
 # Scope and support matrix — v0.1.0
 
+For the current development branch use the [candidate matrix and migration guide](engineering/candidate.md). This page documents the historical release.
+
 This document is the authoritative statement of what v0.1.0 understands,
 preserves, and does not support. "Preserved" means bytes survive round trips;
 it is not a claim that any other calendar application understands them.

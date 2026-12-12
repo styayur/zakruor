@@ -47,7 +47,9 @@ test("sample ICS: inspect, components, diagnostics, convert and restore", async 
   expect(Array.isArray(jcal)).toBe(true);
   expect(Array.isArray(jcal[0])).toBe(true);
   expect(jcal[0][0]).toBe("vcalendar");
-  expect(jcal[0].slice(2).filter((component: unknown) => Array.isArray(component) && component[0] === "vevent")).toHaveLength(2);
+  expect(jcal[0]).toHaveLength(3);
+  expect(Array.isArray(jcal[0][2])).toBe(true);
+  expect(jcal[0][2].filter((component: unknown) => Array.isArray(component) && component[0] === "vevent")).toHaveLength(2);
 
   const [reportDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Report", exact: true }).click()]);
   expect(reportDownload.suggestedFilename()).toBe("sample-weekly.inspection-report.json");
