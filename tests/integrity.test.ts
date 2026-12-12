@@ -82,6 +82,46 @@ describe("integrity boundaries", () => {
     expect(importDiscoveryBundle(b).diagnostics.some(d => d.code === "BUNDLE_ORIGINAL_INVALID_BASE64")).toBe(true);
   });
 
+  it("never invents a UID for a detached instance or shifts offset recurrence dates", () => {
+    const b = JSON.parse(source);
+    const c = b.eventCandidates[1];
+    b.eventCandidates = [c];
+    b.evidence = [b.evidence[1]];
+    c.recurrenceId = "2024-06-01T08:00:00Z";
+    const orphan = importDiscoveryBundle(b, fixed);
+    expect(orphan.ics).toBeUndefined();
+    expect(orphan.excluded?.[0]?.code).toBe("BUNDLE_UNSAFE_RECURRENCE_ID");
+    delete c.recurrenceId;
+    c.timeSemantics = "offset";
+    c.start = { kind: "date-time", value: "2024-03-31T00:30:00+02:00", offset: "+02:00" };
+    delete c.end;
+    expect(importDiscoveryBundle(b, fixed).ics?.text).toContain("DTSTART:20240330T223000Z");
+    for (const line of ["RRULE:FREQ=MONTHLY;COUNT=3", "RDATE:20240331T223000Z", "EXDATE:20240330T223000Z"]) {
+      c.fields = { icalProperties: [line] };
+      const refused = importDiscoveryBundle(b, fixed);
+      expect(refused.ics).toBeUndefined();
+      expect(refused.excluded?.[0]?.code).toBe("BUNDLE_UNSAFE_FIELDS");
+    }
+  });
+
+  it("checks seeded graph permutations and rejects any missing candidate edge", () => {
+    let seed = 0x72655545;
+    const next = () => seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    for (let i = 0; i < 48; i++) {
+      const b = JSON.parse(source);
+      for (const records of [b.resources, b.eventCandidates, b.coverage, b.evidence]) {
+        records.push(...records.splice(0, next() % records.length));
+      }
+      const projection = importDiscoveryBundle(b, { ...fixed, allowLossy: true });
+      expect(projection.ics?.included.slice().sort()).toEqual(["e_10000001", "e_10000002", "e_10000003", "e_10000005", "e_10000006"]);
+      expect(projection.excluded?.map(e => e.id)).toEqual(["e_10000004"]);
+      const c = b.eventCandidates[next() % b.eventCandidates.length];
+      const key = (next() >>> 16) % 2 === 0 ? "resourceId" : "evidenceId";
+      c[key] = c[key].replace(/[0-9a-f]{8}$/, "deadbeef");
+      expect(importDiscoveryBundle(b, { ...fixed, allowLossy: true }).ics).toBeUndefined();
+    }
+  });
+
   it("rejects deep or duplicate JSON and never echoes untrusted extension metadata", () => {
     expect(importDiscoveryBundle(source.replace('"schema"', '"schema":1,"schema"')).ok).toBe(false);
     expect(importDiscoveryBundle(source.replace('"schema"', '"future":' + "[".repeat(1000) + "]".repeat(1000) + ',"schema"')).ok).toBe(false);

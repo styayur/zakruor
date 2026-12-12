@@ -602,9 +602,17 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       end = result.time;
     }
     const uid = candidate.uid?.trim() ? candidate.uid : candidate.id;
-    const identity = JSON.stringify([uid, candidate.recurrenceId ?? ""]);
-    if (owners.has(uid) && owners.get(uid) !== candidate.resourceId) {
-      exclude("BUNDLE_UID_SCOPE_CONFLICT", "UID is already used by a different calendar.");
+    const recurrence = candidate.recurrenceId === undefined ? undefined : convertBundleTime(
+      { kind: start.time.type, value: candidate.recurrenceId, timezone: zoneId }, candidate.timeSemantics, "recurrenceId",
+    );
+    if (recurrence && (!candidate.uid?.trim() || !recurrence.ok)) {
+      exclude("BUNDLE_UNSAFE_RECURRENCE_ID", "A recurrence instance requires the original UID and a compatible DTSTART.");
+      continue;
+    }
+    const identity = JSON.stringify([uid, recurrence?.time.value ?? ""]);
+    const owner = JSON.stringify([candidate.resourceId, start.time.kind, zoneId]);
+    if (owners.has(uid) && owners.get(uid) !== owner) {
+      exclude("BUNDLE_UID_SCOPE_CONFLICT", "UID has a different calendar or time basis.");
       continue;
     }
     if (seenUids.has(identity)) {
@@ -618,14 +626,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
     ];
     if (end) properties.push(timeProperty("dtend", end));
     if (candidate.title !== undefined) properties.push(["summary", {}, "text", candidate.title]);
-    if (candidate.recurrenceId !== undefined) {
-      const rid = convertBundleTime({ kind: start.time.type, value: candidate.recurrenceId, timezone: zoneId }, candidate.timeSemantics, "recurrenceId");
-      if (!rid.ok) {
-        exclude("BUNDLE_UNSAFE_RECURRENCE_ID", "Recurrence identity conflicts with DTSTART.");
-        continue;
-      }
-      properties.push(timeProperty("recurrence-id", rid.time));
-    }
+    if (recurrence) properties.push(timeProperty("recurrence-id", recurrence.time));
     const fields = candidate.fields ?? {};
     const extra = fields.icalProperties ?? [];
     try {
@@ -634,6 +635,10 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
         if (typeof line !== "string" || /[\r\n]/.test(line) || line.length > 32768) throw new Error();
         const prop = parseContentLine(line);
         if (!prop || !["DURATION", "RRULE", "RDATE", "EXDATE", "ATTENDEE", "ORGANIZER", "LOCATION", "DESCRIPTION", "URL", "STATUS"].includes(prop.name)) throw new Error();
+        // A UTC DTSTART can fall on a different calendar date than the offset wall time.
+        if (start.time.kind === "offset" && ["RRULE", "RDATE", "EXDATE"].includes(prop.name)) {
+          throw new Error("Cannot project an offset recurrence set to UTC.");
+        }
         if (prop.name === "STATUS" && (prop.value !== "TENTATIVE" || candidate.status !== "unknown")) throw new Error();
         properties.push(propertyToJcal({ ...prop, raw: line, line: 1 }));
       }
@@ -648,12 +653,12 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       exclude("BUNDLE_UNSAFE_FIELDS", "Unsupported calendar fields or invalid parameter encoding.");
       continue;
     }
-    if (candidate.warnings.some(w => /invalid|unsupported|unparsed|duplicate|truncated|redacted/.test(w))) {
+    if (candidate.warnings.some(w => /invalid|unsupported|unparsed|duplicate|truncated|redacted|partial-|missing-vtimezone/i.test(w))) {
       exclude("BUNDLE_UNSAFE_CANDIDATE", "The detector reported unsafe or incomplete calendar properties.");
       continue;
     }
     if (zoneId && zone) usedZones.set(zoneId, zone);
-    owners.set(uid, candidate.resourceId);
+    owners.set(uid, owner);
     seenUids.set(identity, candidate.id);
     if (candidate.status === "cancelled") properties.push(["status", {}, "text", "CANCELLED"]);
     else if (candidate.status === "confirmed") properties.push(["status", {}, "text", "CONFIRMED"]);
