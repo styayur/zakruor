@@ -1,0 +1,1886 @@
+{
+  "purpose": "Adjudicate every raw difference between the SDK and three independent readers.",
+  "versions": {
+    "node": "v26.14.0",
+    "zakruor": "0.1.0",
+    "icalJs": "2.2.1",
+    "python": "7.3.3"
+  },
+  "sdkEntrySha256": "ff81e8af31338c69e3706e726ea820c73e8598353b4ab751a354b85552d28cb6",
+  "verdictsSha256": "9a0f482274a06ed69862a433e23637340e6a1a39428ce3a5eeba07807455bbe2",
+  "categories": [
+    "ZAKRUOR_RFC_VIOLATION",
+    "RFC_EQUIVALENT",
+    "THIRD_PARTY_NONCONFORMING",
+    "THIRD_PARTY_INCOMPLETE",
+    "UNDETERMINED"
+  ],
+  "cases": [
+    {
+      "file": "ics/timezone-custom.ics",
+      "sourceSha256": "3d3a42e26dc35057a6caa9e6994bbc9f90ff47ee64f59b6520d09580f98a71d8",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "c1a32a9e1f3d9e7040bc2ab7ab60ac9f09d19ef3e439e15d87194f90e9c651ee",
+      "sdkIcsSha256": "0e326a4ce60369e45e35d235593ef4102f19eb0db5a1e5383f70ce29d24c9a90",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Custom/Office\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-01-01T00:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+09:00\"], [\"tzname\", {}, \"text\", \"OFFICE\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"custom-tz-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-06-01T10:00:00\"], [\"dtend\", {}, \"date-time\", \"2024-06-01T11:00:00\"], [\"summary\", {}, \"text\", \"Office hours\"]], []]]]",
+          "sha256": "21b1c72b25960a786f7221fabf7d28c826478f90d46d12478eced00fb33ff635"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Custom/Office\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-01-01T00:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+09:00\"], [\"tzname\", {}, \"text\", \"OFFICE\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"custom-tz-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Custom/Office\"}, \"date-time\", \"2024-06-01T10:00:00\"], [\"dtend\", {\"tzid\": \"Custom/Office\"}, \"date-time\", \"2024-06-01T11:00:00\"], [\"summary\", {}, \"text\", \"Office hours\"]], []]]]",
+          "sha256": "5f5b4512d8bb32b97adacd5b55c806c4574d1b1af0d7ea4d043ea447cf923622"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Custom/Office\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-01-01T00:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+09:00\"], [\"tzname\", {}, \"text\", \"OFFICE\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"custom-tz-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Custom/Office\"}, \"date-time\", \"2024-06-01T10:00:00\"], [\"dtend\", {\"tzid\": \"Custom/Office\"}, \"date-time\", \"2024-06-01T11:00:00\"], [\"summary\", {}, \"text\", \"Office hours\"]], []]]]",
+          "sha256": "5f5b4512d8bb32b97adacd5b55c806c4574d1b1af0d7ea4d043ea447cf923622"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Custom/Office\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-01-01T00:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+09:00\"],[\"tzname\",{},\"text\",\"OFFICE\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"custom-tz-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T10:00:00\"],[\"dtend\",{\"tzid\":\"Custom/Office\"},\"date-time\",\"2024-06-01T11:00:00\"],[\"summary\",{},\"text\",\"Office hours\"]],[]]]]",
+          "sha256": "2cdb7c95f314ce8d3caece8dac9457b01ab20cba43ff03efae0b8cdf6193a31f"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "ics/timezone-custom.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/1/1/2/1/tzid",
+          "missing": "right",
+          "left": "Custom/Office",
+          "verdict": "TZID-DROPPED-ON-JCAL-READ",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.2.19, 3.3.5; RFC 7265 3.5",
+          "reason": "icalendar.prop.dt.datetime.vDatetime.from_jcal localizes with tzp.localize(dt, params.tzid); for an unresolvable TZID tzp.localize returns dt.replace(tzinfo=None), and Parameters.update_tzid_from then deletes the TZID parameter. A zoned wall time silently becomes floating, which changes its meaning. The same reader keeps TZID on the ICS path, which is why the probe reads jCal first in a fresh process."
+        },
+        {
+          "fixture": "ics/timezone-custom.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/1/1/3/1/tzid",
+          "missing": "right",
+          "left": "Custom/Office",
+          "verdict": "TZID-DROPPED-ON-JCAL-READ",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.2.19, 3.3.5; RFC 7265 3.5",
+          "reason": "icalendar.prop.dt.datetime.vDatetime.from_jcal localizes with tzp.localize(dt, params.tzid); for an unresolvable TZID tzp.localize returns dt.replace(tzinfo=None), and Parameters.update_tzid_from then deletes the TZID parameter. A zoned wall time silently becomes floating, which changes its meaning. The same reader keeps TZID on the ICS path, which is why the probe reads jCal first in a fresh process."
+        },
+        {
+          "fixture": "ics/timezone-custom.ics",
+          "pair": "pythonJcal/pythonRendered",
+          "path": "/2/1/1/2/1/tzid",
+          "missing": "left",
+          "right": "Custom/Office",
+          "verdict": "TZID-DROPPED-ON-JCAL-READ",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.2.19, 3.3.5; RFC 7265 3.5",
+          "reason": "icalendar.prop.dt.datetime.vDatetime.from_jcal localizes with tzp.localize(dt, params.tzid); for an unresolvable TZID tzp.localize returns dt.replace(tzinfo=None), and Parameters.update_tzid_from then deletes the TZID parameter. A zoned wall time silently becomes floating, which changes its meaning. The same reader keeps TZID on the ICS path, which is why the probe reads jCal first in a fresh process."
+        },
+        {
+          "fixture": "ics/timezone-custom.ics",
+          "pair": "pythonJcal/pythonRendered",
+          "path": "/2/1/1/3/1/tzid",
+          "missing": "left",
+          "right": "Custom/Office",
+          "verdict": "TZID-DROPPED-ON-JCAL-READ",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.2.19, 3.3.5; RFC 7265 3.5",
+          "reason": "icalendar.prop.dt.datetime.vDatetime.from_jcal localizes with tzp.localize(dt, params.tzid); for an unresolvable TZID tzp.localize returns dt.replace(tzinfo=None), and Parameters.update_tzid_from then deletes the TZID parameter. A zoned wall time silently becomes floating, which changes its meaning. The same reader keeps TZID on the ICS path, which is why the probe reads jCal first in a fresh process."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/basic.ics",
+      "sourceSha256": "4127a42cf93e28a7a4bf76fd14b460c879c2b772182e60727b91447371b4110c",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "7e1bce14126edd21c02e64b681b4d4d82e7435d282fb8acc117a75d7b5515a0c",
+      "sdkIcsSha256": "44a154c1d69cd20e7f6eff2897ec7348bb45e6e23db32313fe28756dbd6a9d91",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":11,\"byday\":\"1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"2SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T09:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "8b06519c65294e507894a182d250414d905f2d54163aa0dd20d70fbf0763d5a9"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":11,\"byday\":\"1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"2SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T09:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "8b06519c65294e507894a182d250414d905f2d54163aa0dd20d70fbf0763d5a9"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":11,\"byday\":\"1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"2SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T09:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "8b06519c65294e507894a182d250414d905f2d54163aa0dd20d70fbf0763d5a9"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":11,\"byday\":\"1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"2SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T09:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "8b06519c65294e507894a182d250414d905f2d54163aa0dd20d70fbf0763d5a9"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"calscale\", {}, \"text\", \"GREGORIAN\"], [\"method\", {}, \"text\", \"PUBLISH\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"America/New_York\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-11-01T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [11], \"byday\": [\"1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-04:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-05:00\"], [\"tzname\", {}, \"text\", \"EST\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-08T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"2SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-05:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-04:00\"], [\"tzname\", {}, \"text\", \"EDT\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"basic-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T09:00:00\"], [\"dtend\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T10:00:00\"], [\"summary\", {}, \"text\", \"Planning meeting\"], [\"description\", {}, \"text\", \"Agenda: roadmap and budget.\"], [\"location\", {}, \"text\", \"Room 4\"], [\"sequence\", {}, \"integer\", 0], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "2c999842b83607c2ff2a436d8f249276ec9c760d35d97350a99b5c44c8b64856"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"calscale\", {}, \"text\", \"GREGORIAN\"], [\"method\", {}, \"text\", \"PUBLISH\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"America/New_York\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-11-01T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [11], \"byday\": [\"1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-04:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-05:00\"], [\"tzname\", {}, \"text\", \"EST\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-08T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"2SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-05:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-04:00\"], [\"tzname\", {}, \"text\", \"EDT\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"basic-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T09:00:00\"], [\"dtend\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T10:00:00\"], [\"summary\", {}, \"text\", \"Planning meeting\"], [\"description\", {}, \"text\", \"Agenda: roadmap and budget.\"], [\"location\", {}, \"text\", \"Room 4\"], [\"sequence\", {}, \"integer\", 0], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "2c999842b83607c2ff2a436d8f249276ec9c760d35d97350a99b5c44c8b64856"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"calscale\", {}, \"text\", \"GREGORIAN\"], [\"method\", {}, \"text\", \"PUBLISH\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"America/New_York\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-11-01T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [11], \"byday\": [\"1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-04:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-05:00\"], [\"tzname\", {}, \"text\", \"EST\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-08T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"2SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"-05:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"-04:00\"], [\"tzname\", {}, \"text\", \"EDT\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"basic-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T09:00:00\"], [\"dtend\", {\"tzid\": \"America/New_York\"}, \"date-time\", \"2024-03-10T10:00:00\"], [\"summary\", {}, \"text\", \"Planning meeting\"], [\"description\", {}, \"text\", \"Agenda: roadmap and budget.\"], [\"location\", {}, \"text\", \"Room 4\"], [\"sequence\", {}, \"integer\", 0], [\"status\", {}, \"text\", \"CONFIRMED\"]], []]]]",
+          "sha256": "2c999842b83607c2ff2a436d8f249276ec9c760d35d97350a99b5c44c8b64856"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"1SU\",\"bymonth\":11}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"2SU\",\"bymonth\":3}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T08:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "d3201fcb70ca09b2ce9066fb457e60d4cccbd0237883a47ba145ec7d4fb5447e"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"calscale\",{},\"text\",\"GREGORIAN\"],[\"method\",{},\"text\",\"PUBLISH\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"America/New_York\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-11-01T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"1SU\",\"bymonth\":11}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-04:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-05:00\"],[\"tzname\",{},\"text\",\"EST\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-08T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"2SU\",\"bymonth\":3}],[\"tzoffsetfrom\",{},\"utc-offset\",\"-05:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"-04:00\"],[\"tzname\",{},\"text\",\"EDT\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"basic-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T08:00:00\"],[\"dtend\",{\"tzid\":\"America/New_York\"},\"date-time\",\"2024-03-10T10:00:00\"],[\"summary\",{},\"text\",\"Planning meeting\"],[\"description\",{},\"text\",\"Agenda: roadmap and budget.\"],[\"location\",{},\"text\",\"Room 4\"],[\"sequence\",{},\"integer\",0],[\"status\",{},\"text\",\"CONFIRMED\"]],[]]]]",
+          "sha256": "d3201fcb70ca09b2ce9066fb457e60d4cccbd0237883a47ba145ec7d4fb5447e"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 11,
+          "right": [
+            11
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "1SU",
+          "right": [
+            "1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "2SU",
+          "right": [
+            "2SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 11,
+          "right": [
+            11
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "1SU",
+          "right": [
+            "1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "2SU",
+          "right": [
+            "2SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 11,
+          "right": [
+            11
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "1SU",
+          "right": [
+            "1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "2SU",
+          "right": [
+            "2SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/basic.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/2/3",
+          "left": "2024-03-10T09:00:00",
+          "right": "2024-03-10T08:00:00",
+          "verdict": "BIWEEKLY-ZONED-WALL-TIME-SHIFT",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.5",
+          "reason": "DTSTART;TZID=America/New_York:20240310T090000 falls after the 2024-03-10 02:00 DAYLIGHT transition (second Sunday of March) declared by the fixture's own VTIMEZONE, so the offset is -04:00 and the instant is 13:00Z. Biweekly writes 2024-03-10T08:00:00 while keeping tzid America/New_York, i.e. 12:00Z, a different instant. ical.js and Python icalendar both read 09:00. Form #3 of RFC 5545 3.3.5 fixes the value as local time in the named zone."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/utc-floating.ics",
+      "sourceSha256": "e6e991c134c6439091e79aa31634908765f7f73e256444cbbe9a667712ce2bd1",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "4ec92f1f04b89ab8c6caa6dc135652612acd681072dfec07f6c7c5ad61d1edb9",
+      "sdkIcsSha256": "272f086be012b91170688c05ab02a4ff4a845e7b3d7cb0bbd4f90df03f87d355",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"utc-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-01T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-07-01T13:00:00Z\"], [\"summary\", {}, \"text\", \"UTC event\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-02T09:00:00\"], [\"duration\", {}, \"duration\", \"PT45M\"], [\"summary\", {}, \"text\", \"Floating local event\"]], []]]]",
+          "sha256": "a0e9aba397f603f0a873c3e0459114c3c7512912451f40519275710ced7bfc5d"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"utc-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-01T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-07-01T13:00:00Z\"], [\"summary\", {}, \"text\", \"UTC event\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-02T09:00:00\"], [\"duration\", {}, \"duration\", \"PT45M\"], [\"summary\", {}, \"text\", \"Floating local event\"]], []]]]",
+          "sha256": "a0e9aba397f603f0a873c3e0459114c3c7512912451f40519275710ced7bfc5d"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"utc-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-01T12:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-07-01T13:00:00Z\"], [\"summary\", {}, \"text\", \"UTC event\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"floating-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-07-02T09:00:00\"], [\"duration\", {}, \"duration\", \"PT45M\"], [\"summary\", {}, \"text\", \"Floating local event\"]], []]]]",
+          "sha256": "a0e9aba397f603f0a873c3e0459114c3c7512912451f40519275710ced7bfc5d"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"utc-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-01T12:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-07-01T13:00:00Z\"],[\"summary\",{},\"text\",\"UTC event\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"floating-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-07-02T09:00:00\"],[\"duration\",{},\"duration\",\"PT45M\"],[\"summary\",{},\"text\",\"Floating local event\"]],[]]]]",
+          "sha256": "92a340e7b2284b72b781446ddbf334882690b6f91e3bbfe2c3aa76e2e70c28d7"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/all-day.ics",
+      "sourceSha256": "2a0dc71ebdd4d88944c38edea434dcdc7cfc71337b0dd67c9f0e1880ea76b995",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "7c2ff31abc552c772ad9519fbf8a6c941a5e2ecb0be585fdb86c96d54bc68680",
+      "sdkIcsSha256": "c7a0523fff7ef6dd13f8192d5ab9cef9795145b1f55f79e79c327501237c3760",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"all-day-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-05-01\"], [\"dtend\", {}, \"date\", \"2024-05-03\"], [\"summary\", {}, \"text\", \"Labor Day holiday\"]], []]]]",
+          "sha256": "f4ac2d1a61edcfc65c33e0a5635091ab6d16c3d74c58b792e7417a5bf12d230b"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"all-day-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-05-01\"], [\"dtend\", {}, \"date\", \"2024-05-03\"], [\"summary\", {}, \"text\", \"Labor Day holiday\"]], []]]]",
+          "sha256": "f4ac2d1a61edcfc65c33e0a5635091ab6d16c3d74c58b792e7417a5bf12d230b"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"all-day-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-05-01\"], [\"dtend\", {}, \"date\", \"2024-05-03\"], [\"summary\", {}, \"text\", \"Labor Day holiday\"]], []]]]",
+          "sha256": "f4ac2d1a61edcfc65c33e0a5635091ab6d16c3d74c58b792e7417a5bf12d230b"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"all-day-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-05-01\"],[\"dtend\",{},\"date\",\"2024-05-03\"],[\"summary\",{},\"text\",\"Labor Day holiday\"]],[]]]]",
+          "sha256": "948366b67d7e11ed471a5a4741885a2bb4f64e96c79622280eaacf5b9ed28270"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/recurring.ics",
+      "sourceSha256": "a684a606d90cce8d211b41de84411ca01f193d6d026be58744f5261af3260c33",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "f448630102e4b12cdfaf0788acf03e6e170fd0c98b39ce8942fb2b955bdfdfed",
+      "sdkIcsSha256": "9380c18312de5fa51d3c1ffe9cf3aeb9becb3adc0dafbf7bb9787c3cb92b44f1",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"weekly-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 5, \"byday\": [\"WE\", \"FR\"]}], [\"summary\", {}, \"text\", \"Study group\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"daily-until-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-01-01\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"until\": \"2024-01-05\"}], [\"summary\", {}, \"text\", \"Daily checklist\"]], []]]]",
+          "sha256": "13abcfff1c2fcc544521f85eaa76274f0f9dc1580c101785293fff2eb97d5ba7"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"weekly-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 5, \"byday\": [\"WE\", \"FR\"]}], [\"summary\", {}, \"text\", \"Study group\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"daily-until-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-01-01\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"until\": \"2024-01-05\"}], [\"summary\", {}, \"text\", \"Daily checklist\"]], []]]]",
+          "sha256": "13abcfff1c2fcc544521f85eaa76274f0f9dc1580c101785293fff2eb97d5ba7"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"weekly-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T15:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 5, \"byday\": [\"WE\", \"FR\"]}], [\"summary\", {}, \"text\", \"Study group\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"daily-until-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date\", \"2024-01-01\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"until\": \"2024-01-05\"}], [\"summary\", {}, \"text\", \"Daily checklist\"]], []]]]",
+          "sha256": "13abcfff1c2fcc544521f85eaa76274f0f9dc1580c101785293fff2eb97d5ba7"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"weekly-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T15:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":5,\"byday\":[\"WE\",\"FR\"]}],[\"summary\",{},\"text\",\"Study group\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"daily-until-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date\",\"2024-01-01\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"until\":\"2024-01-05\"}],[\"summary\",{},\"text\",\"Daily checklist\"]],[]]]]",
+          "sha256": "0262731fb0333027f2fc5e19cc3f209328dd1cf9e062d60f09011b92c2de44f6"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/recurrences-overrides.ics",
+      "sourceSha256": "c5366fb35b2fd1b6f75edfc624b053ca19098315d7c8c358f73bac8c2444fa36",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "5eddd5148075933c6057651b9022969c00bff301d3bd5bf13c3b5343d06b7214",
+      "sdkIcsSha256": "8f5bbd1b1ddc545218792e1bf834dda9c4d40a67880f9c8032959a24fc5992b9",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-02T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-02T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-02T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T11:00:00Z\"], [\"summary\", {}, \"text\", \"Series (cancelled instance)\"], [\"status\", {}, \"text\", \"CANCELLED\"], [\"sequence\", {}, \"integer\", 2]], []]]]",
+          "sha256": "464679ec696c4e4a9b898247a5c02c01a52b71b9140a4257e7d7aa1ae9b6ab5b"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-02T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-02T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-02T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T11:00:00Z\"], [\"summary\", {}, \"text\", \"Series (cancelled instance)\"], [\"status\", {}, \"text\", \"CANCELLED\"], [\"sequence\", {}, \"integer\", 2]], []]]]",
+          "sha256": "464679ec696c4e4a9b898247a5c02c01a52b71b9140a4257e7d7aa1ae9b6ab5b"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-01T11:00:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 4}], [\"summary\", {}, \"text\", \"Series\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-02T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-02T14:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-02T15:00:00Z\"], [\"summary\", {}, \"text\", \"Series (moved)\"], [\"sequence\", {}, \"integer\", 1], [\"status\", {}, \"text\", \"CONFIRMED\"]], []], [\"vevent\", [[\"uid\", {}, \"text\", \"series-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"recurrence-id\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-01-03T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-01-03T11:00:00Z\"], [\"summary\", {}, \"text\", \"Series (cancelled instance)\"], [\"status\", {}, \"text\", \"CANCELLED\"], [\"sequence\", {}, \"integer\", 2]], []]]]",
+          "sha256": "464679ec696c4e4a9b898247a5c02c01a52b71b9140a4257e7d7aa1ae9b6ab5b"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-01T11:00:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":4}],[\"summary\",{},\"text\",\"Series\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-02T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-02T14:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-02T15:00:00Z\"],[\"summary\",{},\"text\",\"Series (moved)\"],[\"sequence\",{},\"integer\",1],[\"status\",{},\"text\",\"CONFIRMED\"]],[]],[\"vevent\",[[\"uid\",{},\"text\",\"series-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"recurrence-id\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-01-03T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-01-03T11:00:00Z\"],[\"summary\",{},\"text\",\"Series (cancelled instance)\"],[\"status\",{},\"text\",\"CANCELLED\"],[\"sequence\",{},\"integer\",2]],[]]]]",
+          "sha256": "2f6f8705d7ada60fa467b8dfbe5d989750e8f61b1fff377952d3a908f9ce0520"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/rdate-exdate.ics",
+      "sourceSha256": "0464f5c4f48955e38903b5a013e91a723592d4f7eb0cd3b0792f0c4510121159",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "3636d3be3260f92d11c0a4b33f66cf73f2ad43da5bae86afe5bd4894672d302f",
+      "sdkIcsSha256": "64a62146bdeb3a96d1d42c77a96ac85f1a41694cf7c5587980561f0cd25b04bd",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"rdate-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-01T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-01T09:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 6}], [\"rdate\", {}, \"date-time\", \"2024-02-15T09:00:00Z\", \"2024-03-01T09:00:00Z\"], [\"exdate\", {}, \"date-time\", \"2024-02-08T09:00:00Z\"], [\"summary\", {}, \"text\", \"Weekly sync with extra dates\"]], []]]]",
+          "sha256": "e5002c9aa47535ba30cc664559264548059ec751bd0740a841e3bd3538f0cd9b"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"rdate-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-01T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-01T09:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 6}], [\"rdate\", {}, \"date-time\", \"2024-02-15T09:00:00Z\", \"2024-03-01T09:00:00Z\"], [\"exdate\", {}, \"date-time\", \"2024-02-08T09:00:00Z\"], [\"summary\", {}, \"text\", \"Weekly sync with extra dates\"]], []]]]",
+          "sha256": "e5002c9aa47535ba30cc664559264548059ec751bd0740a841e3bd3538f0cd9b"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"rdate-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-02-01T09:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-02-01T09:30:00Z\"], [\"rrule\", {}, \"recur\", {\"freq\": \"WEEKLY\", \"count\": 6}], [\"rdate\", {}, \"date-time\", \"2024-02-15T09:00:00Z\", \"2024-03-01T09:00:00Z\"], [\"exdate\", {}, \"date-time\", \"2024-02-08T09:00:00Z\"], [\"summary\", {}, \"text\", \"Weekly sync with extra dates\"]], []]]]",
+          "sha256": "e5002c9aa47535ba30cc664559264548059ec751bd0740a841e3bd3538f0cd9b"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"rdate-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-02-01T09:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-02-01T09:30:00Z\"],[\"rrule\",{},\"recur\",{\"freq\":\"WEEKLY\",\"count\":6}],[\"rdate\",{},\"date-time\",\"2024-02-15T09:00:00Z\",\"2024-03-01T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-02-08T09:00:00Z\"],[\"summary\",{},\"text\",\"Weekly sync with extra dates\"]],[]]]]",
+          "sha256": "91e48581a95bcfeba1227fcbcbb11dde33db58f34960f7ce1c64dfbfc12c00b6"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/valarm.ics",
+      "sourceSha256": "d2a1912c8062860601b7e343f7905bf15f89d52c7fc6b135bf6130b69114155f",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "bd9b7a87c4f87abd83c2ec8a22c6a37cc7b292d1c1910a6bb91a1ea0ba98c907",
+      "sdkIcsSha256": "11df0ff0783077fc6b621448c8b2564b1a5f02bf5cd3a86de31117ba5cd6e99a",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"alarm-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-06-10T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-06-10T09:00:00Z\"], [\"summary\", {}, \"text\", \"Flight\"]], [[\"valarm\", [[\"action\", {}, \"text\", \"DISPLAY\"], [\"trigger\", {}, \"duration\", \"-PT2H\"], [\"description\", {}, \"text\", \"Check in\"]], []], [\"valarm\", [[\"action\", {}, \"text\", \"AUDIO\"], [\"trigger\", {}, \"duration\", \"-PT30M\"]], []]]]]]",
+          "sha256": "d16d68d7232e05e43f0499a38ecce86624091e0bbf03ac925f8ec85a1ee40b44"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"alarm-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-06-10T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-06-10T09:00:00Z\"], [\"summary\", {}, \"text\", \"Flight\"]], [[\"valarm\", [[\"action\", {}, \"text\", \"DISPLAY\"], [\"trigger\", {}, \"duration\", \"-PT2H\"], [\"description\", {}, \"text\", \"Check in\"]], []], [\"valarm\", [[\"action\", {}, \"text\", \"AUDIO\"], [\"trigger\", {}, \"duration\", \"-PT30M\"]], []]]]]]",
+          "sha256": "d16d68d7232e05e43f0499a38ecce86624091e0bbf03ac925f8ec85a1ee40b44"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"alarm-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-06-10T08:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-06-10T09:00:00Z\"], [\"summary\", {}, \"text\", \"Flight\"]], [[\"valarm\", [[\"action\", {}, \"text\", \"DISPLAY\"], [\"trigger\", {}, \"duration\", \"-PT2H\"], [\"description\", {}, \"text\", \"Check in\"]], []], [\"valarm\", [[\"action\", {}, \"text\", \"AUDIO\"], [\"trigger\", {}, \"duration\", \"-PT30M\"]], []]]]]]",
+          "sha256": "d16d68d7232e05e43f0499a38ecce86624091e0bbf03ac925f8ec85a1ee40b44"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"alarm-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-06-10T08:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-06-10T09:00:00Z\"],[\"summary\",{},\"text\",\"Flight\"]],[[\"valarm\",[[\"action\",{},\"text\",\"DISPLAY\"],[\"trigger\",{},\"duration\",\"-PT2H\"],[\"description\",{},\"text\",\"Check in\"]],[]],[\"valarm\",[[\"action\",{},\"text\",\"AUDIO\"],[\"trigger\",{},\"duration\",\"-PT30M\"]],[]]]]]]",
+          "sha256": "c10064352235d45730fe46a44b70ffd1b14af2dd6b5034879f58872ff5cd27cd"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/dst-boundary.ics",
+      "sourceSha256": "751dd364f08f306df31ac2fb486c403305b406066c6a5debe64a462ddfd4aebc",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "764cf85ba9bba5242dd2498066ad519a39f0dcf9b41f4140ad8e5d61e2add85a",
+      "sdkIcsSha256": "e698f7a5c311c602c9d1d552c714a0f293a80674820f918cf0c2a55f8059da53",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":10,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "c1def6c9f2dadaa5058933a4493cbb934e4c1c4f33baa38c815cef07582611e8"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":10,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "c1def6c9f2dadaa5058933a4493cbb934e4c1c4f33baa38c815cef07582611e8"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":10,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "c1def6c9f2dadaa5058933a4493cbb934e4c1c4f33baa38c815cef07582611e8"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":10,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"bymonth\":3,\"byday\":\"-1SU\"}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "c1def6c9f2dadaa5058933a4493cbb934e4c1c4f33baa38c815cef07582611e8"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Europe/Berlin\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-10-25T03:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [10], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+02:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+01:00\"], [\"tzname\", {}, \"text\", \"CET\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-30T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+01:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+02:00\"], [\"tzname\", {}, \"text\", \"CEST\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"dst-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T09:00:00\"], [\"dtend\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T10:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 10}], [\"summary\", {}, \"text\", \"Daily standup across DST\"]], []]]]",
+          "sha256": "ebe7ad59e1ed349c5a7586ff371a1ab0721a56a39e8eed33a62869f939421c8f"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Europe/Berlin\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-10-25T03:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [10], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+02:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+01:00\"], [\"tzname\", {}, \"text\", \"CET\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-30T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+01:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+02:00\"], [\"tzname\", {}, \"text\", \"CEST\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"dst-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T09:00:00\"], [\"dtend\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T10:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 10}], [\"summary\", {}, \"text\", \"Daily standup across DST\"]], []]]]",
+          "sha256": "ebe7ad59e1ed349c5a7586ff371a1ab0721a56a39e8eed33a62869f939421c8f"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vtimezone\", [[\"tzid\", {}, \"text\", \"Europe/Berlin\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1970-10-25T03:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [10], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+02:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+01:00\"], [\"tzname\", {}, \"text\", \"CET\"]], []], [\"daylight\", [[\"dtstart\", {}, \"date-time\", \"1970-03-30T02:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"YEARLY\", \"bymonth\": [3], \"byday\": [\"-1SU\"]}], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+01:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+02:00\"], [\"tzname\", {}, \"text\", \"CEST\"]], []]]], [\"vevent\", [[\"uid\", {}, \"text\", \"dst-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T09:00:00\"], [\"dtend\", {\"tzid\": \"Europe/Berlin\"}, \"date-time\", \"2024-03-25T10:00:00\"], [\"rrule\", {}, \"recur\", {\"freq\": \"DAILY\", \"count\": 10}], [\"summary\", {}, \"text\", \"Daily standup across DST\"]], []]]]",
+          "sha256": "ebe7ad59e1ed349c5a7586ff371a1ab0721a56a39e8eed33a62869f939421c8f"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"-1SU\",\"bymonth\":10}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"-1SU\",\"bymonth\":3}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "bc17e8e4c6a962dd9dbee8efc249be78d031e637bbf9efa7f0886ca1f0763ea4"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Europe/Berlin\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1970-10-25T03:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"-1SU\",\"bymonth\":10}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+02:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+01:00\"],[\"tzname\",{},\"text\",\"CET\"]],[]],[\"daylight\",[[\"dtstart\",{},\"date-time\",\"1970-03-30T02:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"YEARLY\",\"byday\":\"-1SU\",\"bymonth\":3}],[\"tzoffsetfrom\",{},\"utc-offset\",\"+01:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+02:00\"],[\"tzname\",{},\"text\",\"CEST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"dst-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T09:00:00\"],[\"dtend\",{\"tzid\":\"Europe/Berlin\"},\"date-time\",\"2024-03-25T10:00:00\"],[\"rrule\",{},\"recur\",{\"freq\":\"DAILY\",\"count\":10}],[\"summary\",{},\"text\",\"Daily standup across DST\"]],[]]]]",
+          "sha256": "bc17e8e4c6a962dd9dbee8efc249be78d031e637bbf9efa7f0886ca1f0763ea4"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 10,
+          "right": [
+            10
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 10,
+          "right": [
+            10
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/0/1/1/3/bymonth",
+          "left": 10,
+          "right": [
+            10
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/0/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/1/1/1/3/bymonth",
+          "left": 3,
+          "right": [
+            3
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        },
+        {
+          "fixture": "ics/dst-boundary.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/2/1/1/1/3/byday",
+          "left": "-1SU",
+          "right": [
+            "-1SU"
+          ],
+          "verdict": "RECUR-SINGLE-VALUE-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.6.10",
+          "reason": "A single-valued rule part may be a bare number/string or an array with one element, and a jCal parser MUST understand both. Zakruor and ical.js emit the scalar form; Python icalendar emits the one-element array form."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/unicode-folded-defined.ics",
+      "sourceSha256": "e9dc06a1281bc9ae748d31a02727297f3aec1f550e5307befbb39b4821ecda20",
+      "forwardStatus": "NORMALIZED",
+      "reverseStatus": "NORMALIZED",
+      "sdkJcalSha256": "c18d42acd5f6f2a717fcf525bcadcf24ae7574461fcb63b61b3561e0efde38af",
+      "sdkIcsSha256": "e9dc06a1281bc9ae748d31a02727297f3aec1f550e5307befbb39b4821ecda20",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]],[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]]]]",
+          "sha256": "798511bc0d48e322ad0bffc675f351f4ac2069f8a058d3c301335364361e0e19"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]],[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]]]]",
+          "sha256": "798511bc0d48e322ad0bffc675f351f4ac2069f8a058d3c301335364361e0e19"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]],[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]]]]",
+          "sha256": "798511bc0d48e322ad0bffc675f351f4ac2069f8a058d3c301335364361e0e19"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]],[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]]]]",
+          "sha256": "798511bc0d48e322ad0bffc675f351f4ac2069f8a058d3c301335364361e0e19"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unicode-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T10:00:00\"], [\"dtend\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T11:30:00\"], [\"summary\", {}, \"text\", \"Quarterly review \\u2013 \\u4f1a\\u8bae with international guests from across the region and beyond\"], [\"description\", {}, \"text\", \"\\u7b2c\\u4e00\\u884c\\n\\u7b2c\\u4e8c\\u884c with a comma, a semicolon; and a backslash\\\\ inside the text value.\"], [\"location\", {}, \"text\", \"Zoom\"]], []], [\"vtimezone\", [[\"tzid\", {}, \"text\", \"Asia/Shanghai\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1991-09-15T02:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+08:00\"], [\"tzname\", {}, \"text\", \"CST\"]], []]]]]]",
+          "sha256": "7998e3e9a8a0bf7072d66bf00709a1ad29ecd128818c739206cb022d36036f3c"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unicode-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T10:00:00\"], [\"dtend\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T11:30:00\"], [\"summary\", {}, \"text\", \"Quarterly review \\u2013 \\u4f1a\\u8bae with international guests from across the region and beyond\"], [\"description\", {}, \"text\", \"\\u7b2c\\u4e00\\u884c\\n\\u7b2c\\u4e8c\\u884c with a comma, a semicolon; and a backslash\\\\ inside the text value.\"], [\"location\", {}, \"text\", \"Zoom\"]], []], [\"vtimezone\", [[\"tzid\", {}, \"text\", \"Asia/Shanghai\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1991-09-15T02:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+08:00\"], [\"tzname\", {}, \"text\", \"CST\"]], []]]]]]",
+          "sha256": "7998e3e9a8a0bf7072d66bf00709a1ad29ecd128818c739206cb022d36036f3c"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unicode-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T10:00:00\"], [\"dtend\", {\"tzid\": \"Asia/Shanghai\"}, \"date-time\", \"2024-02-10T11:30:00\"], [\"summary\", {}, \"text\", \"Quarterly review \\u2013 \\u4f1a\\u8bae with international guests from across the region and beyond\"], [\"description\", {}, \"text\", \"\\u7b2c\\u4e00\\u884c\\n\\u7b2c\\u4e8c\\u884c with a comma, a semicolon; and a backslash\\\\ inside the text value.\"], [\"location\", {}, \"text\", \"Zoom\"]], []], [\"vtimezone\", [[\"tzid\", {}, \"text\", \"Asia/Shanghai\"]], [[\"standard\", [[\"dtstart\", {}, \"date-time\", \"1991-09-15T02:00:00\"], [\"tzoffsetfrom\", {}, \"utc-offset\", \"+09:00\"], [\"tzoffsetto\", {}, \"utc-offset\", \"+08:00\"], [\"tzname\", {}, \"text\", \"CST\"]], []]]]]]",
+          "sha256": "7998e3e9a8a0bf7072d66bf00709a1ad29ecd128818c739206cb022d36036f3c"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]]]]",
+          "sha256": "351e42346dc71bfbef4c4e13cb3ffbe426c965a609c766f4297f9cac595698dd"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"]],[[\"vtimezone\",[[\"tzid\",{},\"text\",\"Asia/Shanghai\"]],[[\"standard\",[[\"dtstart\",{},\"date-time\",\"1991-09-15T02:00:00\"],[\"tzoffsetfrom\",{},\"utc-offset\",\"+09:00\"],[\"tzoffsetto\",{},\"utc-offset\",\"+08:00\"],[\"tzname\",{},\"text\",\"CST\"]],[]]]],[\"vevent\",[[\"uid\",{},\"text\",\"unicode-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T10:00:00\"],[\"dtend\",{\"tzid\":\"Asia/Shanghai\"},\"date-time\",\"2024-02-10T11:30:00\"],[\"summary\",{},\"text\",\"Quarterly review – 会议 with international guests from across the region and beyond\"],[\"description\",{},\"text\",\"第一行\\r\\n第二行 with a comma, a semicolon; and a backslash\\\\ inside the text value.\"],[\"location\",{},\"text\",\"Zoom\"]],[]]]]",
+          "sha256": "bdaec3b4113d1db4ac196a6725301c2190b1dfda22c2c3723b6f037e7f8b3be7"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/0",
+          "left": "vevent",
+          "right": "vtimezone",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/0/0",
+          "left": "uid",
+          "right": "tzid",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/0/3",
+          "left": "unicode-1@example.com",
+          "right": "Asia/Shanghai",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/1",
+          "missing": "right",
+          "left": [
+            "dtstamp",
+            {},
+            "date-time",
+            "2024-01-02T10:15:00Z"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/2",
+          "missing": "right",
+          "left": [
+            "dtstart",
+            {
+              "tzid": "Asia/Shanghai"
+            },
+            "date-time",
+            "2024-02-10T10:00:00"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/3",
+          "missing": "right",
+          "left": [
+            "dtend",
+            {
+              "tzid": "Asia/Shanghai"
+            },
+            "date-time",
+            "2024-02-10T11:30:00"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/4",
+          "missing": "right",
+          "left": [
+            "summary",
+            {},
+            "text",
+            "Quarterly review – 会议 with international guests from across the region and beyond"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/5",
+          "missing": "right",
+          "left": [
+            "description",
+            {},
+            "text",
+            "第一行\n第二行 with a comma, a semicolon; and a backslash\\ inside the text value."
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/6",
+          "missing": "right",
+          "left": [
+            "location",
+            {},
+            "text",
+            "Zoom"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/2/0",
+          "missing": "left",
+          "right": [
+            "standard",
+            [
+              [
+                "dtstart",
+                {},
+                "date-time",
+                "1991-09-15T02:00:00"
+              ],
+              [
+                "tzoffsetfrom",
+                {},
+                "utc-offset",
+                "+09:00"
+              ],
+              [
+                "tzoffsetto",
+                {},
+                "utc-offset",
+                "+08:00"
+              ],
+              [
+                "tzname",
+                {},
+                "text",
+                "CST"
+              ]
+            ],
+            []
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/0",
+          "left": "vtimezone",
+          "right": "vevent",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/0/0",
+          "left": "tzid",
+          "right": "uid",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/0/3",
+          "left": "Asia/Shanghai",
+          "right": "unicode-1@example.com",
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/1",
+          "missing": "left",
+          "right": [
+            "dtstamp",
+            {},
+            "date-time",
+            "2024-01-02T10:15:00Z"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/2",
+          "missing": "left",
+          "right": [
+            "dtstart",
+            {
+              "tzid": "Asia/Shanghai"
+            },
+            "date-time",
+            "2024-02-10T10:00:00"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/3",
+          "missing": "left",
+          "right": [
+            "dtend",
+            {
+              "tzid": "Asia/Shanghai"
+            },
+            "date-time",
+            "2024-02-10T11:30:00"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/4",
+          "missing": "left",
+          "right": [
+            "summary",
+            {},
+            "text",
+            "Quarterly review – 会议 with international guests from across the region and beyond"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/5",
+          "missing": "left",
+          "right": [
+            "description",
+            {},
+            "text",
+            "第一行\n第二行 with a comma, a semicolon; and a backslash\\ inside the text value."
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/1/6",
+          "missing": "left",
+          "right": [
+            "location",
+            {},
+            "text",
+            "Zoom"
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/1/2/0",
+          "missing": "right",
+          "left": [
+            "standard",
+            [
+              [
+                "dtstart",
+                {},
+                "date-time",
+                "1991-09-15T02:00:00"
+              ],
+              [
+                "tzoffsetfrom",
+                {},
+                "utc-offset",
+                "+09:00"
+              ],
+              [
+                "tzoffsetto",
+                {},
+                "utc-offset",
+                "+08:00"
+              ],
+              [
+                "tzname",
+                {},
+                "text",
+                "CST"
+              ]
+            ],
+            []
+          ],
+          "verdict": "COMPONENT-ORDER",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.3",
+          "reason": "Biweekly writes the vtimezone sub-component before the vevent. RFC 7265 3.3 states that the grouping of properties and sub-components does not retain the original order and that the semantics of a component are preserved. Every property and sub-component is otherwise identical."
+        },
+        {
+          "fixture": "ics/unicode-folded-defined.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/1/1/5/3",
+          "left": "第一行\n第二行 with a comma, a semicolon; and a backslash\\ inside the text value.",
+          "right": "第一行\r\n第二行 with a comma, a semicolon; and a backslash\\ inside the text value.",
+          "verdict": "TEXT-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.3.11; RFC 7265 3.1",
+          "reason": "RFC 5545 3.3.11 writes a line break in a TEXT value as the escape sequence \\n and does not pin the decoded byte sequence; RFC 7265 3.1 requires unescaping. Biweekly's two readers decode to LF and CRLF, which denote the same line break."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "ics/unknown.ics",
+      "sourceSha256": "f08ab457d63847ab17c07bdbd593d5af30663fcd6bc30647202da830f6d0353d",
+      "forwardStatus": "PRESERVED",
+      "reverseStatus": "PRESERVED",
+      "sdkJcalSha256": "b1efc41be03a584a2115f90e7dd5c2111e908a4a297a99deca61506f2c545040",
+      "sdkIcsSha256": "cb247326f6c639095c3d7653ec0b8a50281ba411b44d1db12db3023ac7a3f6b2",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"x-wr-calname\", {}, \"unknown\", \"Vendor calendar\"], [\"x-vendor-flag\", {}, \"unknown\", \"enabled\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unknown-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-04-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-04-01T11:00:00Z\"], [\"summary\", {}, \"text\", \"Vendor event\"], [\"x-vendor-id\", {}, \"unknown\", \"abc-123\"], [\"x-vendor-priority\", {}, \"unknown\", \"high\"], [\"somefutureprop\", {}, \"unknown\", \"value with spaces\"]], []], [\"vunknown\", [[\"x-custom\", {}, \"unknown\", \"opaque\"]], []]]]",
+          "sha256": "9a7584cfca93d96849119e34483c0327bbdf29656bf537709ee47018fa0ddc3e"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"x-wr-calname\", {}, \"unknown\", \"Vendor calendar\"], [\"x-vendor-flag\", {}, \"unknown\", \"enabled\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unknown-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-04-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-04-01T11:00:00Z\"], [\"summary\", {}, \"text\", \"Vendor event\"], [\"x-vendor-id\", {}, \"unknown\", \"abc-123\"], [\"x-vendor-priority\", {}, \"unknown\", \"high\"], [\"somefutureprop\", {}, \"unknown\", \"value with spaces\"]], []], [\"vunknown\", [[\"x-custom\", {}, \"unknown\", \"opaque\"]], []]]]",
+          "sha256": "9a7584cfca93d96849119e34483c0327bbdf29656bf537709ee47018fa0ddc3e"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Example Corp//Calendar 1.0//EN\"], [\"x-wr-calname\", {}, \"unknown\", \"Vendor calendar\"], [\"x-vendor-flag\", {}, \"unknown\", \"enabled\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"unknown-1@example.com\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-02T10:15:00Z\"], [\"dtstart\", {}, \"date-time\", \"2024-04-01T10:00:00Z\"], [\"dtend\", {}, \"date-time\", \"2024-04-01T11:00:00Z\"], [\"summary\", {}, \"text\", \"Vendor event\"], [\"x-vendor-id\", {}, \"unknown\", \"abc-123\"], [\"x-vendor-priority\", {}, \"unknown\", \"high\"], [\"somefutureprop\", {}, \"unknown\", \"value with spaces\"]], []], [\"vunknown\", [[\"x-custom\", {}, \"unknown\", \"opaque\"]], []]]]",
+          "sha256": "9a7584cfca93d96849119e34483c0327bbdf29656bf537709ee47018fa0ddc3e"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Example Corp//Calendar 1.0//EN\"],[\"x-wr-calname\",{},\"unknown\",\"Vendor calendar\"],[\"x-vendor-flag\",{},\"unknown\",\"enabled\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"unknown-1@example.com\"],[\"dtstamp\",{},\"date-time\",\"2024-01-02T10:15:00Z\"],[\"dtstart\",{},\"date-time\",\"2024-04-01T10:00:00Z\"],[\"dtend\",{},\"date-time\",\"2024-04-01T11:00:00Z\"],[\"summary\",{},\"text\",\"Vendor event\"],[\"x-vendor-id\",{},\"unknown\",\"abc-123\"],[\"x-vendor-priority\",{},\"unknown\",\"high\"],[\"somefutureprop\",{},\"unknown\",\"value with spaces\"]],[]],[\"vunknown\",[[\"x-custom\",{},\"unknown\",\"opaque\"]],[]]]]",
+          "sha256": "18816f7842e4e97d9a11b248e084a11ab2ec4565d385db57055763682e847c28"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "file": "jcal/typed.ics",
+      "sourceSha256": "49d443a3f7183b5c90f6a6640746eb425074268ea6e4817bfcea3c4926bc8bab",
+      "forwardStatus": "PRESERVED",
+      "reverseStatus": "PRESERVED",
+      "sdkJcalSha256": "4534cc3c54887f60e76daed8f4e35252dd480d4e796cd54f96316d6dad672ec0",
+      "sdkIcsSha256": "c3296e6c409305ab6348eba7eb4c6635285a858ad12fd4e53caf4b90849adaa2",
+      "readers": {
+        "sdkJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\ncomma, semicolon;.\"],[\"description\",{},\"text\",\"你好\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":[1,15,-1],\"until\":\"2025-03-01T08:00:00Z\"}],[\"rdate\",{},\"period\",[\"2024-04-02T08:00:00Z\",\"PT30M\"],[\"2024-04-03T08:00:00Z\",\"2024-04-03T09:00:00Z\"]],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",true],[\"x-time\",{},\"time\",\"12:34:56Z\"],[\"x-delta\",{},\"utc-offset\",\"+01:23:45\"],[\"x-score\",{},\"float\",1e-7],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "2a5db92bb1579ea6b6ffebdbd87bececadd1e7c3f775cca64e0878fa9dbeb19f"
+        },
+        "icalJsSource": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\ncomma, semicolon;.\"],[\"description\",{\"encoding\":\"BASE64\"},\"text\",\"5L2g5aW9\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":[1,15,-1],\"until\":\"2025-03-01T08:00:00Z\"}],[\"rdate\",{},\"period\",[\"2024-04-02T08:00:00Z\",\"PT30M\"],[\"2024-04-03T08:00:00Z\",\"2024-04-03T09:00:00Z\"]],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",true],[\"x-time\",{},\"time\",\"12:34:56Z\"],[\"x-delta\",{},\"utc-offset\",\"+01:23:45\"],[\"x-score\",{},\"float\",1e-7],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "7d193c0e20cf05104b07ed8d195e7514a0c0643bd79a604ecba9631bc8fe722c"
+        },
+        "icalJsRendered": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\ncomma, semicolon;.\"],[\"description\",{},\"text\",\"你好\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":[1,15,-1],\"until\":\"2025-03-01T08:00:00Z\"}],[\"rdate\",{},\"period\",[\"2024-04-02T08:00:00Z\",\"PT30M\"],[\"2024-04-03T08:00:00Z\",\"2024-04-03T09:00:00Z\"]],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",true],[\"x-time\",{},\"time\",\"12:34:56Z\"],[\"x-delta\",{},\"utc-offset\",\"+01:23:45\"],[\"x-score\",{},\"float\",1e-7],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "2a5db92bb1579ea6b6ffebdbd87bececadd1e7c3f775cca64e0878fa9dbeb19f"
+        },
+        "icalJsJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\ncomma, semicolon;.\"],[\"description\",{},\"text\",\"你好\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"bymonthday\":[1,15,-1],\"until\":\"2025-03-01T08:00:00Z\"}],[\"rdate\",{},\"period\",[\"2024-04-02T08:00:00Z\",\"PT30M\"],[\"2024-04-03T08:00:00Z\",\"2024-04-03T09:00:00Z\"]],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",true],[\"x-time\",{},\"time\",\"12:34:56Z\"],[\"x-delta\",{},\"utc-offset\",\"+01:23:45\"],[\"x-score\",{},\"float\",1e-7],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "2a5db92bb1579ea6b6ffebdbd87bececadd1e7c3f775cca64e0878fa9dbeb19f"
+        },
+        "pythonJcal": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Zakruor//jCal interoperability//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"types@example.org\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-01T01:02:03Z\"], [\"dtstart\", {}, \"date-time\", \"2024-03-01T08:00:00Z\"], [\"duration\", {}, \"duration\", \"PT1H\"], [\"summary\", {}, \"text\", \"Backslash\\\\ and newline\\ncomma, semicolon;.\"], [\"description\", {}, \"text\", \"\\u4f60\\u597d\"], [\"location\", {}, \"text\", \"Lab\"], [\"attendee\", {\"cn\": \"Ms: \\\"Li\\\"; ^North\\nDesk 1\"}, \"cal-address\", \"mailto:li@example.org\"], [\"attendee\", {\"delegated-to\": [\"mailto:one@example.org\", \"mailto:two@example.org\"]}, \"cal-address\", \"mailto:other@example.org\"], [\"attach\", {}, \"binary\", \"AP8Q\"], [\"geo\", {}, \"float\", [37.386013, -122.082932]], [\"categories\", {}, \"text\", \"One, Two\", \"Three\"], [\"resources\", {}, \"text\", \"Table\"], [\"url\", {}, \"uri\", \"https://example.org/a?x=1,2\"], [\"status\", {}, \"text\", \"CONFIRMED\"], [\"sequence\", {}, \"integer\", 1], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [1, 15, -1], \"until\": \"2025-03-01T08:00:00Z\"}], [\"rdate\", {}, \"period\", [\"2024-04-02T08:00:00Z\", \"PT30M\"], [\"2024-04-03T08:00:00Z\", \"2024-04-03T09:00:00Z\"]], [\"exdate\", {}, \"date-time\", \"2024-03-15T08:00:00Z\", \"2024-03-31T08:00:00Z\"], [\"request-status\", {}, \"text\", [\"2.0\", \"OK\", \" updated;Extra, info\"]], [\"x-flag\", {}, \"boolean\", true], [\"x-time\", {}, \"time\", \"12:34:56Z\"], [\"x-delta\", {}, \"utc-offset\", \"+01:23:45\"], [\"x-score\", {}, \"float\", 1e-07], [\"x-unknown\", {\"constructor\": \"Bob\"}, \"unknown\", \"unprocessed\\\\,stuff;ok\"]], []]]]",
+          "sha256": "b9d301bf7ebfde4d4965fb0cc11db5ada5126aea438e79f1a12ee7beb4d21b5b"
+        },
+        "pythonSource": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Zakruor//jCal interoperability//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"types@example.org\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-01T01:02:03Z\"], [\"dtstart\", {}, \"date-time\", \"2024-03-01T08:00:00Z\"], [\"duration\", {}, \"duration\", \"PT1H\"], [\"summary\", {}, \"text\", \"Backslash\\\\ and newline\\ncomma, semicolon;.\"], [\"description\", {\"encoding\": \"BASE64\"}, \"text\", \"5L2g5aW9\"], [\"location\", {}, \"text\", \"Lab\"], [\"attendee\", {\"cn\": \"Ms: \\\"Li\\\"; ^North\\r\\nDesk 1\"}, \"cal-address\", \"mailto:li@example.org\"], [\"attendee\", {\"delegated-to\": [\"mailto:one@example.org\", \"mailto:two@example.org\"]}, \"cal-address\", \"mailto:other@example.org\"], [\"attach\", {}, \"binary\", \"AP8Q\"], [\"geo\", {}, \"float\", [37.386013, -122.082932]], [\"categories\", {}, \"text\", \"One, Two\", \"Three\"], [\"resources\", {}, \"text\", \"Table,Chairs\"], [\"url\", {}, \"uri\", \"https://example.org/a?x=1,2\"], [\"status\", {}, \"text\", \"CONFIRMED\"], [\"sequence\", {}, \"integer\", 1], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [1, 15, -1], \"until\": \"2025-03-01T08:00:00Z\"}], [\"rdate\", {}, \"period\", [\"2024-04-02T08:00:00Z\", \"PT30M\"], [\"2024-04-03T08:00:00Z\", \"2024-04-03T09:00:00Z\"]], [\"exdate\", {}, \"date-time\", \"2024-03-15T08:00:00Z\", \"2024-03-31T08:00:00Z\"], [\"request-status\", {}, \"text\", [\"2.0\", \"OK\", \" updated;Extra, info\"]], [\"x-flag\", {}, \"boolean\", true], [\"x-time\", {}, \"time\", \"12:34:56Z\"], [\"x-delta\", {}, \"utc-offset\", \"+01:23:45\"], [\"x-score\", {}, \"float\", 1e-07], [\"x-unknown\", {\"constructor\": \"Bob\"}, \"unknown\", \"unprocessed\\\\,stuff;ok\"]], []]]]",
+          "sha256": "c6b80880ed5e94373b3e27682d2f094d4122c497bb5c27bff2210cf6645c1ac5"
+        },
+        "pythonRendered": {
+          "json": "[\"vcalendar\", [[\"version\", {}, \"text\", \"2.0\"], [\"prodid\", {}, \"text\", \"-//Zakruor//jCal interoperability//EN\"]], [[\"vevent\", [[\"uid\", {}, \"text\", \"types@example.org\"], [\"dtstamp\", {}, \"date-time\", \"2024-01-01T01:02:03Z\"], [\"dtstart\", {}, \"date-time\", \"2024-03-01T08:00:00Z\"], [\"duration\", {}, \"duration\", \"PT1H\"], [\"summary\", {}, \"text\", \"Backslash\\\\ and newline\\ncomma, semicolon;.\"], [\"description\", {}, \"text\", \"\\u4f60\\u597d\"], [\"location\", {}, \"text\", \"Lab\"], [\"attendee\", {\"cn\": \"Ms: \\\"Li\\\"; ^North\\r\\nDesk 1\"}, \"cal-address\", \"mailto:li@example.org\"], [\"attendee\", {\"delegated-to\": [\"mailto:one@example.org\", \"mailto:two@example.org\"]}, \"cal-address\", \"mailto:other@example.org\"], [\"attach\", {}, \"binary\", \"AP8Q\"], [\"geo\", {}, \"float\", [37.386013, -122.082932]], [\"categories\", {}, \"text\", \"One, Two\", \"Three\"], [\"resources\", {}, \"text\", \"Table,Chairs\"], [\"url\", {}, \"uri\", \"https://example.org/a?x=1,2\"], [\"status\", {}, \"text\", \"CONFIRMED\"], [\"sequence\", {}, \"integer\", 1], [\"rrule\", {}, \"recur\", {\"freq\": \"MONTHLY\", \"bymonthday\": [1, 15, -1], \"until\": \"2025-03-01T08:00:00Z\"}], [\"rdate\", {}, \"period\", [\"2024-04-02T08:00:00Z\", \"PT30M\"], [\"2024-04-03T08:00:00Z\", \"2024-04-03T09:00:00Z\"]], [\"exdate\", {}, \"date-time\", \"2024-03-15T08:00:00Z\", \"2024-03-31T08:00:00Z\"], [\"request-status\", {}, \"text\", [\"2.0\", \"OK\", \" updated;Extra, info\"]], [\"x-flag\", {}, \"boolean\", true], [\"x-time\", {}, \"time\", \"12:34:56Z\"], [\"x-delta\", {}, \"utc-offset\", \"+01:23:45\"], [\"x-score\", {}, \"float\", 1e-07], [\"x-unknown\", {\"constructor\": \"Bob\"}, \"unknown\", \"unprocessed\\\\,stuff;ok\"]], []]]]",
+          "sha256": "a13774918ad7b3e195b3d1dfb48996c86113c1622c070b7b2ec97204c12074fc"
+        },
+        "javaJcal": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\ncomma, semicolon;.\"],[\"description\",{},\"text\",\"你好\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"until\":\"2025-03-01T08:00:00Z\",\"bymonthday\":[1,15,-1]}],[\"rdate\",{},\"date-time\",\"\"],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",\"true\"],[\"x-time\",{},\"time\",\"12:34:56Z\"],[\"x-delta\",{},\"utc-offset\",\"+01:23:45\"],[\"x-score\",{},\"float\",\"1.0E-7\"],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "497739f0b077ab6eefe1d60a4a399304919326534353d7d1b874a267b5a7c9f3"
+        },
+        "javaIcs": {
+          "json": "[\"vcalendar\",[[\"version\",{},\"text\",\"2.0\"],[\"prodid\",{},\"text\",\"-//Zakruor//jCal interoperability//EN\"]],[[\"vevent\",[[\"uid\",{},\"text\",\"types@example.org\"],[\"dtstamp\",{},\"date-time\",\"2024-01-01T01:02:03Z\"],[\"dtstart\",{},\"date-time\",\"2024-03-01T08:00:00Z\"],[\"duration\",{},\"duration\",\"PT1H\"],[\"summary\",{},\"text\",\"Backslash\\\\ and newline\\r\\ncomma, semicolon;.\"],[\"description\",{\"encoding\":\"BASE64\"},\"text\",\"5L2g5aW9\"],[\"location\",{},\"text\",\"Lab\"],[\"attendee\",{\"cn\":\"Ms: \\\"Li\\\"; ^North\\r\\nDesk 1\"},\"cal-address\",\"mailto:li@example.org\"],[\"attendee\",{\"delegated-to\":[\"mailto:one@example.org\",\"mailto:two@example.org\"]},\"cal-address\",\"mailto:other@example.org\"],[\"attach\",{\"encoding\":\"BASE64\"},\"binary\",\"AP8Q\"],[\"geo\",{},\"float\",[37.386013,-122.082932]],[\"categories\",{},\"text\",\"One, Two\",\"Three\"],[\"resources\",{},\"text\",\"Table\",\"Chairs\"],[\"url\",{},\"uri\",\"https://example.org/a?x=1,2\"],[\"status\",{},\"text\",\"CONFIRMED\"],[\"sequence\",{},\"integer\",1],[\"rrule\",{},\"recur\",{\"freq\":\"MONTHLY\",\"until\":\"2025-03-01T08:00:00Z\",\"bymonthday\":[1,15,-1]}],[\"rdate\",{},\"period\",\"2024-04-02T08:00:00Z/PT30M\",\"2024-04-03T08:00:00Z/2024-04-03T09:00:00Z\"],[\"exdate\",{},\"date-time\",\"2024-03-15T08:00:00Z\",\"2024-03-31T08:00:00Z\"],[\"request-status\",{},\"text\",[\"2.0\",\"OK; updated\",\"Extra, info\"]],[\"x-flag\",{},\"boolean\",\"TRUE\"],[\"x-time\",{},\"time\",\"123456Z\"],[\"x-delta\",{},\"utc-offset\",\"+012345\"],[\"x-score\",{},\"float\",\"0.0000001\"],[\"x-unknown\",{\"constructor\":\"Bob\"},\"unknown\",\"unprocessed\\\\,stuff;ok\"]],[]]]]",
+          "sha256": "f5502aaa2334a4723b6038d06059dcac60f5c454073ef2d76fd31836fcb9533d"
+        }
+      },
+      "javaWarnings": {
+        "jcal": [],
+        "ics": []
+      },
+      "differences": [
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/icalJsSource",
+          "path": "/2/0/1/5/1/encoding",
+          "missing": "left",
+          "right": "BASE64",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/icalJsSource",
+          "path": "/2/0/1/5/3",
+          "left": "你好",
+          "right": "5L2g5aW9",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/5/1/encoding",
+          "missing": "left",
+          "right": "BASE64",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/5/3",
+          "left": "你好",
+          "right": "5L2g5aW9",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/7/1/cn",
+          "left": "Ms: \"Li\"; ^North\nDesk 1",
+          "right": "Ms: \"Li\"; ^North\r\nDesk 1",
+          "verdict": "PARAMETER-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 6868 3",
+          "reason": "RFC 6868 3 requires ^n to be decoded into an appropriate formatted line break according to the type of system being used. Zakruor and ical.js decode to LF; Python icalendar and Biweekly decode to CRLF. Both are permitted."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/9/1/encoding",
+          "missing": "right",
+          "left": "BASE64",
+          "verdict": "ENCODING-PARAMETER-ON-BINARY",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.5, 3.6.1; RFC 5545 3.3.1",
+          "reason": "RFC 7265 3.5 keeps every parameter except VALUE in the parameters object, and 3.6.1 identifies BINARY by the type identifier with a base64 string, so both jCal forms denote the same value. Zakruor and ical.js keep encoding=BASE64; Python icalendar drops it. RFC 5545 3.3.1 requires ENCODING=BASE64 again when converting back to iCalendar, which Zakruor re-adds."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/12/3",
+          "left": "Table",
+          "right": "Table,Chairs",
+          "verdict": "RESOURCES-NOT-SPLIT-ON-ICS-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.8.1.10; RFC 7265 3.4",
+          "reason": "RFC 5545 3.8.1.10 defines RESOURCES as 'text *(\",\" text)', and RFC 7265 3.4 requires each value to be another element of the property array. Zakruor and ical.js split 'Table,Chairs' into two values; Python icalendar keeps the joined string as a single TEXT value."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/12/4",
+          "missing": "right",
+          "left": "Chairs",
+          "verdict": "RESOURCES-NOT-SPLIT-ON-ICS-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.8.1.10; RFC 7265 3.4",
+          "reason": "RFC 5545 3.8.1.10 defines RESOURCES as 'text *(\",\" text)', and RFC 7265 3.4 requires each value to be another element of the property array. Zakruor and ical.js split 'Table,Chairs' into two values; Python icalendar keeps the joined string as a single TEXT value."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/19/3/1",
+          "left": "OK; updated",
+          "right": "OK",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonSource",
+          "path": "/2/0/1/19/3/2",
+          "left": "Extra, info",
+          "right": " updated;Extra, info",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/7/1/cn",
+          "left": "Ms: \"Li\"; ^North\nDesk 1",
+          "right": "Ms: \"Li\"; ^North\r\nDesk 1",
+          "verdict": "PARAMETER-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 6868 3",
+          "reason": "RFC 6868 3 requires ^n to be decoded into an appropriate formatted line break according to the type of system being used. Zakruor and ical.js decode to LF; Python icalendar and Biweekly decode to CRLF. Both are permitted."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/9/1/encoding",
+          "missing": "right",
+          "left": "BASE64",
+          "verdict": "ENCODING-PARAMETER-ON-BINARY",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.5, 3.6.1; RFC 5545 3.3.1",
+          "reason": "RFC 7265 3.5 keeps every parameter except VALUE in the parameters object, and 3.6.1 identifies BINARY by the type identifier with a base64 string, so both jCal forms denote the same value. Zakruor and ical.js keep encoding=BASE64; Python icalendar drops it. RFC 5545 3.3.1 requires ENCODING=BASE64 again when converting back to iCalendar, which Zakruor re-adds."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/12/3",
+          "left": "Table",
+          "right": "Table,Chairs",
+          "verdict": "RESOURCES-NOT-SPLIT-ON-ICS-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.8.1.10; RFC 7265 3.4",
+          "reason": "RFC 5545 3.8.1.10 defines RESOURCES as 'text *(\",\" text)', and RFC 7265 3.4 requires each value to be another element of the property array. Zakruor and ical.js split 'Table,Chairs' into two values; Python icalendar keeps the joined string as a single TEXT value."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/12/4",
+          "missing": "right",
+          "left": "Chairs",
+          "verdict": "RESOURCES-NOT-SPLIT-ON-ICS-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.8.1.10; RFC 7265 3.4",
+          "reason": "RFC 5545 3.8.1.10 defines RESOURCES as 'text *(\",\" text)', and RFC 7265 3.4 requires each value to be another element of the property array. Zakruor and ical.js split 'Table,Chairs' into two values; Python icalendar keeps the joined string as a single TEXT value."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/19/3/1",
+          "left": "OK; updated",
+          "right": "OK",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/pythonSource",
+          "path": "/2/0/1/19/3/2",
+          "left": "Extra, info",
+          "right": " updated;Extra, info",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/1/9/1/encoding",
+          "missing": "right",
+          "left": "BASE64",
+          "verdict": "ENCODING-PARAMETER-ON-BINARY",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 7265 3.5, 3.6.1; RFC 5545 3.3.1",
+          "reason": "RFC 7265 3.5 keeps every parameter except VALUE in the parameters object, and 3.6.1 identifies BINARY by the type identifier with a base64 string, so both jCal forms denote the same value. Zakruor and ical.js keep encoding=BASE64; Python icalendar drops it. RFC 5545 3.3.1 requires ENCODING=BASE64 again when converting back to iCalendar, which Zakruor re-adds."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/1/12/4",
+          "missing": "right",
+          "left": "Chairs",
+          "verdict": "RESOURCES-SECOND-VALUE-DROPPED-ON-JCAL-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.4",
+          "reason": "icalendar.prop.text.from_jcal reads jcal_property[3] only, so the second value of a multi-valued property is dropped. RFC 7265 3.4 requires each value of a multi-valued property to be another element."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/1/19/3/1",
+          "left": "OK; updated",
+          "right": "OK",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/pythonJcal",
+          "path": "/2/0/1/19/3/2",
+          "left": "Extra, info",
+          "right": " updated;Extra, info",
+          "verdict": "REQUEST-STATUS-ESCAPED-SEMICOLON",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.8.8.3, 3.3.11",
+          "reason": "REQUEST-STATUS is two or three TEXT values separated by an unescaped SEMICOLON, and an escaped semicolon inside a TEXT value stays part of that value. '2.0;OK\\; updated;Extra\\, info' therefore yields code '2.0', description 'OK; updated' and data 'Extra, info'. Zakruor and ical.js agree; Python icalendar splits on the escaped semicolon and yields 'OK' plus ' updated;Extra, info'."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/icalJsRendered",
+          "path": "/2/0/1/5/1/encoding",
+          "missing": "right",
+          "left": "BASE64",
+          "verdict": "BASE64-ON-TEXT-NORMALIZED-ON-OUTPUT",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.2.7; RFC 7265 3.1",
+          "reason": "The fixture carries ENCODING=BASE64 on a TEXT value, which RFC 5545 3.2.7 reserves for BINARY. RFC 7265 3.1 mandates removing the parameter and decoding, so the rendered ICS carries the same TEXT value in plain form. The original bytes stay available through restoreOriginal and are never presented as this rendering."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "icalJsSource/icalJsRendered",
+          "path": "/2/0/1/5/3",
+          "left": "5L2g5aW9",
+          "right": "你好",
+          "verdict": "BASE64-ON-TEXT-NORMALIZED-ON-OUTPUT",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.2.7; RFC 7265 3.1",
+          "reason": "The fixture carries ENCODING=BASE64 on a TEXT value, which RFC 5545 3.2.7 reserves for BINARY. RFC 7265 3.1 mandates removing the parameter and decoding, so the rendered ICS carries the same TEXT value in plain form. The original bytes stay available through restoreOriginal and are never presented as this rendering."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "pythonSource/pythonRendered",
+          "path": "/2/0/1/5/1/encoding",
+          "missing": "right",
+          "left": "BASE64",
+          "verdict": "BASE64-ON-TEXT-NORMALIZED-ON-OUTPUT",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.2.7; RFC 7265 3.1",
+          "reason": "The fixture carries ENCODING=BASE64 on a TEXT value, which RFC 5545 3.2.7 reserves for BINARY. RFC 7265 3.1 mandates removing the parameter and decoding, so the rendered ICS carries the same TEXT value in plain form. The original bytes stay available through restoreOriginal and are never presented as this rendering."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "pythonSource/pythonRendered",
+          "path": "/2/0/1/5/3",
+          "left": "5L2g5aW9",
+          "right": "你好",
+          "verdict": "BASE64-ON-TEXT-NORMALIZED-ON-OUTPUT",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.2.7; RFC 7265 3.1",
+          "reason": "The fixture carries ENCODING=BASE64 on a TEXT value, which RFC 5545 3.2.7 reserves for BINARY. RFC 7265 3.1 mandates removing the parameter and decoding, so the rendered ICS carries the same TEXT value in plain form. The original bytes stay available through restoreOriginal and are never presented as this rendering."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "pythonJcal/pythonRendered",
+          "path": "/2/0/1/7/1/cn",
+          "left": "Ms: \"Li\"; ^North\nDesk 1",
+          "right": "Ms: \"Li\"; ^North\r\nDesk 1",
+          "verdict": "PARAMETER-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 6868 3",
+          "reason": "RFC 6868 3 requires ^n to be decoded into an appropriate formatted line break according to the type of system being used. Zakruor and ical.js decode to LF; Python icalendar and Biweekly decode to CRLF. Both are permitted."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "pythonJcal/pythonRendered",
+          "path": "/2/0/1/12/3",
+          "left": "Table",
+          "right": "Table,Chairs",
+          "verdict": "RESOURCES-READERS-DISAGREE",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.8.1.10; RFC 7265 3.4",
+          "reason": "Python icalendar's two readers disagree with each other: from_jcal keeps only the first value, while from_ical keeps 'Table,Chairs' as one joined value. Both deviate from RFC 5545 3.8.1.10 and RFC 7265 3.4; the SDK value is the same in both directions."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/17/2",
+          "left": "period",
+          "right": "date-time",
+          "verdict": "PERIOD-LOST-ON-JCAL-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9, 3.4",
+          "reason": "A period value element must be an array of two JSON strings (date-time plus duration, or date-time plus date-time), and each period of a multi-valued RDATE must be another element. Biweekly's JCalReader reports type 'date-time' with an empty value and drops the second period entirely."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/17/3",
+          "left": [
+            "2024-04-02T08:00:00Z",
+            "PT30M"
+          ],
+          "right": "",
+          "verdict": "PERIOD-LOST-ON-JCAL-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9, 3.4",
+          "reason": "A period value element must be an array of two JSON strings (date-time plus duration, or date-time plus date-time), and each period of a multi-valued RDATE must be another element. Biweekly's JCalReader reports type 'date-time' with an empty value and drops the second period entirely."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/17/4",
+          "missing": "right",
+          "left": [
+            "2024-04-03T08:00:00Z",
+            "2024-04-03T09:00:00Z"
+          ],
+          "verdict": "PERIOD-LOST-ON-JCAL-READ",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9, 3.4",
+          "reason": "A period value element must be an array of two JSON strings (date-time plus duration, or date-time plus date-time), and each period of a multi-valued RDATE must be another element. Biweekly's JCalReader reports type 'date-time' with an empty value and drops the second period entirely."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/20/3",
+          "left": true,
+          "right": "true",
+          "verdict": "BOOLEAN-AS-STRING",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.2",
+          "reason": "A BOOLEAN value must be a JSON boolean. Biweekly writes the string 'true' on the jCal path and 'TRUE' on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "sdkJcal/javaJcal",
+          "path": "/2/0/1/23/3",
+          "left": 1e-7,
+          "right": "1.0E-7",
+          "verdict": "FLOAT-AS-STRING",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.7",
+          "reason": "A FLOAT value must be a JSON primitive number. Biweekly writes '1.0E-7' on the jCal path and '0.0000001' on the ICS path, both as strings."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/4/3",
+          "left": "Backslash\\ and newline\ncomma, semicolon;.",
+          "right": "Backslash\\ and newline\r\ncomma, semicolon;.",
+          "verdict": "TEXT-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 5545 3.3.11; RFC 7265 3.1",
+          "reason": "RFC 5545 3.3.11 writes a line break in a TEXT value as the escape sequence \\n and does not pin the decoded byte sequence; RFC 7265 3.1 requires unescaping. Biweekly's two readers decode to LF and CRLF, which denote the same line break."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/5/1/encoding",
+          "missing": "left",
+          "right": "BASE64",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/5/3",
+          "left": "你好",
+          "right": "5L2g5aW9",
+          "verdict": "BASE64-ON-TEXT-KEPT-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.1",
+          "reason": "For a value type other than BINARY the ENCODING=BASE64 parameter MUST be removed and the value MUST be base64 decoded. Zakruor emits the decoded text without the parameter; ical.js and Python icalendar keep ENCODING=BASE64 with the still-encoded value, and Biweekly keeps it on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/7/1/cn",
+          "left": "Ms: \"Li\"; ^North\nDesk 1",
+          "right": "Ms: \"Li\"; ^North\r\nDesk 1",
+          "verdict": "PARAMETER-LINE-BREAK-FORM",
+          "category": "RFC_EQUIVALENT",
+          "rfc": "RFC 6868 3",
+          "reason": "RFC 6868 3 requires ^n to be decoded into an appropriate formatted line break according to the type of system being used. Zakruor and ical.js decode to LF; Python icalendar and Biweekly decode to CRLF. Both are permitted."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/17/2",
+          "left": "date-time",
+          "right": "period",
+          "verdict": "PERIOD-READERS-DISAGREE",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9",
+          "reason": "Biweekly's ICS reader keeps the period structure while its jCal reader loses it, so its own two readers disagree. The SDK jCal satisfies RFC 7265 3.6.9 in both directions."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/17/3",
+          "left": "",
+          "right": "2024-04-02T08:00:00Z/PT30M",
+          "verdict": "PERIOD-READERS-DISAGREE",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9",
+          "reason": "Biweekly's ICS reader keeps the period structure while its jCal reader loses it, so its own two readers disagree. The SDK jCal satisfies RFC 7265 3.6.9 in both directions."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/17/4",
+          "missing": "left",
+          "right": "2024-04-03T08:00:00Z/2024-04-03T09:00:00Z",
+          "verdict": "PERIOD-READERS-DISAGREE",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 7265 3.6.9",
+          "reason": "Biweekly's ICS reader keeps the period structure while its jCal reader loses it, so its own two readers disagree. The SDK jCal satisfies RFC 7265 3.6.9 in both directions."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/20/3",
+          "left": "true",
+          "right": "TRUE",
+          "verdict": "BOOLEAN-AS-STRING",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.2",
+          "reason": "A BOOLEAN value must be a JSON boolean. Biweekly writes the string 'true' on the jCal path and 'TRUE' on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/21/3",
+          "left": "12:34:56Z",
+          "right": "123456Z",
+          "verdict": "TIME-BASIC-FORMAT",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.12",
+          "reason": "A TIME value must use the ISO 8601 extended complete representation (HH:MM:SS) and reduced accuracy MUST NOT be used. Biweekly's writeJson emits the extended form on the jCal path and echoes the iCalendar basic form '123456Z' on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/22/3",
+          "left": "+01:23:45",
+          "right": "+012345",
+          "verdict": "UTC-OFFSET-BASIC-FORMAT",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.14",
+          "reason": "A UTC-OFFSET value must separate the hour and minute components with ':'. Biweekly's writeJson emits '+01:23:45' on the jCal path and echoes the iCalendar basic form '+012345' on the ICS path."
+        },
+        {
+          "fixture": "jcal/typed.ics",
+          "pair": "javaJcal/javaIcs",
+          "path": "/2/0/1/23/3",
+          "left": "1.0E-7",
+          "right": "0.0000001",
+          "verdict": "FLOAT-AS-STRING",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 7265 3.6.7",
+          "reason": "A FLOAT value must be a JSON primitive number. Biweekly writes '1.0E-7' on the jCal path and '0.0000001' on the ICS path, both as strings."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    }
+  ],
+  "totals": {
+    "differences": 92,
+    "unclassified": 0
+  },
+  "byCategory": {
+    "ZAKRUOR_RFC_VIOLATION": 0,
+    "RFC_EQUIVALENT": 57,
+    "THIRD_PARTY_NONCONFORMING": 23,
+    "THIRD_PARTY_INCOMPLETE": 12,
+    "UNDETERMINED": 0
+  },
+  "byVerdict": {
+    "RECUR-SINGLE-VALUE-FORM": 24,
+    "TZID-DROPPED-ON-JCAL-READ": 4,
+    "BIWEEKLY-ZONED-WALL-TIME-SHIFT": 1,
+    "COMPONENT-ORDER": 20,
+    "TEXT-LINE-BREAK-FORM": 2,
+    "PARAMETER-LINE-BREAK-FORM": 4,
+    "BASE64-ON-TEXT-KEPT-BY-READER": 6,
+    "BASE64-ON-TEXT-NORMALIZED-ON-OUTPUT": 4,
+    "ENCODING-PARAMETER-ON-BINARY": 3,
+    "RESOURCES-NOT-SPLIT-ON-ICS-READ": 4,
+    "RESOURCES-SECOND-VALUE-DROPPED-ON-JCAL-READ": 1,
+    "RESOURCES-READERS-DISAGREE": 1,
+    "REQUEST-STATUS-ESCAPED-SEMICOLON": 6,
+    "PERIOD-LOST-ON-JCAL-READ": 3,
+    "PERIOD-READERS-DISAGREE": 3,
+    "BOOLEAN-AS-STRING": 2,
+    "FLOAT-AS-STRING": 2,
+    "TIME-BASIC-FORMAT": 1,
+    "UTC-OFFSET-BASIC-FORMAT": 1
+  },
+  "status": "PASS"
+}
