@@ -56,8 +56,11 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
   const recurrenceId = timeValue(id);
   const zone = start?.tzid ? zones.get(start.tzid) : undefined;
   const range = id && paramValue(id, "RANGE")?.toUpperCase();
-  if (range === "THISANDFUTURE") preserved("RANGE_UNSUPPORTED", "RANGE=THISANDFUTURE is retained without expansion.");
-  else if (range !== undefined) error("INVALID_RANGE", "Invalid recurrence range.");
+  if (range === "THISANDFUTURE") {
+    if (!recurrenceId) error("RANGE_WITHOUT_RECURRENCE_ID", "RANGE=THISANDFUTURE requires a RECURRENCE-ID.");
+  } else if (range !== undefined) {
+    error("INVALID_RANGE", "Invalid recurrence range.");
+  }
 
   let durationSeconds: number | undefined;
   if (property("DTEND") && duration !== undefined) error("DTEND_AND_DURATION", "VEVENT cannot contain both DTEND and DURATION.");
@@ -189,7 +192,7 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
     calendarIndex, path, uid: text("UID"), summary: text("SUMMARY"), location: text("LOCATION"),
     start, end, duration, durationSeconds,
     endSource: end ? "dtend" : duration !== undefined ? "duration" : start ? "default" : undefined,
-    recurrenceId, rrule, rdates, exdates, periods, status: property("STATUS")?.value.toUpperCase(), sequence,
+    recurrenceId, range: range === "THISANDFUTURE" ? "THISANDFUTURE" : undefined, rrule, rdates, exdates, periods, status: property("STATUS")?.value.toUpperCase(), sequence,
     alarms: child.components.filter(c => c.name === "VALARM").length, recurrences: rdates.length + exdates.length,
     unknownProperties: [...unknownProperties], extensionProperties: [...extensionProperties], timezoneRefs: [...timezoneRefs],
     component: child, expansionIssue: diagnostics.slice(evidence).find(d => d.severity === "error" || d.status === "BLOCKED")?.message,

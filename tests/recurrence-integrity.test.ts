@@ -109,9 +109,59 @@ describe("recurrence set construction", () => {
     const duplicates = overrides.replace("RECURRENCE-ID:20240103", "RECURRENCE-ID:20240102");
     expect(preview(duplicates).expandable).toBe(false);
     expect(validateCalendar(duplicates).valid).toBe(false);
-    expect(preview(overrides.replace("RECURRENCE-ID:", "RECURRENCE-ID;RANGE=THISANDFUTURE:")).expandable).toBe(false);
     expect(preview(overrides.replace("RECURRENCE-ID:20240103", "RECURRENCE-ID:20240130")).expandable).toBe(false);
     expect(preview(overrides + overrides).total).toBe(4);
+  });
+
+  it("reshapes the tail of a series from a moved RANGE=THISANDFUTURE override", () => {
+    const input = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z");
+    const result = preview(input);
+    expect(result).toMatchObject({ expandable: true, total: 4, truncated: false });
+    expect(result.instances.map(i => i.start.value)).toEqual([
+      "20240101T100000Z", "20240102T140000Z", "20240103T140000Z", "20240104T140000Z",
+    ]);
+    expect(result.instances.map(i => i.end?.value)).toEqual([
+      "20240101T110000Z", "20240102T150000Z", "20240103T150000Z", "20240104T150000Z",
+    ]);
+  });
+
+  it("cancels the tail of a series from a CANCELLED RANGE=THISANDFUTURE override", () => {
+    const input = overrides.replace("RECURRENCE-ID:20240103T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240103T100000Z");
+    const result = preview(input);
+    expect(result).toMatchObject({ expandable: true, total: 4, truncated: false });
+    expect(result.instances.map(i => i.cancelled)).toEqual([false, false, true, true]);
+  });
+
+  it("applies multiple moved range overrides in order and honours an override EXDATE", () => {
+    const lines = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Test//EN",
+      "BEGIN:VEVENT", "UID:two-moves@example.com", "DTSTAMP:20240101T000000Z",
+      "DTSTART:20240101T100000Z", "DTEND:20240101T110000Z", "RRULE:FREQ=DAILY;COUNT=4", "SUMMARY:Series", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:two-moves@example.com", "DTSTAMP:20240101T000000Z",
+      "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z", "DTSTART:20240102T140000Z", "DTEND:20240102T150000Z", "END:VEVENT",
+      "BEGIN:VEVENT", "UID:two-moves@example.com", "DTSTAMP:20240101T000000Z",
+      "RECURRENCE-ID;RANGE=THISANDFUTURE:20240103T100000Z", "DTSTART:20240103T090000Z", "DTEND:20240103T100000Z", "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    expect(preview(lines).instances.map(i => i.start.value)).toEqual([
+      "20240101T100000Z", "20240102T140000Z", "20240103T090000Z", "20240104T090000Z",
+    ]);
+    const excluded = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z")
+      .replace("DTEND:20240102T150000Z", "DTEND:20240102T150000Z\r\nEXDATE:20240103T140000Z");
+    expect(preview(excluded).instances.map(i => i.start.value)).toEqual([
+      "20240101T100000Z", "20240102T140000Z", "20240104T140000Z",
+    ]);
+  });
+
+  it("refuses range overrides it cannot represent without inventing data", () => {
+    const withRule = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z")
+      .replace("DTEND:20240102T150000Z", "DTEND:20240102T150000Z\r\nRRULE:FREQ=WEEKLY");
+    expect(preview(withRule).expandable).toBe(false);
+    expect(preview(withRule).reason).toContain("RRULE");
+    const cancelledAfterMove = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z")
+      .replace("RECURRENCE-ID:20240103T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240103T100000Z");
+    expect(preview(cancelledAfterMove).expandable).toBe(false);
+    expect(preview(cancelledAfterMove).reason).toContain("cancelled RANGE override after a moved");
   });
 
   it("bounds large recurrence lists and total preview work", () => {

@@ -192,7 +192,7 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
     "VTIMEZONE references and supported observance rules",
     "VALARM structure and trigger constraints",
     "jCal conversion (RFC 7265 subset)",
-    "DAILY, WEEKLY, MONTHLY and YEARLY recurrence expansion with BYMONTH, BYWEEKNO, BYYEARDAY, BYMONTHDAY, BYDAY and BYSETPOS within declared limits",
+    "DAILY, WEEKLY, MONTHLY and YEARLY recurrence expansion with BYMONTH, BYWEEKNO, BYYEARDAY, BYMONTHDAY, BYDAY and BYSETPOS within declared limits; RECURRENCE-ID overrides with and without RANGE=THISANDFUTURE, RDATE PERIOD and EXDATE",
   ];
   const notes = [
     "Preserved data is carried verbatim; it is not proof that a target calendar understands it.",

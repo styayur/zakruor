@@ -1,4 +1,3 @@
-import { getProperty, paramValue } from "../document/raw.js";
 import type { ExpandedInstance, ExpansionResult, SemanticEvent } from "./model.js";
 import { EXPANDABLE_FREQUENCIES, intervalDays, parseRruleParts, recurrenceIssue, WEEKDAYS, type ParsedRrule } from "./rrule.js";
 import { addDays, addSeconds, civilSeconds, dayNumber, formatTime, inCalendarRange, parseDuration, parseTime, weekday, type CalendarTime } from "./time.js";
@@ -84,6 +83,86 @@ function intervalStart(start: CalendarTime, rule: ParsedRrule, index: number, bo
   return Number.isFinite(number) && number <= bound;
 }
 
+function buildInstance(
+  key: number,
+  time: CalendarTime,
+  override: SemanticEvent | undefined,
+  event: SemanticEvent,
+  extra: Set<number>,
+  periods: Map<number, CalendarTime>,
+  zone?: ZoneRules,
+): ExpandedInstance | undefined {
+  const actual = override?.start ?? time;
+  const basis = override ? (override.end || override.duration ? override : event) : event;
+  const end = !override && periods.has(key) ? periods.get(key) : instanceEnd(basis, actual, zone);
+  if (!end) return undefined;
+  const status = override ? override.status : event.status;
+  return {
+    recurrenceId: time.raw || formatTime(time),
+    start: actual, end, status,
+    source: override ? "override" : extra.has(key) ? "rdate" : "series",
+    cancelled: status === "CANCELLED", overridePath: override?.path,
+  };
+}
+
+function generateRangeTail(
+  override: SemanticEvent,
+  master: SemanticEvent,
+  rule: ParsedRrule,
+  countLimit: number,
+  excluded: Set<number>,
+  until: CalendarTime | undefined,
+  maxYear: number,
+  limit: number,
+  zone: ZoneRules | undefined,
+  budget: { remaining: number } | undefined,
+): { records: ExpandedInstance[]; truncated: boolean } | string {
+  const anchor = override.start!;
+  const tailRule: ParsedRrule = { ...rule, count: rule.count !== undefined ? countLimit : undefined };
+  const basis = override.end || override.duration ? override : master;
+  const records: ExpandedInstance[] = [];
+  let generated = 0;
+  let truncated = false;
+  for (const time of candidateDays(anchor, tailRule, maxYear)) {
+    if (budget && --budget.remaining < 0) return "Document recurrence work limit reached.";
+    if (!inCalendarRange(time)) {
+      truncated = true;
+      break;
+    }
+    const wall = civilSeconds(time);
+    const resolution = zone?.resolve(time);
+    if (zone && !resolution) return "VTIMEZONE does not cover this occurrence.";
+    const key = wall - (resolution?.offset ?? 0);
+    if (until && key > civilSeconds(until)) break;
+    if (time !== anchor && resolution?.gap) continue;
+    generated++;
+    if (tailRule.count !== undefined && generated > tailRule.count) break;
+    if (excluded.has(key)) continue;
+    const end = instanceEnd(basis, time, zone);
+    if (!end) return "Occurrence end cannot be computed faithfully.";
+    records.push({
+      recurrenceId: formatTime(time), start: time, end,
+      status: override.status ?? master.status,
+      source: "series",
+      cancelled: false,
+    });
+    if (tailRule.count !== undefined && generated === tailRule.count) break;
+    if (records.length > limit) {
+      truncated = true;
+      break;
+    }
+  }
+  if (records.length) {
+    records[0] = {
+      ...records[0]!,
+      recurrenceId: override.recurrenceId?.raw || records[0]!.recurrenceId,
+      source: "override",
+      overridePath: override.path,
+    };
+  }
+  return { records, truncated };
+}
+
 export function expandRecurrence(event: SemanticEvent, allEvents: readonly SemanticEvent[], options: ExpansionOptions = {}): ExpansionResult {
   const start = event.start;
   if (!start || start.kind === "offset" || start.kind === "unknown" || start.second === 60) {
@@ -118,12 +197,23 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
     return unavailable("RDATE and EXDATE must use the same supported time domain as DTSTART.");
   }
   const overrides = new Map<number, SemanticEvent>();
+  const ranges: { event: SemanticEvent; key: number }[] = [];
   for (const other of allEvents) {
     if (other === event || !event.uid || other.uid !== event.uid || other.calendarIndex !== event.calendarIndex) continue;
     if (!other.recurrenceId || other.expansionIssue) return unavailable(other.expansionIssue ?? "Multiple masters share this UID.");
-    const id = getProperty(other.component, "RECURRENCE-ID");
-    if (id && paramValue(id, "RANGE")) return unavailable("RECURRENCE-ID RANGE is preserved without expansion.");
-    if (!sameClock(other.recurrenceId) || (other.start && !sameClock(other.start)) || other.rrule || other.rdates.length || other.exdates.length) {
+    if (!sameClock(other.recurrenceId) || (other.start && !sameClock(other.start))) {
+      return unavailable("An override uses incompatible time semantics.");
+    }
+    if (other.range === "THISANDFUTURE") {
+      if (other.rrule) return unavailable("A RANGE override with its own RRULE is preserved without expansion.");
+      if (other.rdates.length) return unavailable("A RANGE override with RDATE or PERIOD is preserved without expansion.");
+      if (!other.start && other.status !== "CANCELLED") return unavailable("A RANGE override requires DTSTART unless it cancels.");
+      if (other.status === "CANCELLED" && other.exdates.length) return unavailable("A cancelled RANGE override cannot add EXDATE.");
+      if (!other.exdates.every(sameClock)) return unavailable("A RANGE override EXDATE uses an incompatible time domain.");
+      ranges.push({ event: other, key: keyOf(other.recurrenceId) });
+      continue;
+    }
+    if (other.rrule || other.rdates.length || other.exdates.length) {
       return unavailable("An override uses incompatible time semantics or another recurrence set.");
     }
     const key = keyOf(other.recurrenceId);
@@ -202,22 +292,65 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
     if (!dates.has(key)) return unavailable(truncated ? "An override lies outside the verified preview." : "An override does not match the recurrence set.");
   }
   const instances: ExpandedInstance[] = [];
-  for (const [key, time] of dates) {
-    const override = overrides.get(key);
-    if (override && !override.start && override.status !== "CANCELLED") return unavailable("An override has no DTSTART.");
-    const actual = override?.start ?? time;
-    const end = override ? instanceEnd(override, actual, zone) : periods.get(key) ?? instanceEnd(event, time, zone);
-    if (!end) return unavailable("Occurrence end cannot be computed faithfully.");
-    const status = override ? override.status : event.status;
-    instances.push({
-      recurrenceId: time.raw || formatTime(time),
-      start: actual, end, status,
-      source: override ? "override" : extra.has(key) ? "rdate" : "series",
-      cancelled: status === "CANCELLED", overridePath: override?.path,
-    });
+  let rangeTruncated = false;
+  const build = (key: number, time: CalendarTime, override?: SemanticEvent): ExpandedInstance | undefined =>
+    buildInstance(key, time, override, event, extra, periods, zone);
+  if (!ranges.length) {
+    for (const [key, time] of dates) {
+      const override = overrides.get(key);
+      if (override && !override.start && override.status !== "CANCELLED") return unavailable("An override has no DTSTART.");
+      const instance = build(key, time, override);
+      if (!instance) return unavailable("Occurrence end cannot be computed faithfully.");
+      instances.push(instance);
+    }
+  } else {
+    ranges.sort((a, b) => a.key - b.key);
+    for (let i = 1; i < ranges.length; i++) {
+      if (ranges[i]!.key === ranges[i - 1]!.key) return unavailable("Multiple range overrides share the same RECURRENCE-ID.");
+    }
+    const masterKeys = [...dates.keys()].sort((a, b) => a - b);
+    for (const range of ranges) {
+      if (!dates.has(range.key)) return unavailable("A range override does not match the recurrence set.");
+      if (extra.has(range.key)) return unavailable("A range override on an RDATE identity is preserved without expansion.");
+      if (range.event.start && range.event.status !== "CANCELLED") {
+        const problem = recurrenceIssue(range.event.start, rule!);
+        if (problem) return unavailable("A range override cannot re-anchor the series: " + problem + ".");
+      }
+    }
+    if ([...extra].some((key) => key >= ranges[0]!.key)) {
+      return unavailable("RANGE=THISANDFUTURE with RDATE or PERIOD in the affected range is preserved without expansion.");
+    }
+    let cursor = 0;
+    for (let i = 0; i < ranges.length; i++) {
+      const range = ranges[i]!;
+      const cut = masterKeys.indexOf(range.key);
+      for (const key of masterKeys.slice(cursor, cut)) {
+        const instance = build(key, dates.get(key)!, overrides.get(key));
+        if (!instance) return unavailable("Occurrence end cannot be computed faithfully.");
+        instances.push(instance);
+      }
+      const next = i + 1 < ranges.length ? masterKeys.indexOf(ranges[i + 1]!.key) : masterKeys.length;
+      if (range.event.status === "CANCELLED") {
+        if (ranges.slice(0, i).some((earlier) => earlier.event.status !== "CANCELLED")) {
+          return unavailable("A cancelled RANGE override after a moved RANGE override is preserved without expansion.");
+        }
+        for (const key of masterKeys.slice(cut, next)) {
+          const instance = build(key, dates.get(key)!, overrides.get(key));
+          if (!instance) return unavailable("Occurrence end cannot be computed faithfully.");
+          instances.push({ ...instance, status: "CANCELLED", cancelled: true });
+        }
+      } else {
+        const excluded = new Set(range.event.exdates.map(keyOf));
+        const tail = generateRangeTail(range.event, event, rule!, next - cut, excluded, until, maxYear, limit, zone, options.budget);
+        if (typeof tail === "string") return unavailable(tail);
+        rangeTruncated ||= tail.truncated;
+        instances.push(...tail.records);
+      }
+      cursor = next;
+    }
   }
   instances.sort((a, b) => keyOf(a.start) - keyOf(b.start));
-  truncated ||= instances.length > limit;
+  truncated ||= rangeTruncated || instances.length > limit;
   const visible = instances.slice(0, limit);
   return { expandable: true, instances: visible, truncated, total: visible.length };
 }

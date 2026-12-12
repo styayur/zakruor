@@ -22,6 +22,7 @@ export interface SemanticEvent {
   durationSeconds?: number;
   duration?: string;
   recurrenceId?: CalendarTime;
+  range?: "THISANDFUTURE";
   rrule?: string;
   rdates: CalendarTime[];
   periods?: { start: CalendarTime; end?: CalendarTime; duration?: string }[];
