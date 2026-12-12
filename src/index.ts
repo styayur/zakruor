@@ -90,7 +90,7 @@ export function compareCalendar(a: string | Uint8Array, b: string | Uint8Array, 
   const rawA = parseRaw(a, options);
   const rawB = parseRaw(b, options);
   const diagnostics = [...rawA.diagnostics, ...rawB.diagnostics];
-  if (!rawA.document || !rawB.document) {
+  if (!rawA.document || !rawB.document || diagnostics.some(d => d.status === "LOSSY" || d.severity === "error")) {
     diagnostics.push(diag("COMPARE_PARSE_FAILED", "error", "At least one input could not be parsed structurally."));
     return {
       status: "FAILED",

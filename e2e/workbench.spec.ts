@@ -77,6 +77,8 @@ test("Purqiek bundle: import, evidence overview and guarded ICS export", async (
   await expect(overview).toContainText("Event candidates");
 
   await page.getByRole("tab", { name: "Convert" }).click();
+  await expect(page.locator("#download-bundle-ics")).toHaveCount(0);
+  await page.locator("#authorize-loss").click();
   const [icsDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download generated ICS" }).click()]);
   expect(icsDownload.suggestedFilename()).toBe("sample-bundle.imported.ics");
   const ics = (await readDownload(icsDownload)).toString("utf8");

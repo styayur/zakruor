@@ -8,7 +8,7 @@ function loadBundle(): Record<string, any> {
 
 describe("Purqiek Discovery Bundle import", () => {
   it("imports a valid bundle and generates reviewed ICS", () => {
-    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"));
+    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"), { allowLossy: true });
     expect(result.ok).toBe(true);
     expect(result.schema).toBe("purqiek-discovery/1");
     expect(result.counts.resources).toBe(3);
@@ -22,14 +22,14 @@ describe("Purqiek Discovery Bundle import", () => {
   });
 
   it("keeps cancelled status and explicit provenance", () => {
-    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"));
+    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"), { allowLossy: true });
     expect(result.ics!.text).toContain("STATUS:CANCELLED");
     expect(result.ics!.text).toContain("X-PURQIEK-GENERATED:1");
     expect(result.ics!.text).toContain("X-PURQIEK-RESOURCE:r_1a2b3c4d");
   });
 
   it("does not leak sensitive source URLs into generated calendars", () => {
-    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"));
+    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"), { allowLossy: true });
     expect(result.ics!.text).not.toContain("SECRET_TOKEN");
     expect(result.ics!.text).not.toContain("webcal://");
     expect(result.ics!.text).not.toMatch(/https?:\/\//);
@@ -60,7 +60,7 @@ describe("Purqiek Discovery Bundle import", () => {
     const bundle = loadBundle();
     bundle.eventCandidates[1].start = { kind: "date-time", value: "2024-06-01T09:00:00" };
     bundle.eventCandidates[1].end = undefined;
-    const result = importDiscoveryBundle(JSON.stringify(bundle));
+    const result = importDiscoveryBundle(JSON.stringify(bundle), { allowLossy: true });
     expect(result.ics!.excluded.some((entry) => entry.id === "e_10000002")).toBe(true);
     expect(result.ics!.text).not.toContain("e_10000002");
   });
@@ -68,26 +68,26 @@ describe("Purqiek Discovery Bundle import", () => {
   it("excludes candidates whose semantics are unknown even if a time shape exists", () => {
     const bundle = loadBundle();
     bundle.eventCandidates[4].timeSemantics = "unknown";
-    const result = importDiscoveryBundle(JSON.stringify(bundle));
+    const result = importDiscoveryBundle(JSON.stringify(bundle), { allowLossy: true });
     expect(result.ics!.excluded.some((entry) => entry.id === "e_10000005")).toBe(true);
   });
 
   it("records unknown top-level fields instead of silently absorbing them", () => {
     const bundle = loadBundle();
     bundle.futureField = { anything: true };
-    const result = importDiscoveryBundle(JSON.stringify(bundle));
+    const result = importDiscoveryBundle(JSON.stringify(bundle), { allowLossy: true });
     expect(result.diagnostics.some((diagnostic) => diagnostic.code === "BUNDLE_UNKNOWN_FIELD")).toBe(true);
   });
 
   it("preserves all-day and floating semantics in generated ICS", () => {
-    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"));
+    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"), { allowLossy: true });
     expect(result.ics!.text).toContain("DTSTART;VALUE=DATE:20240610");
     expect(result.ics!.text).toMatch(/DTSTART:20240612T180000/);
     expect(result.ics!.text).not.toMatch(/DTSTART:20240612T180000Z/);
   });
 
   it("reports unread resources without inventing their contents", () => {
-    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"));
+    const result = importDiscoveryBundle(readFixture("bundles", "valid-bundle.json"), { allowLossy: true });
     expect(result.diagnostics.some((diagnostic) => diagnostic.code === "BUNDLE_UNREAD_RESOURCES")).toBe(true);
     expect(result.resources.find((resource) => resource.id === "r_3c4d5e6f")?.contentAccess).toBe("not-read");
   });

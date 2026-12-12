@@ -157,7 +157,7 @@ function renderOverview(): string {
         </tr>`,
       )
       .join("");
-    const excluded = bundle.ics?.excluded ?? [];
+    const excluded = bundle.excluded ?? [];
     return `
       <div class="grid">
         <div class="stat"><div class="stat-label">Bundle status</div><div class="stat-value"><span class="status-pill status-${esc(bundle.status)}">${esc(bundle.status)}</span></div></div>
@@ -280,11 +280,12 @@ function renderConvert(): string {
           <dt>SHA-256</dt><dd class="mono">${esc(bundle.ics?.sha256 ?? "n/a")}</dd>
         </dl>
         <div class="download-row">
+          ${bundle.diagnostics.some(d => d.code === "BUNDLE_LOSSY_BLOCKED") ? '<button class="btn" id="authorize-loss">Allow listed exclusions and generate ICS</button>' : ""}
           ${bundle.ics ? `<button class="btn primary" id="download-bundle-ics">Download generated ICS</button>` : ""}
           <button class="btn" id="download-bundle-report">Download import report</button>
         </div>
       </div>
-      ${bundle.ics?.excluded.length ? `<div class="section-title">Excluded</div>${bundle.ics.excluded
+      ${bundle.excluded?.length ? `<div class="section-title">Excluded</div>${bundle.excluded
         .map((entry) => `<p class="footnote"><span class="mono">${esc(entry.id)}</span> — ${esc(entry.code)}: ${esc(entry.reason)}</p>`)
         .join("")}` : ""}
       <div class="section-title">Import diagnostics</div>
@@ -352,6 +353,11 @@ function renderAll(): void {
 function renderConvertPanel(): void {
   const panel = $("panel-convert");
   panel.innerHTML = renderConvert();
+  panel.querySelector("#authorize-loss")?.addEventListener("click", () => {
+    if (!session || session.kind !== "bundle") return;
+    session.bundle = importDiscoveryBundle(new TextDecoder().decode(session.bytes), { allowLossy: true });
+    renderAll();
+  });
   const bundleIcs = panel.querySelector<HTMLButtonElement>("#download-bundle-ics");
   if (bundleIcs && session?.bundle?.ics) {
     const ics = session.bundle.ics;

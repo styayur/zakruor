@@ -1,5 +1,6 @@
-import { readFileSync, writeFileSync, realpathSync, existsSync } from "node:fs";
-import { resolve } from "node:path";
+import { openSync, readSync, closeSync, writeFileSync, renameSync, statSync, lstatSync, unlinkSync, realpathSync } from "node:fs";
+import { randomUUID, createHash } from "node:crypto";
+import { resolve, dirname, basename, join } from "node:path";
 import {
   inspectCalendar,
   validateCalendar,
@@ -40,28 +41,33 @@ function parseArgs(argv: string[]): ParsedArgs {
       positional.push(...argv.slice(i + 1));
       break;
     }
-    if (arg.startsWith("--")) {
-      const eq = arg.indexOf("=");
-      if (eq !== -1) {
-        flags.set(arg.slice(2, eq), arg.slice(eq + 1));
-      } else {
-        const name = arg.slice(2);
-        const next = argv[i + 1];
-        if (next !== undefined && !next.startsWith("-")) {
-          flags.set(name, next);
-          i += 1;
-        } else {
-          flags.set(name, true);
-        }
-      }
+    if (arg === "-" || !arg.startsWith("-")) {
+      positional.push(arg);
       continue;
     }
-    if (arg.startsWith("-") && arg.length > 1) {
-      const name = FLAG_ALIASES[arg.slice(1)] ?? arg.slice(1);
+    const eq = arg.indexOf("=");
+    const option = eq < 0 ? arg : arg.slice(0, eq);
+    const name = option.startsWith("--") ? option.slice(2) : FLAG_ALIASES[option.slice(1)];
+    if (!name || !["help", "version", "output", "force", "json", "from", "to", "to-ics", "allow-lossy"].includes(name)) {
+      throw new UsageError("Unknown option.");
+    }
+    if (flags.has(name)) throw new UsageError("Duplicate option --" + name);
+    if (["output", "from", "to", "to-ics"].includes(name)) {
+      const value = eq < 0 ? argv[++i] : arg.slice(eq + 1);
+      if (!value || (eq < 0 && value !== "-" && value.startsWith("-"))) throw new UsageError("Missing value for --" + name);
+      flags.set(name, value);
+    } else {
+      if (eq >= 0) throw new UsageError("Boolean flags do not take values.");
       flags.set(name, true);
-      continue;
     }
-    positional.push(arg);
+  }
+  if (positional.length > 2) throw new UsageError("Expected one input path.");
+  for (const flag of flags.keys()) {
+    if ((["from", "to"].includes(flag) && positional[0] !== "convert") ||
+      (flag === "to-ics" && positional[0] !== "import-discovery") ||
+      (flag === "allow-lossy" && !["convert", "roundtrip", "import-discovery"].includes(positional[0] ?? ""))) {
+      throw new UsageError("Unexpected --" + flag + " for this command.");
+    }
   }
   return { command: positional.shift() ?? "", positional, flags };
 }
@@ -117,33 +123,59 @@ Examples:
 `;
 
 function readInput(path: string): { text: string; bytes: Uint8Array; name: string } {
-  if (path === "-") {
-    const bytes = new Uint8Array(readFileSync(0));
-    return { text: new TextDecoder().decode(bytes), bytes, name: "<stdin>" };
+  const fd = path === "-" ? 0 : openSync(path, "r");
+  const limit = 12 * 1024 * 1024;
+  const chunks: Uint8Array[] = [];
+  let length = 0;
+  try {
+    while (true) {
+      const block = Buffer.allocUnsafe(64 * 1024);
+      const count = readSync(fd, block, 0, block.length, null);
+      if (!count) break;
+      length += count;
+      if (length > limit) throw new UsageError("Input exceeds the CLI size limit.");
+      chunks.push(block.subarray(0, count));
+    }
+  } finally {
+    if (fd !== 0) closeSync(fd);
   }
-  const bytes = new Uint8Array(readFileSync(path));
-  return { text: new TextDecoder("utf-8").decode(bytes), bytes, name: path };
+  const bytes = Buffer.concat(chunks);
+  return { bytes, text: new TextDecoder().decode(bytes), name: path };
+}
+
+function outputKey(path: string): string {
+  const full = resolve(realpathSync(dirname(path)), basename(path));
+  return process.platform === "win32" ? full.toLowerCase() : full;
 }
 
 function assertNotOverwriting(input: string, output: string | undefined, force: boolean): void {
-  if (!output || force || input === "-" || !existsSync(output)) return;
-  const samePath = resolve(input) === resolve(output) || (() => {
-    try {
-      return realpathSync(input) === realpathSync(output);
-    } catch {
-      return false;
-    }
-  })();
-  if (samePath) {
-    throw new UsageError("Refusing to overwrite the input file. Pass --force to override explicitly.");
+  if (!output || output === "-") return;
+  const stat = lstatSync(output, { throwIfNoEntry: false });
+  if (stat && !stat.isFile()) throw new UsageError("Output must be a regular file, never a symbolic link.");
+  if (force || input === "-") return;
+  const source = statSync(input, { throwIfNoEntry: false });
+  if (outputKey(input) === outputKey(output) || (source && stat && source.dev === stat.dev && source.ino === stat.ino)) {
+    throw new UsageError("Refusing to overwrite the input file. Pass --force explicitly.");
   }
 }
 
 class UsageError extends Error {}
 
 function writeOutput(path: string | undefined, content: string): void {
-  if (path) writeFileSync(path, content, "utf8");
-  else process.stdout.write(content.endsWith("\n") ? content : `${content}\n`);
+  if (!path || path === "-") {
+    process.stdout.write(content);
+    return;
+  }
+  const temporary = join(dirname(path), ".zakruor-" + randomUUID() + ".tmp");
+  const fd = openSync(temporary, "wx", 0o600);
+  try {
+    try { writeFileSync(fd, content, "utf8"); }
+    finally { closeSync(fd); }
+    renameSync(temporary, path);
+  } catch (error) {
+    try { unlinkSync(temporary); } catch { /* preserve the original IO error */ }
+    throw error;
+  }
 }
 
 function withoutDocument(inspection: InspectionResult): Omit<InspectionResult, "document"> {
@@ -206,7 +238,8 @@ function validateCommand(args: ParsedArgs): number {
   const output = flagValue(args.flags, "output");
   assertNotOverwriting(inputPath, output, has(args.flags, "force"));
   if (json) {
-    writeOutput(output, JSON.stringify({ valid: result.valid, counts: result.counts, diagnostics: result.diagnostics }, null, 2));
+    const { document: _document, calendar: _calendar, ...report } = result;
+    writeOutput(output, JSON.stringify(report, null, 2));
   } else {
     writeOutput(output, result.valid ? `valid (${result.counts.warning} warning(s), ${result.counts.info} info)` : `invalid (${result.counts.error} error(s), ${result.counts.warning} warning(s))`);
     printDiagnosticsHuman(result.diagnostics.filter((diagnostic) => diagnostic.severity !== "info"));
@@ -231,8 +264,8 @@ function convertCommand(args: ParsedArgs): number {
   });
   const json = has(args.flags, "json");
   if (json) {
-    const payload = { ...result, output: outputPath ? undefined : result.output };
-    writeOutput(outputPath ?? undefined, JSON.stringify(payload, null, 2));
+    if (result.ok && outputPath) writeOutput(outputPath, result.output);
+    writeOutput(undefined, JSON.stringify({ ...result, output: outputPath ? undefined : result.output }, null, 2));
   } else if (result.ok) {
     writeOutput(outputPath ?? undefined, result.output);
     for (const diagnostic of result.diagnostics.filter((entry) => entry.severity !== "info")) {
@@ -262,12 +295,13 @@ function roundtripCommand(args: ParsedArgs): number {
   const back = convertCalendar(forward.output, { to: "ics" });
   const comparison = compareCalendar(input.bytes, back.output);
   const restored = restoreOriginal(input.bytes);
-  const bytesIdentical = restored.ok && restored.bytes !== null && comparison.aSha256 === restored.sha256;
+  const restoredDigest = restored.bytes ? createHash("sha256").update(restored.bytes).digest("hex") : null;
+  const bytesIdentical = restored.ok && restoredDigest !== null && comparison.aSha256 === restoredDigest;
   const payload = {
     forward: { status: forward.status, verification: forward.verification },
     back: { status: back.status, verification: back.verification },
     comparison: { status: comparison.status, differences: comparison.differences },
-    restore: { ok: restored.ok, sha256: restored.sha256, originalSha256: comparison.aSha256, bytesAvailable: restored.bytes !== null },
+    restore: { ok: restored.ok, sha256: restoredDigest, originalSha256: comparison.aSha256, bytesAvailable: restored.bytes !== null },
     bytesVerified: bytesIdentical,
   };
   const ok = back.ok && comparison.status !== "DIFFERENT" && comparison.status !== "FAILED" && bytesIdentical;
@@ -292,21 +326,17 @@ function importCommand(args: ParsedArgs): number {
   const inputPath = args.positional[0];
   if (!inputPath) throw new UsageError("import-discovery requires a Discovery Bundle JSON file.");
   const input = readInput(inputPath);
-  const result: ImportResult = importDiscoveryBundle(input.text);
+  let text: string;
+  try { text = new TextDecoder("utf-8", { fatal: true }).decode(input.bytes); }
+  catch { text = ""; }
+  const result: ImportResult = importDiscoveryBundle(text, { allowLossy: has(args.flags, "allow-lossy") });
   const icsPath = flagValue(args.flags, "to-ics");
-  if (icsPath) {
-    if (!result.ics || result.status === "BLOCKED") {
-      printDiagnosticsHuman(result.diagnostics);
-      process.stderr.write("no ICS was written\n");
-      return EXIT.BLOCKED;
-    }
-    if (result.status === "LOSSY" && !has(args.flags, "allow-lossy")) {
-      printDiagnosticsHuman(result.diagnostics);
-      process.stderr.write("ICS not written: import reports LOSSY. Pass --allow-lossy to write with declared exclusions.\n");
-      return EXIT.BLOCKED;
-    }
-    writeFileSync(icsPath, result.ics.text, "utf8");
+  if (icsPath && result.ok && result.ics) writeOutput(icsPath, result.ics.text);
+  if (!result.ok && has(args.flags, "json")) {
+    writeOutput(undefined, JSON.stringify(result, null, 2));
+    return EXIT.BLOCKED;
   }
+  if (icsPath === "-") return result.ok ? EXIT.OK : EXIT.BLOCKED;
   if (has(args.flags, "json")) {
     writeOutput(flagValue(args.flags, "output"), JSON.stringify(result, null, 2));
   } else {
@@ -335,6 +365,15 @@ export function main(argv: string[]): number {
     process.stdout.write(HELP);
     return EXIT.OK;
   }
+  const output = flagValue(args.flags, "output");
+  const ics = flagValue(args.flags, "to-ics");
+  if (ics === "-" && has(args.flags, "json") || (args.command === "convert" && output === "-" && has(args.flags, "json"))) {
+    throw new UsageError("Cannot send an artifact and JSON to the same stream.");
+  }
+  if (args.positional[0]) {
+    for (const target of [output, ics]) assertNotOverwriting(args.positional[0], target, has(args.flags, "force"));
+    if (ics && output) assertNotOverwriting(ics, output, false);
+  }
   switch (args.command) {
     case "inspect":
       return inspectCommand(args);
@@ -354,14 +393,10 @@ export function main(argv: string[]): number {
 try {
   process.exitCode = main(process.argv.slice(2));
 } catch (error) {
-  if (error instanceof UsageError) {
-    process.stderr.write(`error: ${error.message}\n`);
-    process.exitCode = EXIT.USAGE;
-  } else if (error && typeof error === "object" && "code" in error && ["ENOENT", "EACCES", "EPERM", "EISDIR"].includes(String((error as NodeJS.ErrnoException).code))) {
-    process.stderr.write(`io error: ${String((error as { message?: unknown }).message ?? error)}\n`);
-    process.exitCode = EXIT.IO;
-  } else {
-    process.stderr.write(`internal error: ${(error as Error).stack ?? String(error)}\n`);
-    process.exitCode = EXIT.INTERNAL;
-  }
+  const io = error instanceof Error && "code" in error && /^E[A-Z]+$/.test(String(error.code));
+  const exitCode = error instanceof UsageError ? EXIT.USAGE : io ? EXIT.IO : EXIT.INTERNAL;
+  const message = error instanceof UsageError ? error.message : io ? "File input/output failed." : "Operation failed.";
+  if (process.argv.slice(2).some(arg => arg === "--json" || arg === "-j")) process.stdout.write(JSON.stringify({ ok: false, exitCode, message }));
+  else process.stderr.write(message + "\n");
+  process.exitCode = exitCode;
 }

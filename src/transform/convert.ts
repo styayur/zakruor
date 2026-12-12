@@ -1,8 +1,9 @@
-import { parseRaw, type RawParseOptions } from "../document/raw.js";
+import { DEFAULT_LIMITS, type RawParseOptions } from "../document/raw.js";
 import { diag, type ConversionStatus, type Diagnostic } from "../diagnostics/diagnostics.js";
-import { parseSemantic } from "../adapters/ical/semantic.js";
+import { validateCalendar } from "../validation/validate.js";
+import { sha256Hex } from "../document/sha256.js";
 import { rawToJcal, jcalToIcs, parseJcal } from "../adapters/jcal/jcal.js";
-import { compareDocuments } from "../interchange/compare.js";
+import { compareDocuments, sameJcal } from "../interchange/compare.js";
 
 export type ConvertFormat = "ics" | "jcal";
 
@@ -29,14 +30,6 @@ export interface ConvertResult {
   input: { sha256: string; bytes: number } | null;
 }
 
-const STATUS_RANK: Record<ConversionStatus, number> = {
-  EXACT: 0,
-  NORMALIZED: 1,
-  PRESERVED: 2,
-  LOSSY: 3,
-  BLOCKED: 4,
-};
-
 export function detectFormat(input: string): ConvertFormat | null {
   const trimmed = input.trimStart();
   if (trimmed.startsWith("[")) return "jcal";
@@ -44,253 +37,91 @@ export function detectFormat(input: string): ConvertFormat | null {
   return null;
 }
 
-function worstStatus(statuses: readonly ConversionStatus[]): ConversionStatus {
-  let worst: ConversionStatus = "EXACT";
-  for (const status of statuses) {
-    if (STATUS_RANK[status] > STATUS_RANK[worst]) worst = status;
-  }
-  return worst;
-}
-
-function lossIndicators(diagnostics: readonly Diagnostic[]): boolean {
-  return diagnostics.some(
-    (diagnostic) =>
-      diagnostic.status === "LOSSY" ||
-      diagnostic.code.startsWith("PARSE_") ||
-      diagnostic.code === "ENCODING_REPLACEMENT",
-  );
-}
-
 export function convertCalendar(input: string | Uint8Array, options: ConvertOptions): ConvertResult {
-  const text = typeof input === "string" ? input : new TextDecoder("utf-8").decode(input);
-  const detected = options.from && options.from !== "auto" ? options.from : detectFormat(text);
   const diagnostics: Diagnostic[] = [];
-
-  if (!detected) {
-    diagnostics.push(diag("INPUT_FORMAT_UNKNOWN", "error", "Input is neither an iCalendar stream nor a jCal array."));
-    return {
-      ok: false,
-      from: "ics",
-      to: options.to,
-      status: "BLOCKED",
-      output: "",
-      diagnostics,
-      verification: { performed: false, equivalent: false, identicalBytes: false, differences: 0 },
-      input: null,
-    };
+  const encoder = new TextEncoder();
+  const to = options.to;
+  let from: ConvertFormat = options.from === "jcal" ? "jcal" : "ics";
+  let source: ConvertResult["input"] = null;
+  function blocked(code: string, message: string, differences = 0): ConvertResult {
+    diagnostics.push(diag(code, "error", message, { status: "BLOCKED" }));
+    return { ok: false, from, to, output: "", status: "BLOCKED", diagnostics, input: source,
+      verification: { performed: differences > 0, equivalent: false, identicalBytes: false, differences } };
   }
-
-  if (detected === options.to) {
-    const raw = detected === "ics" ? parseRaw(input, options.limits) : null;
-    if (detected === "jcal") {
-      const parsed = parseJcal(text);
-      diagnostics.push(...parsed.diagnostics);
-      if (!parsed.components) {
-        return {
-          ok: false,
-          from: "jcal",
-          to: "jcal",
-          status: "BLOCKED",
-          output: "",
-          diagnostics,
-          verification: { performed: true, equivalent: false, identicalBytes: false, differences: 0 },
-          input: null,
-        };
-      }
-    } else if (!raw || !raw.document) {
-      diagnostics.push(...(raw?.diagnostics ?? []));
-      return {
-        ok: false,
-        from: "ics",
-        to: "ics",
-        status: "BLOCKED",
-        output: "",
-        diagnostics,
-        verification: { performed: true, equivalent: false, identicalBytes: false, differences: 0 },
-        input: null,
-      };
-    } else {
-      diagnostics.push(...raw.diagnostics);
-    }
-    const bytes = typeof input === "string" ? new TextEncoder().encode(input) : input;
-    const sha = raw?.document?.sha256;
-    return {
-      ok: true,
-      from: detected,
-      to: detected,
-      status: "EXACT",
-      output: text,
-      diagnostics,
-      verification: { performed: true, equivalent: true, identicalBytes: true, differences: 0 },
-      input: { sha256: sha ?? "", bytes: bytes.byteLength },
-    };
+  const max = options.limits?.maxBytes ?? DEFAULT_LIMITS.maxBytes;
+  if (!Number.isSafeInteger(max) || input.length > max) return blocked("RESOURCE_LIMIT", "Input exceeds the byte limit.");
+  const bytes = typeof input === "string" ? encoder.encode(input) : input;
+  if (bytes.length > max) return blocked("RESOURCE_LIMIT", "Input exceeds the byte limit.");
+  source = { sha256: sha256Hex(bytes), bytes: bytes.length };
+  // ignoreBOM keeps U+FEFF in the text when returning byte-exact output.
+  const text = new TextDecoder("utf-8", { ignoreBOM: true }).decode(bytes);
+  const detected = options.from && options.from !== "auto" ? options.from : detectFormat(text);
+  if (!detected || !["ics", "jcal"].includes(to)) return blocked("INPUT_FORMAT_UNKNOWN", "Unsupported format.");
+  from = detected;
+  if (typeof input === "string" && text !== input) return blocked("INVALID_UNICODE", "Unpaired surrogate in input.");
+  const reencoded = encoder.encode(text);
+  const identical = reencoded.length === bytes.length && reencoded.every((byte, i) => byte === bytes[i]);
+  if ((from === "jcal" || from === to) && !identical) {
+    return blocked("ENCODING_INVALID", "Input cannot be represented as exact UTF-8 text.");
   }
-
-  if (detected === "ics") {
-    const raw = parseRaw(input, options.limits);
-    diagnostics.push(...raw.diagnostics);
-    if (!raw.document) {
-      diagnostics.push(diag("CONVERSION_NO_DOCUMENT", "error", "Structural parsing failed; conversion is blocked.", { status: "BLOCKED" }));
-      return {
-        ok: false,
-        from: "ics",
-        to: options.to,
-        status: "BLOCKED",
-        output: "",
-        diagnostics,
-        verification: { performed: false, equivalent: false, identicalBytes: false, differences: 0 },
-        input: null,
-      };
-    }
-    const lost = lossIndicators(raw.diagnostics);
-    if (lost && !options.allowLossy) {
-      diagnostics.push(
-        diag(
-          "CONVERSION_LOSSY_BLOCKED",
-          "error",
-          "Input contains content that cannot be represented losslessly. Re-run with allowLossy to proceed and receive a loss report.",
-          { status: "BLOCKED" },
-        ),
-      );
-      return {
-        ok: false,
-        from: "ics",
-        to: options.to,
-        status: "BLOCKED",
-        output: "",
-        diagnostics,
-        verification: { performed: false, equivalent: false, identicalBytes: false, differences: 0 },
-        input: { sha256: raw.document.sha256, bytes: raw.document.bytes.byteLength },
-      };
-    }
-
-    const semantic = parseSemantic(raw.document);
-    diagnostics.push(...semantic.diagnostics);
-    const jcal = rawToJcal(raw.document.components);
-    const output = JSON.stringify(jcal, null, 2);
-
-    const back = jcalToIcs(jcal);
-    let equivalent = false;
-    let differences = 0;
-    if (back.diagnostics.some((diagnostic) => diagnostic.severity === "error")) {
-      diagnostics.push(...back.diagnostics);
-    } else {
-      const reparsed = parseRaw(back.text);
-      if (reparsed.document) {
-        const comparison = compareDocuments(raw.document, reparsed.document);
-        equivalent = comparison.equivalentStructure;
-        differences = comparison.differences.length;
+  const parsed = from === "jcal" ? parseJcal(text.replace(/^\uFEFF/, ""), options.limits) : undefined;
+  if (parsed) {
+    diagnostics.push(...parsed.diagnostics);
+    if (!parsed.components) return blocked("JCAL_INVALID", "Invalid jCal.");
+  }
+  if (from === to) {
+    if (parsed?.components) {
+      const rendered = jcalToIcs(parsed.components, options.limits);
+      const checked = validateCalendar(rendered.text, options.limits);
+      diagnostics.push(...rendered.diagnostics, ...checked.diagnostics);
+      if (!checked.valid || diagnostics.some(d => d.status === "BLOCKED" || d.severity === "error")) {
+        return blocked("INVALID_CALENDAR", "The jCal content cannot be validated.");
       }
     }
-    if (!equivalent) {
-      diagnostics.push(
-        diag("CONVERSION_VERIFICATION_FAILED", "error", "Round-trip verification detected a structural difference; conversion is blocked.", {
-          status: "BLOCKED",
-        }),
-      );
-      return {
-        ok: false,
-        from: "ics",
-        to: options.to,
-        status: "BLOCKED",
-        output: "",
-        diagnostics,
-        verification: { performed: true, equivalent: false, identicalBytes: false, differences },
-        input: { sha256: raw.document.sha256, bytes: raw.document.bytes.byteLength },
-      };
+    if (from === "ics") {
+      const checked = validateCalendar(input, options.limits);
+      diagnostics.push(...checked.diagnostics);
+      if (!checked.document || diagnostics.some(d => d.status === "BLOCKED" || d.status === "LOSSY" || d.severity === "error")) {
+        return blocked("INVALID_CALENDAR", "Use restoreOriginal for recovery of invalid input.");
+      }
     }
-
-    const statuses: ConversionStatus[] = ["NORMALIZED"];
-    if (lost) statuses.push("LOSSY");
-    if (diagnostics.some((diagnostic) => diagnostic.status === "PRESERVED")) statuses.push("PRESERVED");
-    const status = worstStatus(statuses);
-
-    if (status === "PRESERVED") {
-      diagnostics.push(
-        diag("CONVERSION_PRESERVED", "info", "Some data is preserved verbatim. Preservation is not a claim that the target understands it.", {
-          status: "PRESERVED",
-        }),
-      );
-    }
-
-    return {
-      ok: true,
-      from: "ics",
-      to: options.to,
-      status,
-      output,
-      diagnostics,
-      verification: { performed: true, equivalent, identicalBytes: false, differences },
-      input: { sha256: raw.document.sha256, bytes: raw.document.bytes.byteLength },
-    };
+    return { ok: true, from, to, status: "EXACT", output: text, diagnostics, input: source,
+      verification: { performed: true, equivalent: true, identicalBytes: true, differences: 0 } };
   }
 
-  const parsed = parseJcal(text);
-  diagnostics.push(...parsed.diagnostics);
-  if (!parsed.components) {
-    return {
-      ok: false,
-      from: "jcal",
-      to: options.to,
-      status: "BLOCKED",
-      output: "",
-      diagnostics,
-      verification: { performed: false, equivalent: false, identicalBytes: false, differences: 0 },
-      input: null,
-    };
+  const original = from === "ics" ? validateCalendar(input, options.limits) : undefined;
+  if (original) diagnostics.push(...original.diagnostics);
+  const lost = diagnostics.some(d => d.status === "LOSSY");
+  if (lost && options.allowLossy !== true) {
+    return blocked("CONVERSION_LOSSY_BLOCKED", "Review dropped input and explicitly set allowLossy to proceed.");
   }
-  const composed = jcalToIcs(parsed.components);
+  if ((original && !original.document) || diagnostics.some(d => d.status === "BLOCKED" ||
+      (d.severity === "error" && !(lost && ["PARSE_INVALID_LINE", "LINE_LIMIT", "ENCODING_REPLACEMENT"].includes(d.code))))) {
+    return blocked("CONVERSION_INVALID", "Input cannot be faithfully represented.");
+  }
+  const jcal = parsed?.components ?? rawToJcal(original!.document!.components, diagnostics);
+  const composed = jcalToIcs(jcal, options.limits);
   diagnostics.push(...composed.diagnostics);
-  if (!composed.text) {
-    diagnostics.push(diag("CONVERSION_SERIALIZATION_FAILED", "error", "jCal could not be serialized to iCalendar.", { status: "BLOCKED" }));
-    return {
-      ok: false,
-      from: "jcal",
-      to: options.to,
-      status: "BLOCKED",
-      output: "",
-      diagnostics,
-      verification: { performed: true, equivalent: false, identicalBytes: false, differences: 0 },
-      input: null,
-    };
+  if (!composed.text || composed.diagnostics.some(d => d.severity === "error")) {
+    return blocked("CONVERSION_SERIALIZATION_FAILED", "Serialization failed.");
   }
-  const reparsed = parseRaw(composed.text);
-  diagnostics.push(...reparsed.diagnostics.filter((diagnostic) => diagnostic.severity === "error"));
-  const calendarComponent = reparsed.document?.components.find((component) => component.name === "VCALENDAR");
-  if (!reparsed.document || !calendarComponent) {
-    diagnostics.push(diag("CONVERSION_VERIFICATION_FAILED", "error", "Serialized iCalendar could not be re-parsed.", { status: "BLOCKED" }));
-    return {
-      ok: false,
-      from: "jcal",
-      to: options.to,
-      status: "BLOCKED",
-      output: "",
-      diagnostics,
-      verification: { performed: true, equivalent: false, identicalBytes: false, differences: 0 },
-      input: null,
-    };
+  const back = validateCalendar(composed.text, options.limits);
+  if (!back.document || !back.valid || back.diagnostics.some(d => d.status === "BLOCKED" || d.status === "LOSSY")) {
+    diagnostics.push(...back.diagnostics);
+    return blocked("CONVERSION_VERIFICATION_FAILED", "Generated iCalendar failed validation.", 1);
   }
-  const hasUnknown = parsed.components.some(function check(component: (string | unknown[])[]): boolean {
-    const properties = component[1];
-    if (Array.isArray(properties) && properties.some((property) => Array.isArray(property) && property[2] === "unknown")) return true;
-    return component.slice(2).some((child) => Array.isArray(child) && check(child as (string | unknown[])[]));
-  });
-  const status: ConversionStatus = hasUnknown ? "PRESERVED" : "NORMALIZED";
-  if (hasUnknown) {
-    diagnostics.push(
-      diag("CONVERSION_PRESERVED", "info", "Some properties use the jCal unknown value type and are preserved verbatim.", {
-        status: "PRESERVED",
-      }),
-    );
+  if (!original) diagnostics.push(...back.diagnostics);
+  const comparison = original?.document ? compareDocuments(original.document, back.document) : undefined;
+  const roundtrip = rawToJcal(back.document.components, diagnostics);
+  if (!sameJcal(jcal, roundtrip) || comparison?.equivalentStructure === false) {
+    return blocked("CONVERSION_VERIFICATION_FAILED", "Typed calendar values changed on round trip.", comparison?.differences.length || 1);
   }
-  return {
-    ok: true,
-    from: "jcal",
-    to: options.to,
-    status,
-    output: composed.text,
-    diagnostics,
-    verification: { performed: true, equivalent: true, identicalBytes: false, differences: 0 },
-    input: null,
-  };
+  const output = to === "ics" ? composed.text : JSON.stringify(jcal, null, 2);
+  if (encoder.encode(output).length > max) return blocked("RESOURCE_LIMIT", "Converted output exceeds the configured byte limit.");
+  if (lost) diagnostics.push(diag("LOSSY_AUTHORIZED", "info", "Caller set allowLossy=true for this input digest.", { status: "LOSSY" }));
+  const preserved = diagnostics.some(d => d.status === "PRESERVED");
+  diagnostics.push(diag("CONVERSION_NORMALIZED", "info", "Converted typed values, parameter encoding, escaping and line folding."));
+  return { ok: true, from, to, status: lost ? "LOSSY" : preserved ? "PRESERVED" : "NORMALIZED",
+    output, diagnostics, input: source,
+    verification: { performed: true, equivalent: !lost, identicalBytes: false, differences: 0 } };
 }

@@ -6,6 +6,11 @@ export const DEFAULT_LIMITS = {
   maxComponents: 10_000,
   maxLineBytes: 256 * 1024,
   maxDepth: 16,
+  maxPhysicalLines: 120_000,
+  maxProperties: 80_000,
+  maxParameters: 128,
+  maxParameterValues: 512,
+  maxStringLength: 262_144,
 } as const;
 
 export interface RawParamValue {
@@ -46,11 +51,7 @@ export interface RawParseResult {
   diagnostics: Diagnostic[];
 }
 
-export interface RawParseOptions {
-  maxBytes?: number;
-  maxComponents?: number;
-  maxLineBytes?: number;
-}
+export type RawParseOptions = Partial<Record<keyof typeof DEFAULT_LIMITS, number>>;
 
 const NAME_RE = /^[A-Za-z0-9-]+$/;
 
@@ -86,7 +87,8 @@ export function unfoldLines(text: string): { lines: UnfoldedLine[]; continuation
   return { lines, continuations };
 }
 
-export function parseContentLine(input: string): { name: string; params: RawParam[]; value: string } | null {
+export function parseContentLine(input: string, limits: RawParseOptions = {}): { name: string; params: RawParam[]; value: string } | null {
+  if (/[\x00-\x08\x0a-\x1f\x7f]/.test(input)) return null;
   let inQuotes = false;
   let colon = -1;
   for (let i = 0; i < input.length; i += 1) {
@@ -107,6 +109,7 @@ export function parseContentLine(input: string): { name: string; params: RawPara
   for (const ch of left) {
     if (ch === '"') inQuotes = !inQuotes;
     if (ch === ";" && !inQuotes) {
+      if (segments.length >= (limits.maxParameters ?? DEFAULT_LIMITS.maxParameters)) return null;
       segments.push(buffer);
       buffer = "";
     } else {
@@ -121,25 +124,28 @@ export function parseContentLine(input: string): { name: string; params: RawPara
   const params: RawParam[] = [];
   for (const segment of segments.slice(1)) {
     const eq = segment.indexOf("=");
-    if (eq <= 0) {
-      params.push({ name: segment.trim().toUpperCase(), values: [] });
-      continue;
-    }
-    const paramName = segment.slice(0, eq).trim().toUpperCase();
+    if (eq <= 0 || !NAME_RE.test(segment.slice(0, eq))) return null;
+    const paramName = segment.slice(0, eq).toUpperCase();
     const rawValues = segment.slice(eq + 1);
     const values: RawParamValue[] = [];
     let current = "";
+    let closed = false;
     let quoted = false;
     let valueQuoted = false;
     for (const ch of rawValues) {
       if (ch === '"') {
+        if (closed || (!quoted && current.length > 0)) return null;
+        closed = quoted;
         quoted = !quoted;
         valueQuoted = true;
       } else if (ch === "," && !quoted) {
+        if (values.length + 1 >= (limits.maxParameterValues ?? DEFAULT_LIMITS.maxParameterValues)) return null;
+        closed = false;
         values.push({ value: current, quoted: valueQuoted });
         current = "";
         valueQuoted = false;
       } else {
+        if (closed) return null;
         current += ch;
       }
     }
@@ -151,7 +157,17 @@ export function parseContentLine(input: string): { name: string; params: RawPara
 }
 
 export function parseRaw(input: string | Uint8Array, options: RawParseOptions = {}): RawParseResult {
-  const limits = { ...DEFAULT_LIMITS, ...options };
+  const limits: Required<RawParseOptions> = { ...DEFAULT_LIMITS };
+  for (const key of Object.keys(limits) as (keyof RawParseOptions)[]) {
+    if (options[key] !== undefined) limits[key] = options[key]!;
+  }
+  function refuse(code: string, message: string): RawParseResult {
+    return { document: null, diagnostics: [diag(code, "error", message, { status: "BLOCKED" })] };
+  }
+  if (Object.values(limits).some(value => !Number.isSafeInteger(value) || value < 1)) {
+    return refuse("RESOURCE_LIMIT", "Limits must be positive safe integers.");
+  }
+  if (input.length > limits.maxBytes) return refuse("RESOURCE_LIMIT", "Input exceeds the byte limit.");
   const diagnostics: Diagnostic[] = [];
   let bytes: Uint8Array;
   if (typeof input === "string") {
@@ -169,14 +185,32 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
     return { document: null, diagnostics };
   }
 
+  let physical = 1;
+  for (let i = 0; i < bytes.length; i++) {
+    if (bytes[i] !== 10 && bytes[i] !== 13) continue;
+    if (bytes[i] === 13 && bytes[i + 1] === 10) i++;
+    if (i + 1 < bytes.length && ++physical > limits.maxPhysicalLines) {
+      return refuse("PHYSICAL_LINE_LIMIT", "Too many physical lines.");
+    }
+  }
   let text: string;
   try {
     text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   } catch {
-    text = new TextDecoder("utf-8").decode(bytes);
-    diagnostics.push(
-      diag("ENCODING_REPLACEMENT", "warning", "Input is not valid UTF-8; undecodable bytes were replaced."),
-    );
+    // RFC 5545 section 3.1 allows receivers to repair a fold inside a UTF-8 sequence.
+    const unfolded = new Uint8Array(bytes.length);
+    let n = 0;
+    for (let i = 0; i < bytes.length; i++) {
+      if (bytes[i] === 13 && bytes[i + 1] === 10 && (bytes[i + 2] === 32 || bytes[i + 2] === 9)) i += 2;
+      else unfolded[n++] = bytes[i]!;
+    }
+    try {
+      text = new TextDecoder("utf-8", { fatal: true }).decode(unfolded.subarray(0, n));
+      diagnostics.push(diag("UTF8_FOLD_RECOVERED", "info", "Decoded a folded UTF-8 sequence after unfolding bytes."));
+    } catch {
+      text = new TextDecoder("utf-8").decode(bytes);
+      diagnostics.push(diag("ENCODING_REPLACEMENT", "error", "Invalid UTF-8 sequences were replaced in the preview.", { status: "LOSSY" }));
+    }
   }
 
   if (text.includes("\u0000")) {
@@ -184,7 +218,12 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
     return { document: null, diagnostics };
   }
 
+  if (/^[ \t]|\n\n[ \t]/.test(text.replace(/\r\n?/g, "\n"))) {
+    return refuse("PARSE_INVALID_FOLD", "Continuation has no preceding content line.");
+  }
   const { lines } = unfoldLines(text);
+  let propertyCount = 0;
+  const encoder = new TextEncoder();
   const roots: RawComponent[] = [];
   const stack: RawComponent[] = [];
   let componentCount = 0;
@@ -193,7 +232,8 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
   for (const entry of lines) {
     const lineText = entry.text;
     if (lineText.length === 0) continue;
-    if (new TextEncoder().encode(lineText).byteLength > limits.maxLineBytes) {
+    if (diagnostics.length >= 1024) return refuse("DIAGNOSTIC_LIMIT", "Too many input errors.");
+    if (lineText.length > limits.maxStringLength || encoder.encode(lineText).byteLength > limits.maxLineBytes) {
       diagnostics.push(
         diag("LINE_LIMIT", "error", `Line ${entry.line} exceeds the maximum supported line length.`, {
           sourcePath: `line:${entry.line}`,
@@ -203,7 +243,7 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
       continue;
     }
 
-    const parsed = parseContentLine(lineText);
+    const parsed = parseContentLine(lineText, limits);
     if (!parsed) {
       diagnostics.push(
         diag("PARSE_INVALID_LINE", "error", `Line ${entry.line} is not a valid iCalendar content line.`, {
@@ -215,6 +255,9 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
       continue;
     }
 
+    if ((parsed.name === "BEGIN" || parsed.name === "END") && (parsed.params.length || !NAME_RE.test(parsed.value))) {
+      return refuse("PARSE_INVALID_COMPONENT", "Malformed component delimiter.");
+    }
     if (parsed.name === "BEGIN") {
       const componentName = parsed.value.trim().toUpperCase();
       if (!NAME_RE.test(componentName)) {
@@ -285,6 +328,7 @@ export function parseRaw(input: string | Uint8Array, options: RawParseOptions = 
       continue;
     }
 
+    if (++propertyCount > limits.maxProperties) return refuse("PROPERTY_LIMIT", "Too many properties.");
     parent.properties.push({
       name: parsed.name,
       params: parsed.params,
@@ -355,8 +399,13 @@ export function getProperties(component: RawComponent, name: string): RawPropert
   return component.properties.filter((property) => property.name === name);
 }
 
+export function decodeParameter(value: string): string {
+  return value.replace(/\^['^n]/g, (pair) => pair === "^n" ? "\n" : pair === "^'" ? '"' : "^");
+}
+
 export function paramValue(property: RawProperty, name: string): string | undefined {
-  return property.params.find((param) => param.name === name)?.values[0]?.value;
+  const raw = property.params.find((param) => param.name === name)?.values[0]?.value;
+  return raw === undefined ? undefined : decodeParameter(raw);
 }
 
 export function decodeTextValue(value: string): string {

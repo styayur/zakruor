@@ -46,6 +46,10 @@ jobs:
       - name: Cross-check with Python icalendar
         run: npm run test:crosscheck
 
+      - run: node tools/installed-smoke.mjs
+      - run: node tools/jcal-crosscheck.mjs
+      - run: node tools/time-crosscheck.mjs
+
       - name: License audit
         run: npm run license-audit
 

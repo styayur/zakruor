@@ -72,7 +72,7 @@ function runPython(python, files) {
 function bundleCheck(python) {
   const bundlePath = "fixtures/bundles/valid-bundle.json";
   const bundle = JSON.parse(readFileSync(bundlePath, "utf8"));
-  const imported = importDiscoveryBundle(bundle, { dtstamp: "20260101T000000Z" });
+  const imported = importDiscoveryBundle(bundle, { allowLossy: true, dtstamp: "20260101T000000Z" });
   if (!imported.ok || !imported.ics) {
     return { file: bundlePath, differences: ["bundle import did not produce ICS"], included: 0 };
   }
@@ -114,7 +114,14 @@ function main() {
     const node = nodeSkeleton(file);
     const pythonEntry = pythonByFile.get(file.replace(/\\/g, "/")) ?? { parsed: false, error: "missing", events: [] };
     const comparison = compareSkeletons(file, node, pythonEntry);
-    if (!node.ok) comparison.differences.unshift(...node.errors);
+    // The original Unicode sample intentionally references an undefined timezone.
+    // Keep the independent value comparison and require the precise refusal as well.
+    if (file === join(ICS_DIR, "unicode-folded.ics")) {
+      comparison.rejection = node.errors;
+      if (node.ok || node.errors.length !== 1 || !node.errors[0].startsWith("TZID_WITHOUT_VTIMEZONE:")) {
+        comparison.differences.push("Expected exactly one undefined timezone error.");
+      }
+    } else if (!node.ok) comparison.differences.unshift(...node.errors);
     return comparison;
   });
 

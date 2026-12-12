@@ -82,7 +82,7 @@ describe("round trips and original restoration", () => {
 
   for (const name of convertible) {
     it(`round-trips ${name} through jCal without structural loss`, () => {
-      const original = readFixture("ics", name);
+      const original = readFixture("ics", name === "unicode-folded.ics" ? "unicode-folded-defined.ics" : name);
       const toJcal = convertCalendar(original, { to: "jcal" });
       expect(toJcal.ok, `${name} to jcal`).toBe(true);
       const back = convertCalendar(toJcal.output, { to: "ics" });
