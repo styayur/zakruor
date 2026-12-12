@@ -7,6 +7,8 @@ export interface TimezoneInfo {
   hasDefinition: boolean;
   observances: number;
   component?: RawComponent;
+  standard?: string;
+  daylight?: string;
 }
 
 export interface SemanticEvent {

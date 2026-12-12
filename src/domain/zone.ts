@@ -35,7 +35,7 @@ function annualRule(start: CalendarTime, value: string, from: number, to: number
   if (!rule || rule.freq !== "YEARLY" || rule.count || rule.interval !== 1 || rule.unsupported.length ||
       rule.bysetpos || rule.byyearday || rule.byweekno ||
       rule.bymonth?.length !== 1 || rule.bymonthday && rule.byday || (rule.bymonthday?.length ?? 0) > 1 ||
-      (rule.byday && (rule.byday.length !== 1 || !/^[+-]?[1-4][A-Z]{2}$/.test(rule.byday[0]!)))) return undefined;
+      (rule.byday && (rule.byday.length !== 1 || !/^[+-]?[1-5][A-Z]{2}$/.test(rule.byday[0]!)))) return undefined;
   const until = rule.until && parseTime(rule.until).time;
   if (until && (until.kind !== "utc" || until.second === 60)) return undefined;
   const month = rule.bymonth[0]!;
@@ -54,6 +54,7 @@ function annualRule(start: CalendarTime, value: string, from: number, to: number
       const diff = WEEKDAYS.indexOf(pattern.slice(-2)) - weekday({ ...start, year, month, day: anchor });
       day = anchor + direction * ((diff * direction + 7) % 7 + 7 * (Math.abs(ordinal) - 1));
     }
+    if (day < 1 || day > last) return undefined;
     const wall = civilSeconds({ ...start, year, month, day });
     if (wall < civilSeconds(start) || until && wall - from > civilSeconds(until)) return undefined;
     return { wall, from, to };

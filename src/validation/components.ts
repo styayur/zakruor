@@ -189,6 +189,10 @@ export function validateComponents(root: RawComponent, calendarIndex: number, di
     for (const child of component.components) visit(child, component);
   }
 
+  const tzname = (component: RawComponent | undefined) => {
+    const value = component && getProperty(component, "TZNAME")?.value;
+    return value === undefined ? undefined : decodeTextValue(value);
+  };
   for (const zone of root.components.filter(child => child.name === "VTIMEZONE")) {
     const tzid = decodeTextValue(getProperty(zone, "TZID")?.value ?? "");
     const start = diagnostics.length;
@@ -201,7 +205,10 @@ export function validateComponents(root: RawComponent, calendarIndex: number, di
       }));
     }
     definitions.set(tzid, rules);
-    timezones.push({ calendarIndex, tzid, hasDefinition: valid, observances: zone.components.length, component: zone });
+    const standard = zone.components.find(child => child.name === "STANDARD");
+    const daylight = zone.components.find(child => child.name === "DAYLIGHT");
+    timezones.push({ calendarIndex, tzid, hasDefinition: valid, observances: zone.components.length, component: zone,
+      standard: tzname(standard), daylight: tzname(daylight) });
   }
   visit({ ...root, components: root.components.filter(child => child.name !== "VTIMEZONE") });
   for (const [tzid, sourcePath] of required) {

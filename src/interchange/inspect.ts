@@ -54,7 +54,7 @@ export interface InspectionResult {
     method?: string;
     counts: Record<string, number>;
     unknownComponents: string[];
-    timezones: { tzid: string; hasDefinition: boolean; observances: number; referenced: boolean }[];
+    timezones: { tzid: string; hasDefinition: boolean; observances: number; referenced: boolean; standard?: string; daylight?: string }[];
   } | null;
   events: EventView[];
   diagnostics: Diagnostic[];
@@ -218,6 +218,8 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
         tzid: zone.tzid,
         hasDefinition: zone.hasDefinition,
         observances: zone.observances,
+        standard: zone.standard,
+        daylight: zone.daylight,
         referenced: referencedTzids.has(zoneKey(zone.calendarIndex, zone.tzid)),
       })),
     },
