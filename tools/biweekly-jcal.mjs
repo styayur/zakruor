@@ -3,12 +3,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 
-const dir = "test-results/biweekly";
-mkdirSync(dir, { recursive: true });
+const dir = mkdtempSync("test-results/reader-");
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const input = readFileSync("test-results/strict-jcal.json");
 const corpus = JSON.parse(input);
@@ -27,15 +26,11 @@ const dependencies = [
 }));
 const classpath = [dir];
 for (const dep of dependencies) {
-  const file = join(dir, dep.artifact + "-" + dep.version + ".jar");
-  if (!existsSync(file)) {
-    const response = await fetch(dep.url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
-    assert.equal(response.status, 200);
-    const bytes = Buffer.from(await response.arrayBuffer());
-    assert.equal(sha(bytes), dep.sha256);
-    writeFileSync(file, bytes, { flag: "wx" });
-  }
-  assert.equal(sha(readFileSync(file)), dep.sha256);
+  const name = dep.artifact + "-" + dep.version + ".jar";
+  const bytes = readFileSync(join("test-results", "biweekly", name));
+  assert.equal(sha(bytes), dep.sha256);
+  const file = join(dir, name);
+  writeFileSync(file, bytes, { flag: "wx" });
   classpath.push(file);
 }
 
