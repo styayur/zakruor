@@ -94,6 +94,27 @@ export function inCalendarRange(time: CalendarTime): boolean {
   return time.year >= 1 && time.year <= 9999;
 }
 
+export function dayNumber(time: Pick<CalendarTime, "year" | "month" | "day">): number {
+  const date = new Date(0);
+  date.setUTCFullYear(time.year, time.month - 1, time.day);
+  return date.getTime() / 86400000;
+}
+
+export function fromDayNumber(value: number): { year: number; month: number; day: number } {
+  const date = new Date(value * 86400000);
+  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+}
+
+export function yearDay(time: Pick<CalendarTime, "year" | "month" | "day">): number {
+  let day = time.day;
+  for (let month = 1; month < time.month; month++) day += daysInMonth(time.year, month);
+  return day;
+}
+
+export function daysInYear(year: number): number {
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0) ? 366 : 365;
+}
+
 // UTC setters give calendar arithmetic independent of the host zone. Date.UTC maps 0001..0099 to 1901..1999.
 function civilDate(time: CalendarTime, days = 0): Date {
   const date = new Date(0);

@@ -33,6 +33,7 @@ type Annual = (year: number) => Transition | undefined;
 function annualRule(start: CalendarTime, value: string, from: number, to: number): Annual | undefined {
   const rule = parseRruleParts(value);
   if (!rule || rule.freq !== "YEARLY" || rule.count || rule.interval !== 1 || rule.unsupported.length ||
+      rule.bysetpos || rule.byyearday || rule.byweekno ||
       rule.bymonth?.length !== 1 || rule.bymonthday && rule.byday || (rule.bymonthday?.length ?? 0) > 1 ||
       (rule.byday && (rule.byday.length !== 1 || !/^[+-]?[1-4][A-Z]{2}$/.test(rule.byday[0]!)))) return undefined;
   const until = rule.until && parseTime(rule.until).time;

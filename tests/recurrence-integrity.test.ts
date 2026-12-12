@@ -131,7 +131,7 @@ describe("recurrence set construction", () => {
     "rejects invalid %s", rule => expect(parseRruleParts(rule)).toBeNull(),
   );
 
-  it.each(["FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1", "FREQ=YEARLY;BYMONTH=1;BYDAY=1WE", "FREQ=HOURLY;BYMINUTE=20"])(
+  it.each(["FREQ=HOURLY;BYMINUTE=20", "FREQ=DAILY;BYHOUR=9", "FREQ=SECONDLY;BYSECOND=0"])(
     "retains unsupported %s without speculative expansion", rule => {
       const input = weeklyRule(rule);
       expect(validateCalendar(input).unsupported).toContain("RRULE_UNSUPPORTED");

@@ -2,7 +2,7 @@ import { decodeTextValue, getProperty, paramValue, type RawComponent, type RawDo
 import { diag, type Diagnostic } from "../../diagnostics/diagnostics.js";
 import { CORE_VEVENT_PROPERTIES, UNDERSTOOD_COMPONENTS, type SemanticCalendar, type SemanticEvent, type TimezoneInfo } from "../../domain/model.js";
 import { civilSeconds, formatTime, parseDuration, parseTime, type CalendarTime } from "../../domain/time.js";
-import { parseRruleParts, recurrenceIssue } from "../../domain/rrule.js";
+import { EXPANDABLE_FREQUENCIES, parseRruleParts, recurrenceIssue } from "../../domain/rrule.js";
 import { applyDuration, sameDomain } from "../../domain/recurrence.js";
 import { comparisonSeconds, type ZoneRules } from "../../domain/zone.js";
 import { validateComponents } from "../../validation/components.js";
@@ -90,7 +90,7 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
     else {
       const issue = start && recurrenceIssue(start, parsed);
       if (issue) error("RRULE_START_MISMATCH", issue);
-      if (!["DAILY", "WEEKLY"].includes(parsed.freq) || parsed.unsupported.length) {
+      if (parsed.unsupported.length || !EXPANDABLE_FREQUENCIES.includes(parsed.freq)) {
         preserved("RRULE_UNSUPPORTED", "This frequency or rule part is retained without expansion.");
       }
       if (parsed.until && start && !issue) {

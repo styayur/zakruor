@@ -1,7 +1,7 @@
 import { getProperty, paramValue } from "../document/raw.js";
 import type { ExpandedInstance, ExpansionResult, SemanticEvent } from "./model.js";
-import { matchesDay, parseRruleParts, recurrenceIssue, WEEKDAYS, type ParsedRrule } from "./rrule.js";
-import { addDays, addSeconds, civilSeconds, formatTime, inCalendarRange, parseDuration, parseTime, weekday, type CalendarTime } from "./time.js";
+import { EXPANDABLE_FREQUENCIES, intervalDays, parseRruleParts, recurrenceIssue, WEEKDAYS, type ParsedRrule } from "./rrule.js";
+import { addDays, addSeconds, civilSeconds, dayNumber, formatTime, inCalendarRange, parseDuration, parseTime, weekday, type CalendarTime } from "./time.js";
 import { comparisonSeconds, type ZoneRules } from "./zone.js";
 
 export { parseRruleParts };
@@ -50,22 +50,38 @@ function instanceEnd(event: SemanticEvent, start: CalendarTime, zone?: ZoneRules
   return advance(start, event.durationSeconds ?? (start.kind === "date" ? 86400 : 0), zone);
 }
 
-function* candidateDays(start: CalendarTime, rule?: ParsedRrule): Generator<CalendarTime> {
-  yield start;
-  if (!rule) return;
-  if (rule.freq === "DAILY") {
-    for (let day = rule.interval; ; day += rule.interval) yield addDays(start, day);
+function* candidateDays(start: CalendarTime, rule: ParsedRrule | undefined, maxYear: number): Generator<CalendarTime> {
+  if (!rule) {
+    yield start;
+    return;
   }
-  const first = WEEKDAYS.indexOf(rule.wkst);
-  const offset = (weekday(start) - first + 7) % 7;
-  const days = rule.byday?.map((day) => (WEEKDAYS.indexOf(day) - first + 7) % 7) ?? [offset];
-  days.sort((a, b) => a - b);
-  for (let week = 0; ; week += rule.interval) {
-    for (const day of days) {
-      const delta = week * 7 + day - offset;
-      if (delta > 0) yield addDays(start, delta);
+  const first = dayNumber(start);
+  const bound = dayNumber({ year: maxYear, month: 12, day: 31 });
+  let previous = first - 1;
+  for (let index = 0; ; index++) {
+    for (const time of intervalDays(start, rule, index)) {
+      const number = dayNumber(time);
+      // Candidates before DTSTART never enter the set, and a repeated day is never counted twice.
+      if (number < first || number <= previous) continue;
+      previous = number;
+      yield number === first ? start : time;
     }
+    if (!intervalStart(start, rule, index + 1, bound)) return;
   }
+}
+
+function intervalStart(start: CalendarTime, rule: ParsedRrule, index: number, bound: number): boolean {
+  let number: number;
+  if (rule.freq === "YEARLY") {
+    number = dayNumber({ year: start.year + index * rule.interval, month: 1, day: 1 });
+  } else if (rule.freq === "MONTHLY") {
+    const monthIndex = start.month - 1 + index * rule.interval;
+    number = dayNumber({ year: start.year + Math.floor(monthIndex / 12), month: ((monthIndex % 12) + 12) % 12 + 1, day: 1 });
+  } else {
+    const offset = rule.freq === "WEEKLY" ? (weekday(start) - WEEKDAYS.indexOf(rule.wkst) + 7) % 7 : 0;
+    number = dayNumber(start) - offset + index * rule.interval * (rule.freq === "WEEKLY" ? 7 : 1);
+  }
+  return Number.isFinite(number) && number <= bound;
 }
 
 export function expandRecurrence(event: SemanticEvent, allEvents: readonly SemanticEvent[], options: ExpansionOptions = {}): ExpansionResult {
@@ -85,7 +101,7 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
   if (rule) {
     const problem = recurrenceIssue(start, rule);
     if (problem) return unavailable(problem);
-    if (rule.unsupported.length || !["DAILY", "WEEKLY"].includes(rule.freq)) {
+    if (rule.unsupported.length || !EXPANDABLE_FREQUENCIES.includes(rule.freq)) {
       return unavailable("Unsupported recurrence parts: " + [rule.freq, ...rule.unsupported].join(", ") + ".");
     }
   }
@@ -127,10 +143,13 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
   const dates = new Map<number, CalendarTime>();
   let generated = 0;
   let truncated = false;
-  for (const time of candidateDays(start, rule)) {
+  let stopped = false;
+  const maxYear = Math.min(9999, start.year + Math.min(years, 10) + 1);
+  for (const time of candidateDays(start, rule, maxYear)) {
     if (options.budget && --options.budget.remaining < 0) return unavailable("Document recurrence work limit reached.");
     if (!inCalendarRange(time)) {
       truncated = true;
+      stopped = true;
       break;
     }
     const wall = civilSeconds(time);
@@ -139,22 +158,30 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
     const key = wall - (resolution?.offset ?? 0);
     if (until && key > civilSeconds(until)) {
       if (!generated) return unavailable("UNTIL precedes DTSTART.");
+      stopped = true;
       break;
     }
     if (wall > horizon) {
       truncated = true;
+      stopped = true;
       break;
     }
     // Explicit DTSTART counts first. Generated wall times inside a DST gap never consume COUNT.
-    if (time !== start && (resolution?.gap || rule && !matchesDay(time, rule))) continue;
+    if (time !== start && resolution?.gap) continue;
     generated++;
     if (!excluded.has(key)) dates.set(key, time);
-    if (rule?.count === generated) break;
+    if (rule?.count === generated) {
+      stopped = true;
+      break;
+    }
     if (dates.size > limit) {
       truncated = true;
+      stopped = true;
       break;
     }
   }
+  // A bounded interval walk that never reached COUNT, UNTIL or a limit cannot prove the series ended.
+  if (rule && !stopped) truncated = true;
   const extra = new Set<number>();
   for (const time of event.rdates) {
     const key = keyOf(time);
