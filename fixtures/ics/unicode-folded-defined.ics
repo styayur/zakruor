@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Example Corp//Calendar 1.0//EN
+BEGIN:VEVENT
+UID:unicode-1@example.com
+DTSTAMP:20240102T101500Z
+DTSTART;TZID=Asia/Shanghai:20240210T100000
+DTEND;TZID=Asia/Shanghai:20240210T113000
+SUMMARY:Quarterly review – 会议 with international guests from across t
+ he region and beyond
+DESCRIPTION:第一行\n第二行 with a comma\, a semicolon\; and a backsla
+ sh\\ inside the text value.
+LOCATION:Zoom
+END:VEVENT
+BEGIN:VTIMEZONE
+TZID:Asia/Shanghai
+BEGIN:STANDARD
+DTSTART:19910915T020000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0800
+TZNAME:CST
+END:STANDARD
+END:VTIMEZONE
+END:VCALENDAR

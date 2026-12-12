@@ -2,6 +2,7 @@ import { parseRaw, type RawDocument, type RawParseOptions } from "../document/ra
 import { diag, type Diagnostic } from "../diagnostics/diagnostics.js";
 import { parseSemantic } from "../adapters/ical/semantic.js";
 import { expandRecurrence } from "../domain/recurrence.js";
+import { compileZone } from "../domain/zone.js";
 import { formatTime, type CalendarTime } from "../domain/time.js";
 import type { ExpansionResult, SemanticEvent } from "../domain/model.js";
 import { VERSION } from "../version.js";
@@ -123,16 +124,30 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
   const semantic = parseSemantic(document);
   diagnostics.push(...semantic.diagnostics);
   const calendar = semantic.calendar;
-  const referencedTzids = new Set(calendar.events.flatMap((event) => event.timezoneRefs));
-
-  const seriesKeys = new Set(calendar.events.filter((event) => event.uid && !event.recurrenceId).map((event) => event.uid!));
+  const zoneKey = (index: number | undefined, name?: string) => JSON.stringify([index, name]);
+  const referencedTzids = new Set(calendar.events.flatMap(event => event.timezoneRefs.map(tzid => zoneKey(event.calendarIndex, tzid))));
+  const zones = new Map(calendar.timezones.map(item => [
+    zoneKey(item.calendarIndex, item.tzid), item.hasDefinition && item.component ? compileZone(item.component) : undefined,
+  ]));
+  const seriesKey = (event: SemanticEvent) => JSON.stringify([event.calendarIndex, event.uid]);
+  const series = new Map<string, SemanticEvent[]>();
+  for (const event of calendar.events) {
+    if (!event.uid) continue;
+    const key = seriesKey(event);
+    const group = series.get(key) ?? [];
+    group.push(event);
+    series.set(key, group);
+  }
+  const budget = { remaining: 100_000 };
   const views: EventView[] = [];
   for (const event of calendar.events) {
-    const isSeries = Boolean(event.uid && !event.recurrenceId && seriesKeys.has(event.uid)) && (Boolean(event.rrule) || event.rdates.length > 0);
+    const isSeries = Boolean(event.uid && !event.recurrenceId) && (event.rrule !== undefined || event.rdates.length > 0 || event.exdates.length > 0);
     let expansion: ExpansionResult | null = null;
     if (isSeries) {
-      expansion = expandRecurrence(event, calendar.events, { maxInstances: options.maxInstances ?? 1000 });
-      if (!expansion.expandable && event.rrule) {
+      expansion = expandRecurrence(event, series.get(seriesKey(event)) ?? [], {
+        maxInstances: options.maxInstances, zone: zones.get(zoneKey(event.calendarIndex, event.start?.tzid)), budget,
+      });
+      if (!expansion.expandable) {
         diagnostics.push(
           diag("RECURRENCE_NOT_EXPANDED", "warning", expansion.reason ?? "Recurrence is preserved but not expanded.", {
             sourcePath: event.path,
@@ -147,8 +162,6 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
           }),
         );
       }
-    } else if (event.rrule) {
-      expansion = expandRecurrence(event, calendar.events, { maxInstances: 1 });
     }
     views.push(eventView(event, expansion ? recurrenceView(expansion, options.instancePreview ?? 10) : null, isSeries));
   }
@@ -160,27 +173,27 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
     for (const name of event.extensionProperties) preserved.add(`extension ${name} (verbatim)`);
     if (event.start?.kind === "floating") preserved.add("floating local time (no UTC instant inferred)");
     for (const tzid of event.timezoneRefs) {
-      if (!calendar.timezones.some((zone) => zone.tzid === tzid)) preserved.add(`TZID ${tzid} without VTIMEZONE`);
+      if (!zones.has(zoneKey(event.calendarIndex, tzid))) preserved.add(`TZID ${tzid} without VTIMEZONE`);
     }
   }
   for (const name of calendar.unknownComponents) preserved.add(`component ${name} (verbatim)`);
   for (const diagnostic of diagnostics) {
-    if (diagnostic.code === "RECURRENCE_NOT_EXPANDED" && diagnostic.message) unsupported.add(diagnostic.message);
+    if (diagnostic.code === "RECURRENCE_NOT_EXPANDED" || diagnostic.code.includes("UNSUPPORTED")) unsupported.add(diagnostic.message);
   }
 
   const understood: string[] = [
     "iCalendar 2.0 structural parsing (RFC 5545 content lines)",
     "VEVENT identity, UID, SEQUENCE, STATUS",
     "DTSTART / DTEND / DURATION time semantics (DATE, FLOATING, ZONED, UTC)",
-    "VTIMEZONE definition presence and TZID references",
-    "VALARM presence",
+    "VTIMEZONE references and supported observance rules",
+    "VALARM structure and trigger constraints",
     "jCal conversion (RFC 7265 subset)",
     "DAILY and WEEKLY recurrence expansion within declared limits",
   ];
   const notes = [
     "Preserved data is carried verbatim; it is not proof that a target calendar understands it.",
     "No UTC instant is inferred for floating or zoned times.",
-    "IANA time zone rules are not embedded; VTIMEZONE definitions are preserved but not expanded across DST.",
+    "DST arithmetic uses supported VTIMEZONE definitions in this calendar. No system zone database is used.",
   ];
 
   const counts = { error: 0, warning: 0, info: 0 };
@@ -201,7 +214,7 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
         tzid: zone.tzid,
         hasDefinition: zone.hasDefinition,
         observances: zone.observances,
-        referenced: referencedTzids.has(zone.tzid),
+        referenced: referencedTzids.has(zoneKey(zone.calendarIndex, zone.tzid)),
       })),
     },
     events: views,
@@ -217,7 +230,8 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
 }
 
 export function inspectCalendar(input: string | Uint8Array, options: RawParseOptions & { maxInstances?: number } = {}): InspectionResult {
-  const raw = parseRaw(input, options);
+  const { maxInstances, ...limits } = options;
+  const raw = parseRaw(input, limits);
   const diagnostics = [...raw.diagnostics];
   if (!raw.document) {
     return {
@@ -232,5 +246,5 @@ export function inspectCalendar(input: string | Uint8Array, options: RawParseOpt
       document: null,
     };
   }
-  return inspectParsed(raw.document, diagnostics, options);
+  return inspectParsed(raw.document, diagnostics, { maxInstances });
 }

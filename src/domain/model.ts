@@ -2,6 +2,7 @@ import type { RawComponent } from "../document/raw.js";
 import type { CalendarTime } from "./time.js";
 
 export interface TimezoneInfo {
+  calendarIndex?: number;
   tzid: string;
   hasDefinition: boolean;
   observances: number;
@@ -9,6 +10,8 @@ export interface TimezoneInfo {
 }
 
 export interface SemanticEvent {
+  calendarIndex?: number;
+  expansionIssue?: string;
   path: string;
   uid?: string;
   summary?: string;
@@ -17,9 +20,11 @@ export interface SemanticEvent {
   end?: CalendarTime;
   endSource?: "dtend" | "duration" | "default";
   durationSeconds?: number;
+  duration?: string;
   recurrenceId?: CalendarTime;
   rrule?: string;
   rdates: CalendarTime[];
+  periods?: { start: CalendarTime; end?: CalendarTime; duration?: string }[];
   exdates: CalendarTime[];
   status?: string;
   sequence?: number;

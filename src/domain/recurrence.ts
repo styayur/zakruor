@@ -1,317 +1,189 @@
+import { getProperty, paramValue } from "../document/raw.js";
 import type { ExpandedInstance, ExpansionResult, SemanticEvent } from "./model.js";
-import { addDays, addSeconds, formatTime, parseDuration, parseTime, wallKey, weekday, type CalendarTime } from "./time.js";
+import { matchesDay, parseRruleParts, recurrenceIssue, WEEKDAYS, type ParsedRrule } from "./rrule.js";
+import { addDays, addSeconds, civilSeconds, formatTime, inCalendarRange, parseDuration, parseTime, weekday, type CalendarTime } from "./time.js";
+import type { ZoneRules } from "./zone.js";
 
-const WEEKDAY_INDEX: Record<string, number> = { MO: 0, TU: 1, WE: 2, TH: 3, FR: 4, SA: 5, SU: 6 };
-const INDEX_WEEKDAY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+export { parseRruleParts };
+export const MAX_INSTANCES = 1000;
 
 export interface ExpansionOptions {
   maxInstances?: number;
   horizonYears?: number;
+  zone?: ZoneRules;
+  budget?: { remaining: number };
 }
 
-interface ParsedRrule {
-  freq: string;
-  interval: number;
-  count?: number;
-  until?: string;
-  byday?: string[];
-  wkst: string;
-  unsupported: string[];
+function unavailable(reason: string): ExpansionResult {
+  return { expandable: false, reason, instances: [], truncated: false, total: 0 };
 }
 
-export function parseRruleParts(value: string): ParsedRrule | null {
-  const parts = new Map<string, string>();
-  for (const segment of value.split(";")) {
-    if (!segment) continue;
-    const eq = segment.indexOf("=");
-    if (eq <= 0) return null;
-    const key = segment.slice(0, eq).trim().toUpperCase();
-    const partValue = segment.slice(eq + 1).trim().toUpperCase();
-    if (parts.has(key)) return null;
-    parts.set(key, partValue);
+export function sameDomain(a: CalendarTime, b: CalendarTime): boolean {
+  return a.kind === b.kind && a.tzid === b.tzid && a.offsetMinutes === b.offsetMinutes;
+}
+
+function advance(time: CalendarTime, seconds: number, zone?: ZoneRules): CalendarTime | undefined {
+  if (time.second === 60 || !Number.isSafeInteger(seconds)) return undefined;
+  if (time.kind === "zoned") return zone?.advance(time, seconds);
+  const end = addSeconds(time, seconds);
+  return inCalendarRange(end) ? end : undefined;
+}
+
+export function applyDuration(start: CalendarTime, value: string, zone?: ZoneRules): CalendarTime | undefined {
+  const duration = parseDuration(value);
+  if (!duration.ok || start.kind === "date" && /T/i.test(value)) return undefined;
+  const afterDays = addDays(start, duration.nominalDays);
+  if (!inCalendarRange(afterDays)) return undefined;
+  return advance(afterDays, duration.exactSeconds, zone);
+}
+
+function instanceEnd(event: SemanticEvent, start: CalendarTime, zone?: ZoneRules): CalendarTime | undefined {
+  if (event.duration) return applyDuration(start, event.duration, zone);
+  if (event.end && event.start) {
+    if (!sameDomain(event.start, event.end) || event.end.second === 60) return undefined;
+    const from = zone?.resolve(event.start), to = zone?.resolve(event.end);
+    if (zone && (!from || !to)) return undefined;
+    const span = civilSeconds(event.end) - civilSeconds(event.start) + (from?.offset ?? 0) - (to?.offset ?? 0);
+    if (span <= 0) return undefined;
+    return advance(start, span, zone);
   }
-  const freq = parts.get("FREQ");
-  if (!freq) return null;
-  const supported = new Set(["FREQ", "INTERVAL", "COUNT", "UNTIL", "BYDAY", "WKST"]);
-  const unsupported = [...parts.keys()].filter((key) => !supported.has(key));
-  const interval = Number(parts.get("INTERVAL") ?? "1");
-  if (!Number.isInteger(interval) || interval < 1) return null;
-  const countValue = parts.get("COUNT");
-  const count = countValue === undefined ? undefined : Number(countValue);
-  if (count !== undefined && (!Number.isInteger(count) || count < 1)) return null;
-  const bydayValue = parts.get("BYDAY");
-  const byday = bydayValue ? bydayValue.split(",") : undefined;
-  if (byday && byday.some((day) => !/^(MO|TU|WE|TH|FR|SA|SU)$/.test(day))) {
-    return { freq, interval, count, until: parts.get("UNTIL"), byday, wkst: parts.get("WKST") ?? "MO", unsupported: [...unsupported, "BYDAY-ORDINAL"] };
+  return advance(start, event.durationSeconds ?? (start.kind === "date" ? 86400 : 0), zone);
+}
+
+function* candidateDays(start: CalendarTime, rule?: ParsedRrule): Generator<CalendarTime> {
+  yield start;
+  if (!rule) return;
+  if (rule.freq === "DAILY") {
+    for (let day = rule.interval; ; day += rule.interval) yield addDays(start, day);
   }
-  const wkst = parts.get("WKST") ?? "MO";
-  if (!(wkst in WEEKDAY_INDEX)) return null;
-  return { freq, interval, count, until: parts.get("UNTIL"), byday, wkst, unsupported };
-}
-
-function untilComparisonTime(until: string): { time?: CalendarTime; kind?: string; error?: string } {
-  const parsed = parseTime(until);
-  if (!parsed.ok || !parsed.time) return { error: parsed.error };
-  return { time: parsed.time, kind: parsed.time.kind };
-}
-
-function untilIsUnsafe(start: CalendarTime, until: CalendarTime): string | null {
-  if (start.kind === "date" && until.kind !== "date") return "UNTIL must be a DATE when DTSTART is a DATE.";
-  if (start.kind !== "date" && until.kind === "date") return "UNTIL must be a DATE-TIME when DTSTART is a DATE-TIME.";
-  if (until.kind === "zoned") {
-    if (start.kind !== "zoned" || start.tzid !== until.tzid) {
-      return "UNTIL mixes time zone semantics that Zakruor v0.1.0 cannot compare safely.";
+  const first = WEEKDAYS.indexOf(rule.wkst);
+  const offset = (weekday(start) - first + 7) % 7;
+  const days = rule.byday?.map((day) => (WEEKDAYS.indexOf(day) - first + 7) % 7) ?? [offset];
+  days.sort((a, b) => a - b);
+  for (let week = 0; ; week += rule.interval) {
+    for (const day of days) {
+      const delta = week * 7 + day - offset;
+      if (delta > 0) yield addDays(start, delta);
     }
   }
-  if (until.kind === "utc" && start.kind !== "utc") {
-    return "UNTIL is UTC while DTSTART is not; comparing them requires full time zone rules that v0.1.0 does not implement.";
-  }
-  if (until.kind === "offset" || start.kind === "offset") {
-    return "Numeric offset times cannot be compared safely in recurrence rules.";
-  }
-  return null;
-}
-
-function compareTime(a: CalendarTime, b: CalendarTime): number {
-  const ka = wallKey(a);
-  const kb = wallKey(b);
-  return ka < kb ? -1 : ka > kb ? 1 : 0;
-}
-
-function buildOverrides(event: SemanticEvent, allEvents: readonly SemanticEvent[]): Map<string, SemanticEvent[]> {
-  const map = new Map<string, SemanticEvent[]>();
-  if (!event.uid || event.recurrenceId) return map;
-  for (const candidate of allEvents) {
-    if (candidate.uid !== event.uid || !candidate.recurrenceId) continue;
-    const key = wallKey(candidate.recurrenceId);
-    const list = map.get(key) ?? [];
-    list.push(candidate);
-    map.set(key, list);
-  }
-  return map;
-}
-
-function instanceEnd(event: SemanticEvent, start: CalendarTime): CalendarTime | undefined {
-  if (event.durationSeconds !== undefined) return addSeconds(start, event.durationSeconds);
-  return undefined;
 }
 
 export function expandRecurrence(event: SemanticEvent, allEvents: readonly SemanticEvent[], options: ExpansionOptions = {}): ExpansionResult {
-  const maxInstances = options.maxInstances ?? 1000;
-  const horizonYears = options.horizonYears ?? 10;
   const start = event.start;
-  if (!start) {
-    return { expandable: false, reason: "Event has no usable DTSTART.", instances: [], truncated: false, total: 0 };
+  if (!start || start.kind === "offset" || start.kind === "unknown" || start.second === 60) {
+    return unavailable("DTSTART has no safely expandable time.");
   }
-  const overrides = buildOverrides(event, allEvents);
-  const notRecurring = !event.rrule && event.rdates.length === 0 && overrides.size === 0;
-  if (notRecurring) {
-    const cancelled = event.status === "CANCELLED";
-    const instance: ExpandedInstance = {
-      recurrenceId: start.raw || formatTime(start),
-      start,
-      end: event.end ?? instanceEnd(event, start),
-      status: event.status,
-      source: "series",
-      cancelled,
-    };
-    return { expandable: true, instances: [instance], truncated: false, total: 1 };
+  const max = options.maxInstances ?? MAX_INSTANCES;
+  const years = options.horizonYears ?? 10;
+  if (!Number.isSafeInteger(max) || max < 0 || !Number.isSafeInteger(years) || years < 0) {
+    return unavailable("Invalid recurrence limits.");
+  }
+  const limit = Math.min(max, MAX_INSTANCES);
+  const horizon = civilSeconds({ ...start, year: start.year + Math.min(years, 10) });
+  const rule = event.rrule ? parseRruleParts(event.rrule) : undefined;
+  if (rule === null) return unavailable("Invalid RRULE.");
+  if (rule) {
+    const problem = recurrenceIssue(start, rule);
+    if (problem) return unavailable(problem);
+    if (rule.unsupported.length || !["DAILY", "WEEKLY"].includes(rule.freq)) {
+      return unavailable("Unsupported recurrence parts: " + [rule.freq, ...rule.unsupported].join(", ") + ".");
+    }
+  }
+  const until = rule?.until ? parseTime(rule.until).time : undefined;
+  if (until?.second === 60) return unavailable("UNTIL requires leap-second rules.");
+  const zone = start.kind === "zoned" ? options.zone : undefined;
+  if (start.kind === "zoned" && !zone?.resolve(start)) {
+    return unavailable((until ? "UNTIL and " : "") + "DTSTART require a usable VTIMEZONE.");
+  }
+  if (event.expansionIssue) return unavailable(event.expansionIssue);
+  const sameClock = (time: CalendarTime) => sameDomain(start, time) && time.second !== 60 && (!zone || !!zone.resolve(time));
+  if (!event.exdates.every(sameClock) || !event.rdates.every(sameClock)) {
+    return unavailable("RDATE and EXDATE must use the same supported time domain as DTSTART.");
+  }
+  const overrides = new Map<number, SemanticEvent>();
+  for (const other of allEvents) {
+    if (other === event || !event.uid || other.uid !== event.uid || other.calendarIndex !== event.calendarIndex) continue;
+    if (!other.recurrenceId || other.expansionIssue) return unavailable(other.expansionIssue ?? "Multiple masters share this UID.");
+    const id = getProperty(other.component, "RECURRENCE-ID");
+    if (id && paramValue(id, "RANGE")) return unavailable("RECURRENCE-ID RANGE is preserved without expansion.");
+    if (!sameClock(other.recurrenceId) || (other.start && !sameClock(other.start)) || other.rrule || other.rdates.length || other.exdates.length) {
+      return unavailable("An override uses incompatible time semantics or another recurrence set.");
+    }
+    const key = civilSeconds(other.recurrenceId);
+    if (overrides.has(key)) return unavailable("Multiple overrides share the same RECURRENCE-ID.");
+    overrides.set(key, other);
+  }
+  const periods = new Map<number, CalendarTime>();
+  for (const period of event.periods ?? []) {
+    const end = period.end ?? applyDuration(period.start, period.duration!, zone);
+    if (!end || !sameClock(end) || civilSeconds(end) <= civilSeconds(period.start)) return unavailable("RDATE PERIOD cannot be resolved.");
+    const key = civilSeconds(period.start);
+    if (periods.has(key) && civilSeconds(periods.get(key)!) !== civilSeconds(end)) return unavailable("Conflicting RDATE PERIOD values.");
+    periods.set(key, end);
   }
 
-  if (start.kind === "offset" || start.kind === "unknown") {
-    return { expandable: false, reason: "DTSTART uses a time form that Zakruor does not expand.", instances: [], truncated: false, total: 0 };
-  }
-
-  const instances: ExpandedInstance[] = [];
+  const excluded = new Set(event.exdates.map(civilSeconds));
+  const dates = new Map<number, CalendarTime>();
   let generated = 0;
   let truncated = false;
-  let seriesUntil: CalendarTime | undefined;
-  let seriesCount: number | undefined;
-  let rule: ParsedRrule | undefined;
-
-  if (event.rrule) {
-    const parsed = parseRruleParts(event.rrule);
-    if (!parsed) {
-      return { expandable: false, reason: "RRULE could not be parsed safely.", instances: [], truncated: false, total: 0 };
-    }
-    if (parsed.unsupported.length > 0) {
-      return {
-        expandable: false,
-        reason: `RRULE uses parts that v0.1.0 does not expand: ${parsed.unsupported.join(", ")}.`,
-        instances: [],
-        truncated: false,
-        total: 0,
-      };
-    }
-    if (parsed.freq !== "DAILY" && parsed.freq !== "WEEKLY") {
-      return { expandable: false, reason: `FREQ=${parsed.freq} is preserved but not expanded in v0.1.0.`, instances: [], truncated: false, total: 0 };
-    }
-    if (parsed.until !== undefined) {
-      const until = untilComparisonTime(parsed.until);
-      if (!until.time) {
-        return { expandable: false, reason: until.error ?? "UNTIL could not be parsed.", instances: [], truncated: false, total: 0 };
-      }
-      const unsafe = untilIsUnsafe(start, until.time);
-      if (unsafe) return { expandable: false, reason: unsafe, instances: [], truncated: false, total: 0 };
-      seriesUntil = until.time;
-    }
-    if (parsed.count !== undefined && parsed.until !== undefined) {
-      return { expandable: false, reason: "RRULE contains both COUNT and UNTIL.", instances: [], truncated: false, total: 0 };
-    }
-    seriesCount = parsed.count;
-    rule = parsed;
-  }
-
-  const horizon = new Date(Date.UTC(start.year + horizonYears, start.month - 1, start.day, start.hour, start.minute, start.second));
-  const matchesUntil = (time: CalendarTime): boolean => {
-    if (!seriesUntil) return true;
-    return compareTime(time, seriesUntil) <= 0;
-  };
-
-  const candidates: { start: CalendarTime; source: "series" | "rdate" }[] = [];
-  const pushSeries = (time: CalendarTime): boolean => {
-    if (seriesCount !== undefined && generated >= seriesCount) return false;
-    if (seriesUntil && !matchesUntil(time)) return false;
-    const instant = Date.UTC(time.year, time.month - 1, time.day, time.hour, time.minute, time.second);
-    if (instant > horizon.getTime()) {
+  for (const time of candidateDays(start, rule)) {
+    if (options.budget && --options.budget.remaining < 0) return unavailable("Document recurrence work limit reached.");
+    if (!inCalendarRange(time)) {
       truncated = true;
-      return false;
+      break;
     }
-    generated += 1;
-    candidates.push({ start: time, source: "series" });
-    if (candidates.length >= maxInstances) {
+    const key = civilSeconds(time);
+    const resolution = zone?.resolve(time);
+    if (zone && !resolution) return unavailable("VTIMEZONE does not cover this occurrence.");
+    if (until && key - (resolution?.offset ?? 0) > civilSeconds(until)) {
+      if (!generated) return unavailable("UNTIL precedes DTSTART.");
+      break;
+    }
+    if (key > horizon) {
       truncated = true;
-      return false;
+      break;
     }
-    return true;
-  };
-
-  if (rule) {
-    if (rule.freq === "DAILY") {
-      for (let n = 0; ; n += 1) {
-        if (seriesCount !== undefined && generated >= seriesCount) break;
-        const time = addDays(start, n * rule.interval);
-        if (seriesUntil && compareTime(time, seriesUntil) > 0) break;
-        const include = !rule.byday || rule.byday.includes(INDEX_WEEKDAY[(weekday(time) + 6) % 7]!);
-        if (include) {
-          if (!pushSeries(time)) break;
-        }
-        if (n > maxInstances * 400 + 1000) {
-          truncated = true;
-          break;
-        }
-      }
-    } else {
-      const anchorWeekStart = addDays(start, -((weekday(start) + 6) % 7 === 0 ? 6 : 0));
-      void anchorWeekStart;
-      const startWeekIndex = (() => {
-        const js = weekday(start);
-        const moIndex = (js + 6) % 7;
-        const wkstIndex = WEEKDAY_INDEX[rule.wkst]!;
-        return (moIndex - wkstIndex + 7) % 7;
-      })();
-      const startWeekStart = addDays(start, -startWeekIndex);
-      const daysOfWeek = rule.byday ? rule.byday.map((day) => WEEKDAY_INDEX[day]!) : [WEEKDAY_INDEX[INDEX_WEEKDAY[(weekday(start) + 6) % 7]!]!];
-      const wkstIndex = WEEKDAY_INDEX[rule.wkst]!;
-      for (let week = 0; ; week += 1) {
-        if (seriesCount !== undefined && generated >= seriesCount) break;
-        if (week % rule.interval !== 0) {
-          if (week > maxInstances * 400 + 1000) {
-            truncated = true;
-            break;
-          }
-          continue;
-        }
-        for (const day of daysOfWeek) {
-          const offset = (day - wkstIndex + 7) % 7;
-          const time = addDays(startWeekStart, week * 7 + offset);
-          if (compareTime(time, start) < 0) continue;
-          if (seriesUntil && compareTime(time, seriesUntil) > 0) continue;
-          if (!pushSeries(time)) break;
-        }
-        if (seriesUntil && compareTime(addDays(startWeekStart, week * 7), seriesUntil) > 0) break;
-        if (week > maxInstances * 400 + 1000) {
-          truncated = true;
-          break;
-        }
-        if (seriesCount !== undefined && generated >= seriesCount) break;
-        if (candidates.length >= maxInstances) break;
-      }
+    // Explicit DTSTART counts first. Generated wall times inside a DST gap never consume COUNT.
+    if (time !== start && (resolution?.gap || rule && !matchesDay(time, rule))) continue;
+    generated++;
+    if (!excluded.has(key)) dates.set(key, time);
+    if (rule?.count === generated) break;
+    if (dates.size > limit) {
+      truncated = true;
+      break;
     }
-  } else if (event.rdates.length > 0) {
-    // RDATE-only series: the base instance is still part of the series.
-    pushSeries(start);
   }
-
-  for (const rdate of event.rdates) {
-    candidates.push({ start: rdate, source: "rdate" });
-  }
-
-  const excludedKeys = new Set(event.exdates.map((time) => `${wallKey(time)}|${time.kind === "date" ? "date" : "dt"}`));
-  const seen = new Set<string>();
-  const sortedCandidates = candidates
-    .filter((candidate) => candidate.source === "series" || !excludedKeys.has(`${wallKey(candidate.start)}|${candidate.start.kind === "date" ? "date" : "dt"}`))
-    .sort((a, b) => compareTime(a.start, b.start));
-  let total = 0;
-  for (const candidate of sortedCandidates) {
-    const key = `${wallKey(candidate.start)}|${candidate.start.kind === "date" ? "date" : "dt"}`;
-    if (candidate.source === "series" && excludedKeys.has(key)) continue;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    total += 1;
-    const overrideList = overrides.get(key);
-    if (overrideList && overrideList.length > 0) {
-      const override = overrideList[0]!;
-      for (const extra of overrideList.slice(1)) {
-        void extra;
-      }
-      const overrideStart = override.start ?? candidate.start;
-      const cancelled = override.status === "CANCELLED";
-      instances.push({
-        recurrenceId: override.recurrenceId?.raw ?? candidate.start.raw,
-        start: overrideStart,
-        end: override.end ?? instanceEnd(override, overrideStart),
-        status: override.status,
-        source: "override",
-        cancelled,
-        overridePath: override.path,
-      });
+  const extra = new Set<number>();
+  for (const time of event.rdates) {
+    const key = civilSeconds(time);
+    if (excluded.has(key)) continue;
+    if (key > horizon) {
+      truncated = true;
       continue;
     }
+    if (!dates.has(key) || periods.has(key)) extra.add(key);
+    dates.set(key, time);
+  }
+  for (const key of overrides.keys()) {
+    if (!dates.has(key) && (!truncated || excluded.has(key))) return unavailable("An override does not match the recurrence set.");
+  }
+  const instances: ExpandedInstance[] = [];
+  for (const [key, time] of dates) {
+    const override = overrides.get(key);
+    if (override && !override.start && override.status !== "CANCELLED") return unavailable("An override has no DTSTART.");
+    const actual = override?.start ?? time;
+    const end = override ? instanceEnd(override, actual, zone) : periods.get(key) ?? instanceEnd(event, time, zone);
+    if (!end) return unavailable("Occurrence end cannot be computed faithfully.");
+    const status = override ? override.status : event.status;
     instances.push({
-      recurrenceId: candidate.start.raw || formatTime(candidate.start),
-      start: candidate.start,
-      end: instanceEnd(event, candidate.start),
-      status: event.status,
-      source: candidate.source,
-      cancelled: event.status === "CANCELLED",
+      recurrenceId: time.raw || formatTime(time),
+      start: actual, end, status,
+      source: override ? "override" : extra.has(key) ? "rdate" : "series",
+      cancelled: status === "CANCELLED", overridePath: override?.path,
     });
   }
-
-  const knownKeys = new Set(instances.map((instance) => `${wallKey(instance.start)}|${instance.start.kind === "date" ? "date" : "dt"}`));
-  for (const [key, overrideList] of overrides) {
-    if (knownKeys.has(key)) continue;
-    for (const override of overrideList) {
-      const overrideStart = override.start;
-      if (!overrideStart) continue;
-      instances.push({
-        recurrenceId: override.recurrenceId?.raw ?? formatTime(overrideStart),
-        start: overrideStart,
-        end: override.end ?? instanceEnd(override, overrideStart),
-        status: override.status,
-        source: "override",
-        cancelled: override.status === "CANCELLED",
-        overridePath: override.path,
-      });
-    }
-  }
-
-  instances.sort((a, b) => compareTime(a.start, b.start));
-  return { expandable: true, instances, truncated, total };
-}
-
-export function applyDuration(start: CalendarTime, durationValue: string): CalendarTime | undefined {
-  const parsed = parseDuration(durationValue);
-  if (!parsed.ok || parsed.seconds === undefined) return undefined;
-  return addSeconds(start, parsed.seconds);
+  instances.sort((a, b) => civilSeconds(a.start) - civilSeconds(b.start));
+  truncated ||= instances.length > limit;
+  const visible = instances.slice(0, limit);
+  return { expandable: true, instances: visible, truncated, total: visible.length };
 }
