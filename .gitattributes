@@ -3,3 +3,4 @@
 *.tgz binary
 *.zip binary
 *.png binary
+schemas/purqiek-discovery-1.schema.json text eol=lf
