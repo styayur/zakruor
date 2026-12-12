@@ -19,6 +19,15 @@ export interface ZoneRules {
   advance(time: CalendarTime, seconds: number): CalendarTime | undefined;
 }
 
+// Compare only within a known time domain. A gap and a later wall time can denote one occurrence.
+export function comparisonSeconds(time: CalendarTime, zone?: ZoneRules): number | undefined {
+  if (time.second === 60 || time.kind === "unknown" || time.kind === "offset") return undefined;
+  if (time.kind !== "zoned") return civilSeconds(time);
+  const resolution = zone?.resolve(time);
+  if (!resolution) return undefined;
+  return civilSeconds(time) - resolution.offset;
+}
+
 type Annual = (year: number) => Transition | undefined;
 
 function annualRule(start: CalendarTime, value: string, from: number, to: number): Annual | undefined {

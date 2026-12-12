@@ -159,3 +159,59 @@ describe("timezone definitions are scoped to each VCALENDAR", () => {
     expect(convertCalendar(unknown, { to: "ics" }).status).toBe("BLOCKED");
   });
 });
+
+describe("recurrence identity across an explicit DST gap", () => {
+  const replaceRule = (line: string) => eastern.replace("RRULE:FREQ=DAILY;COUNT=3", line);
+  const period = (body: string) => replaceRule("RDATE;TZID=Test/Eastern;VALUE=PERIOD:" + body);
+  const aliases = replaceRule("RDATE;TZID=Test/Eastern:20240310T023000,20240310T033000");
+  const series = eastern.replace("20240309T090000", "20240309T033000");
+
+  it("compares PERIOD endpoints using the explicit offset before a gap", () => {
+    for (const tail of ["20240310T031500", "20240310T033000"]) {
+      const input = period("20240310T023000/" + tail);
+      expect(errors(input)).toContain("INVALID_RDATE_PERIOD");
+      expect(preview(input)).toMatchObject({ expandable: false, instances: [] });
+      expect(convertCalendar(input, { to: "jcal", allowLossy: true })).toMatchObject({ ok: false, output: "" });
+    }
+    // 03:15 at -04:00 precedes the explicitly specified 02:30 at -05:00.
+    const positive = period("20240310T031500/20240310T023000");
+    expect(errors(positive)).toEqual([]);
+    expect(preview(positive).instances.at(-1)?.end?.value).toBe("20240310T023000");
+  });
+
+  it("rejects disagreeing durations for alternate spellings of a single PERIOD", () => {
+    const input = period("20240310T023000/PT1H,20240310T033000/20240310T050000");
+    expect(errors(input)).toContain("CONFLICTING_RDATE_PERIOD");
+    expect(preview(input).expandable).toBe(false);
+    const matching = period("20240310T023000/PT1H,20240310T033000/20240310T043000");
+    expect(preview(matching).total).toBe(2);
+  });
+
+  it("deduplicates equal instants and declines an ambiguous nominal end", () => {
+    expect(preview(aliases.replace("P1D", "PT24H")).total).toBe(2);
+    expect(validateCalendar(aliases).conformance).toBe("UNVERIFIABLE");
+    expect(convertCalendar(aliases, { to: "ics" }).status).toBe("BLOCKED");
+    expect(preview(aliases)).toMatchObject({ expandable: false, instances: [] });
+    const excluded = replaceRule("RDATE;TZID=Test/Eastern:20240310T023000\r\nEXDATE;TZID=Test/Eastern:20240310T033000");
+    expect(preview(excluded).total).toBe(1);
+  });
+
+  it.each(["FREQ=DAILY;COUNT=3", "COUNT=3;BYDAY=SA,SU,MO;FREQ=WEEKLY", "FREQ=DAILY;UNTIL=20240311T073000Z"])(
+    "applies explicit EXDATE against generated %s by effective time", rule => {
+      const input = series.replace("FREQ=DAILY;COUNT=3", rule + "\r\nEXDATE;TZID=Test/Eastern:20240310T023000");
+      expect(preview(input).instances.map(i => i.start.value)).toEqual(["20240309T033000", "20240311T033000"]);
+    },
+  );
+
+  it("matches a cancellation once and rejects duplicate override identities", () => {
+    const override = series.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT\r?\n/)![0]
+      .replace("20240309T033000", "20240310T033000")
+      .replace("RRULE:FREQ=DAILY;COUNT=3", "STATUS:CANCELLED\r\nRECURRENCE-ID;TZID=Test/Eastern:20240310T023000");
+    const single = series.replace("END:VCALENDAR", override + "END:VCALENDAR");
+    expect(preview(single)).toMatchObject({ total: 3, overrides: 1, cancelled: 1 });
+    expect(inspectCalendar(single, { maxInstances: 0 }).events[0]!.recurrence).toMatchObject({ expandable: false, instances: [] });
+    const duplicate = single.replace("END:VCALENDAR", override.replace("T023000", "T033000") + "END:VCALENDAR");
+    expect(errors(duplicate)).toContain("DUPLICATE_EVENT_IDENTITY");
+    expect(preview(duplicate)).toMatchObject({ expandable: false, instances: [] });
+  });
+});

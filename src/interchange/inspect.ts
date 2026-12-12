@@ -99,6 +99,10 @@ function recurrenceView(result: ExpansionResult, limit = 10): RecurrenceView {
   };
 }
 
+function hasRecurrence(event: SemanticEvent): boolean {
+  return event.rrule !== undefined || event.component.properties.some(p => p.name === "RDATE" || p.name === "EXDATE");
+}
+
 function eventView(event: SemanticEvent, recurrence: RecurrenceView | null, isSeries: boolean): EventView {
   return {
     path: event.path,
@@ -108,7 +112,7 @@ function eventView(event: SemanticEvent, recurrence: RecurrenceView | null, isSe
     start: timeView(event.start),
     end: timeView(event.end),
     endSource: event.endSource,
-    recurring: Boolean(event.rrule) || event.rdates.length > 0 || event.exdates.length > 0,
+    recurring: hasRecurrence(event),
     rrule: event.rrule,
     recurrence: isSeries && recurrence ? recurrence : undefined,
     status: event.status,
@@ -141,7 +145,7 @@ export function inspectParsed(document: RawDocument, diagnostics: Diagnostic[], 
   const budget = { remaining: 100_000 };
   const views: EventView[] = [];
   for (const event of calendar.events) {
-    const isSeries = Boolean(event.uid && !event.recurrenceId) && (event.rrule !== undefined || event.rdates.length > 0 || event.exdates.length > 0);
+    const isSeries = Boolean(event.uid && !event.recurrenceId) && hasRecurrence(event);
     let expansion: ExpansionResult | null = null;
     if (isSeries) {
       expansion = expandRecurrence(event, series.get(seriesKey(event)) ?? [], {

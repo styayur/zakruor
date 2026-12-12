@@ -4,7 +4,7 @@ import { CORE_VEVENT_PROPERTIES, UNDERSTOOD_COMPONENTS, type SemanticCalendar, t
 import { civilSeconds, formatTime, parseDuration, parseTime, type CalendarTime } from "../../domain/time.js";
 import { parseRruleParts, recurrenceIssue } from "../../domain/rrule.js";
 import { applyDuration, sameDomain } from "../../domain/recurrence.js";
-import type { ZoneRules } from "../../domain/zone.js";
+import { comparisonSeconds, type ZoneRules } from "../../domain/zone.js";
 import { validateComponents } from "../../validation/components.js";
 
 function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<string, ZoneRules | undefined>, diagnostics: Diagnostic[]): SemanticEvent {
@@ -67,8 +67,8 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
     } else if (!sameDomain(start, end)) {
       preserved("END_ZONE_UNVERIFIABLE", "Cross-zone DTEND is retained without wall-clock comparison.");
     } else if (start.second !== 60 && end.second !== 60) {
-      const a = zone?.resolve(start), b = zone?.resolve(end);
-      if ((start.kind !== "zoned" || a && b) && civilSeconds(end) - (b?.offset ?? 0) <= civilSeconds(start) - (a?.offset ?? 0)) {
+      const a = comparisonSeconds(start, zone), b = comparisonSeconds(end, zone);
+      if (a !== undefined && b !== undefined && b <= a) {
         error("DTEND_NOT_AFTER_DTSTART", "DTEND must be later than DTSTART.");
       }
     }
@@ -95,9 +95,9 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
       }
       if (parsed.until && start && !issue) {
         const until = parseTime(parsed.until).time!;
-        const at = zone?.resolve(start);
+        const at = comparisonSeconds(start, zone);
         if (until.second === 60) preserved("LEAP_SECOND_UNVERIFIABLE", "UNTIL uses a leap second.");
-        else if ((start.kind !== "zoned" || at) && civilSeconds(until) < civilSeconds(start) - (at?.offset ?? 0)) {
+        else if (at !== undefined && civilSeconds(until) < at) {
           error("UNTIL_BEFORE_DTSTART", "UNTIL precedes DTSTART.");
         }
       }
@@ -112,6 +112,7 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
   const extensionProperties = new Set<string>(), unknownProperties = new Set<string>(), timezoneRefs = new Set<string>();
   const rdates: CalendarTime[] = [], exdates: CalendarTime[] = [];
   const periods: NonNullable<SemanticEvent["periods"]> = [];
+  const periodEnds = new Map<string, number>();
   let listCount = 0;
   for (const p of child.properties) {
     if (p.name.startsWith("X-")) extensionProperties.add(p.name);
@@ -139,17 +140,42 @@ function parseEvent(child: RawComponent, calendarIndex: number, zones: Map<strin
           error("INVALID_RDATE_PERIOD", "RDATE PERIOD requires a start and a later end or positive duration.");
           continue;
         }
-        if (parsed.ok) periods.push({ start: time, duration: tail });
-        else {
-          const periodEnd = timeValue(p, tail, true);
-          if (!periodEnd || !sameDomain(time, periodEnd) || civilSeconds(time) >= civilSeconds(periodEnd)) {
-            error("INVALID_RDATE_PERIOD", "Invalid RDATE PERIOD end.");
-            continue;
-          }
-          periods.push({ start: time, end: periodEnd });
+        const rules = time.tzid ? zones.get(time.tzid) : undefined;
+        const end = parsed.ok ? applyDuration(time, tail, rules) : timeValue(p, tail, true);
+        const from = comparisonSeconds(time, rules);
+        const to = end && sameDomain(time, end) ? comparisonSeconds(end, rules) : undefined;
+        if (from === undefined || to === undefined || to <= from) {
+          error("INVALID_RDATE_PERIOD", "RDATE PERIOD requires comparable endpoints and a positive span.");
+          continue;
         }
+        const key = JSON.stringify([time.kind, time.tzid, from]);
+        if (periodEnds.has(key) && periodEnds.get(key) !== to) {
+          error("CONFLICTING_RDATE_PERIOD", "RDATE PERIOD gives different ends for the same occurrence.");
+          continue;
+        }
+        periodEnds.set(key, to);
+        periods.push(parsed.ok ? { start: time, duration: tail } : { start: time, end });
       }
       (p.name === "RDATE" ? rdates : exdates).push(time);
+    }
+  }
+  if (start?.kind === "zoned" && zone && duration && rdates.length) {
+    const nominal = parseDuration(duration);
+    if (nominal.ok && nominal.nominalDays) {
+      const ends = new Map<number, number>();
+      for (const t of [start, ...rdates]) {
+        if (!sameDomain(start, t)) continue;
+        const key = comparisonSeconds(t, zone);
+        if (key === undefined || periodEnds.has(JSON.stringify([t.kind, t.tzid, key]))) continue;
+        const end = applyDuration(t, duration, zone);
+        const at = end && comparisonSeconds(end, zone);
+        if (at === undefined || ends.has(key) && ends.get(key) !== at) {
+          diagnostics.push(diag("RECURRENCE_END_UNVERIFIABLE", "warning", "A local recurrence start has no unambiguous nominal end.",
+            { sourcePath: path, status: "BLOCKED" }));
+          break;
+        }
+        ends.set(key, at);
+      }
     }
   }
   for (const name of [...unknownProperties, ...extensionProperties]) {
@@ -204,7 +230,8 @@ export function parseSemantic(raw: RawDocument): { calendar: SemanticCalendar; d
       if (!event.uid) continue;
       if (!event.recurrenceId) masters.set(event.uid, event);
       const id = event.recurrenceId;
-      const key = JSON.stringify([event.uid, id?.kind, id?.tzid, id && formatTime(id)]);
+      const rules = id?.tzid ? checked.definitions.get(id.tzid) : undefined;
+      const key = JSON.stringify([event.uid, id?.kind, id?.tzid, id && (comparisonSeconds(id, rules) ?? formatTime(id))]);
       const other = identities.get(key);
       if (other) {
         const message = "Conflicting components share UID and recurrence identity.";

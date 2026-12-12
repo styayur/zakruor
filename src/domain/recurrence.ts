@@ -2,7 +2,7 @@ import { getProperty, paramValue } from "../document/raw.js";
 import type { ExpandedInstance, ExpansionResult, SemanticEvent } from "./model.js";
 import { matchesDay, parseRruleParts, recurrenceIssue, WEEKDAYS, type ParsedRrule } from "./rrule.js";
 import { addDays, addSeconds, civilSeconds, formatTime, inCalendarRange, parseDuration, parseTime, weekday, type CalendarTime } from "./time.js";
-import type { ZoneRules } from "./zone.js";
+import { comparisonSeconds, type ZoneRules } from "./zone.js";
 
 export { parseRruleParts };
 export const MAX_INSTANCES = 1000;
@@ -41,9 +41,9 @@ function instanceEnd(event: SemanticEvent, start: CalendarTime, zone?: ZoneRules
   if (event.duration) return applyDuration(start, event.duration, zone);
   if (event.end && event.start) {
     if (!sameDomain(event.start, event.end) || event.end.second === 60) return undefined;
-    const from = zone?.resolve(event.start), to = zone?.resolve(event.end);
-    if (zone && (!from || !to)) return undefined;
-    const span = civilSeconds(event.end) - civilSeconds(event.start) + (from?.offset ?? 0) - (to?.offset ?? 0);
+    const from = comparisonSeconds(event.start, zone), to = comparisonSeconds(event.end, zone);
+    if (from === undefined || to === undefined) return undefined;
+    const span = to - from;
     if (span <= 0) return undefined;
     return advance(start, span, zone);
   }
@@ -96,7 +96,8 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
     return unavailable((until ? "UNTIL and " : "") + "DTSTART require a usable VTIMEZONE.");
   }
   if (event.expansionIssue) return unavailable(event.expansionIssue);
-  const sameClock = (time: CalendarTime) => sameDomain(start, time) && time.second !== 60 && (!zone || !!zone.resolve(time));
+  const sameClock = (time: CalendarTime) => sameDomain(start, time) && comparisonSeconds(time, zone) !== undefined;
+  const keyOf = (time: CalendarTime) => comparisonSeconds(time, zone)!;
   if (!event.exdates.every(sameClock) || !event.rdates.every(sameClock)) {
     return unavailable("RDATE and EXDATE must use the same supported time domain as DTSTART.");
   }
@@ -109,20 +110,20 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
     if (!sameClock(other.recurrenceId) || (other.start && !sameClock(other.start)) || other.rrule || other.rdates.length || other.exdates.length) {
       return unavailable("An override uses incompatible time semantics or another recurrence set.");
     }
-    const key = civilSeconds(other.recurrenceId);
+    const key = keyOf(other.recurrenceId);
     if (overrides.has(key)) return unavailable("Multiple overrides share the same RECURRENCE-ID.");
     overrides.set(key, other);
   }
   const periods = new Map<number, CalendarTime>();
   for (const period of event.periods ?? []) {
     const end = period.end ?? applyDuration(period.start, period.duration!, zone);
-    if (!end || !sameClock(end) || civilSeconds(end) <= civilSeconds(period.start)) return unavailable("RDATE PERIOD cannot be resolved.");
-    const key = civilSeconds(period.start);
-    if (periods.has(key) && civilSeconds(periods.get(key)!) !== civilSeconds(end)) return unavailable("Conflicting RDATE PERIOD values.");
+    if (!end || !sameClock(end) || !sameClock(period.start) || keyOf(end) <= keyOf(period.start)) return unavailable("RDATE PERIOD cannot be resolved.");
+    const key = keyOf(period.start);
+    if (periods.has(key) && keyOf(periods.get(key)!) !== keyOf(end)) return unavailable("Conflicting RDATE PERIOD values.");
     periods.set(key, end);
   }
 
-  const excluded = new Set(event.exdates.map(civilSeconds));
+  const excluded = new Set(event.exdates.map(keyOf));
   const dates = new Map<number, CalendarTime>();
   let generated = 0;
   let truncated = false;
@@ -132,14 +133,15 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
       truncated = true;
       break;
     }
-    const key = civilSeconds(time);
+    const wall = civilSeconds(time);
     const resolution = zone?.resolve(time);
     if (zone && !resolution) return unavailable("VTIMEZONE does not cover this occurrence.");
-    if (until && key - (resolution?.offset ?? 0) > civilSeconds(until)) {
+    const key = wall - (resolution?.offset ?? 0);
+    if (until && key > civilSeconds(until)) {
       if (!generated) return unavailable("UNTIL precedes DTSTART.");
       break;
     }
-    if (key > horizon) {
+    if (wall > horizon) {
       truncated = true;
       break;
     }
@@ -155,17 +157,22 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
   }
   const extra = new Set<number>();
   for (const time of event.rdates) {
-    const key = civilSeconds(time);
+    const key = keyOf(time);
     if (excluded.has(key)) continue;
-    if (key > horizon) {
+    if (civilSeconds(time) > horizon) {
       truncated = true;
       continue;
     }
-    if (!dates.has(key) || periods.has(key)) extra.add(key);
-    dates.set(key, time);
+    const prior = dates.get(key);
+    if (prior && civilSeconds(prior) !== civilSeconds(time) && !periods.has(key)) {
+      const a = instanceEnd(event, prior, zone), b = instanceEnd(event, time, zone);
+      if (!a || !b || keyOf(a) !== keyOf(b)) return unavailable("Equivalent local starts have conflicting nominal ends.");
+    }
+    if (!prior || periods.has(key)) extra.add(key);
+    if (!prior || extra.has(key) && zone?.resolve(prior)?.gap) dates.set(key, time);
   }
   for (const key of overrides.keys()) {
-    if (!dates.has(key) && (!truncated || excluded.has(key))) return unavailable("An override does not match the recurrence set.");
+    if (!dates.has(key)) return unavailable(truncated ? "An override lies outside the verified preview." : "An override does not match the recurrence set.");
   }
   const instances: ExpandedInstance[] = [];
   for (const [key, time] of dates) {
@@ -182,7 +189,7 @@ export function expandRecurrence(event: SemanticEvent, allEvents: readonly Seman
       cancelled: status === "CANCELLED", overridePath: override?.path,
     });
   }
-  instances.sort((a, b) => civilSeconds(a.start) - civilSeconds(b.start));
+  instances.sort((a, b) => keyOf(a.start) - keyOf(b.start));
   truncated ||= instances.length > limit;
   const visible = instances.slice(0, limit);
   return { expandable: true, instances: visible, truncated, total: visible.length };
