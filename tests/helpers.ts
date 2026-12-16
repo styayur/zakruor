@@ -29,6 +29,8 @@ export const ICS_NAMES = [
   "recurring.ics",
   "recurrences-overrides.ics",
   "rdate-exdate.ics",
+  "recurrence-complex.ics",
+  "range-thisandfuture.ics",
   "valarm.ics",
   "unknown.ics",
   "unicode-folded.ics",

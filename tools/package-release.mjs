@@ -11,7 +11,7 @@ import { createZip, readZipEntries } from "./zip.mjs";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const version = pkg.version;
-const out = "release";
+const out = process.argv.includes("--candidate") ? "release/candidate" : "release";
 const stage = join(out, ".stage");
 
 for (const required of ["dist/index.js", "dist-web/index.html", "apps/cli/dist-bin/zakruor.js"]) {
@@ -21,7 +21,7 @@ for (const required of ["dist/index.js", "dist-web/index.html", "apps/cli/dist-b
   }
 }
 
-rmSync(out, { recursive: true, force: true });
+if (existsSync(out) && readdirSync(out).length > 0) throw new Error("Choose an empty packaging directory. Existing release assets are immutable.");
 mkdirSync(stage, { recursive: true });
 mkdirSync(join(stage, "zakruor-cli"), { recursive: true });
 mkdirSync(join(stage, "zakruor-web"), { recursive: true });

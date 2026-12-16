@@ -1,0 +1,23 @@
+{
+  "origin": "local candidate build",
+  "python": "3.15.2",
+  "files": {
+    "zakruor-sdk-v0.1.0.tgz": {
+      "sha256": "3b2e0ab89fda1789f77593b7768f577ddbb3f1169f0d01d68d6b38fb015bbf37",
+      "bytes": 87368,
+      "entries": 89
+    },
+    "zakruor-cli-v0.1.0.zip": {
+      "sha256": "7689b80d7f42b089b04188a1e9cb730198ffb8f828831f8e047f2c44a90f6195",
+      "bytes": 107668,
+      "entries": 4
+    },
+    "zakruor-web-v0.1.0.zip": {
+      "sha256": "2205ff79b2351cb5b837482ad3c7a5d2663dab8d15fe81ed2d959ac5c7e23d18",
+      "bytes": 83866,
+      "entries": 4
+    }
+  },
+  "byteComparison": true,
+  "pathChecks": true
+}

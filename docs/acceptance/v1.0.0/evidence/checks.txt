@@ -1,0 +1,224 @@
+## npm run typecheck
+
+> zakruor@0.1.0 typecheck
+> tsc -p tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit
+
+## npm test
+
+> zakruor@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 Zakruor
+
+
+ Test Files  10 passed (10)
+      Tests  178 passed (178)
+   Start at  16:50:04
+   Duration  937ms (import 47%, tests 44%, transform 8%, worker 2%)
+
+## npm run build
+
+> zakruor@0.1.0 build
+> npm run build:sdk && npm run build:cli && npm run build:web
+
+
+> zakruor@0.1.0 build:sdk
+> tsc -p tsconfig.build.json
+
+
+> zakruor@0.1.0 build:cli
+> node tools/build-cli.mjs
+
+
+  apps\cli\dist-bin\zakruor.js  459.9kb
+
+Done in 171ms
+
+> zakruor@0.1.0 build:web
+> vite build --config apps/web/vite.config.ts
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 123 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-web/assets/icon-VJuT2xot.svg     0.35 kB │ gzip:  0.23 kB
+dist-web/index.html                   6.32 kB │ gzip:  2.40 kB
+dist-web/assets/index-MxHxLOhm.css    9.29 kB │ gzip:  2.66 kB
+dist-web/assets/index-dFnCFQcr.js   255.28 kB │ gzip: 78.89 kB
+
+✓ built in 309ms
+
+## npm run license-audit
+
+> zakruor@0.1.0 license-audit
+> node tools/license-audit.mjs
+
+{
+  "ok": true,
+  "packages": 102,
+  "runtime": 7,
+  "disallowed": 0,
+  "missing": 0
+}
+
+## npm run secret-scan
+
+> zakruor@0.1.0 secret-scan
+> node tools/secret-scan.mjs
+
+{
+  "ok": true,
+  "scannedFiles": 158,
+  "findings": 0,
+  "scanErrors": 0
+}
+
+## npm audit --audit-level=high
+
+found 0 vulnerabilities
+
+## node tools/check-version.mjs
+
+version consistent: 0.1.0
+
+## npm run e2e -- --output=test-results/rc-workbench3
+
+> zakruor@0.1.0 e2e
+> playwright test --output=test-results/rc-workbench3
+
+[WebServer] (node:6576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:25608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\workbench.spec.ts:18:1 › sample ICS: inspect, components, diagnostics, convert and restore (1.6s)
+  ok 2 [chromium] › e2e\workbench.spec.ts:69:1 › Purqiek bundle: import, evidence overview and guarded ICS export (723ms)
+  ok 3 [chromium] › e2e\workbench.spec.ts:94:1 › file picker and drag/drop both load a local calendar (380ms)
+  ok 4 [chromium] › e2e\workbench.spec.ts:114:1 › damaged input surfaces diagnostics and blocks lossy conversion (458ms)
+  ok 5 [chromium] › e2e\workbench.spec.ts:130:1 › jCal input is inspected via a verified ICS rendering and restores original bytes (498ms)
+  ok 6 [chromium] › e2e\workbench.spec.ts:145:1 › info dialog states version, scope and privacy (394ms)
+  ok 7 [chromium] › e2e\workbench.spec.ts:157:1 › workbench makes no cross-origin network requests (2.5s)
+
+  7 passed (9.4s)
+
+## npm run package:release -- --candidate
+
+> zakruor@0.1.0 package:release
+> node tools/package-release.mjs --candidate
+
+npm notice
+npm notice 📦  zakruor@0.1.0
+npm notice Tarball Contents
+npm notice 1.6kB CHANGELOG.md
+npm notice 11.6kB LICENSE
+npm notice 4.2kB README.md
+npm notice 352B dist/adapters/ical/semantic.d.ts
+npm notice 391B dist/adapters/ical/semantic.d.ts.map
+npm notice 15.4kB dist/adapters/ical/semantic.js
+npm notice 15.6kB dist/adapters/ical/semantic.js.map
+npm notice 953B dist/adapters/jcal/jcal.d.ts
+npm notice 922B dist/adapters/jcal/jcal.d.ts.map
+npm notice 6.6kB dist/adapters/jcal/jcal.js
+npm notice 7.3kB dist/adapters/jcal/jcal.js.map
+npm notice 132B dist/adapters/jcal/json.d.ts
+npm notice 215B dist/adapters/jcal/json.d.ts.map
+npm notice 1.7kB dist/adapters/jcal/json.js
+npm notice 2.1kB dist/adapters/jcal/json.js.map
+npm notice 500B dist/adapters/jcal/properties.d.ts
+npm notice 575B dist/adapters/jcal/properties.d.ts.map
+npm notice 6.2kB dist/adapters/jcal/properties.js
+npm notice 7.1kB dist/adapters/jcal/properties.js.map
+npm notice 995B dist/adapters/jcal/values.d.ts
+npm notice 1.1kB dist/adapters/jcal/values.d.ts.map
+npm notice 11.2kB dist/adapters/jcal/values.js
+npm notice 12.8kB dist/adapters/jcal/values.js.map
+npm notice 3.6kB dist/adapters/purqiek/bundle.d.ts
+npm notice 3.9kB dist/adapters/purqiek/bundle.d.ts.map
+npm notice 32.7kB dist/adapters/purqiek/bundle.js
+npm notice 33.8kB dist/adapters/purqiek/bundle.js.map
+npm notice 769B dist/diagnostics/diagnostics.d.ts
+npm notice 847B dist/diagnostics/diagnostics.d.ts.map
+npm notice 668B dist/diagnostics/diagnostics.js
+npm notice 824B dist/diagnostics/diagnostics.js.map
+npm notice 2.3kB dist/document/raw.d.ts
+npm notice 2.0kB dist/document/raw.d.ts.map
+npm notice 14.1kB dist/document/raw.js
+npm notice 15.0kB dist/document/raw.js.map
+npm notice 98B dist/document/sha256.d.ts
+npm notice 171B dist/document/sha256.d.ts.map
+npm notice 2.8kB dist/document/sha256.js
+npm notice 4.4kB dist/document/sha256.js.map
+npm notice 1.9kB dist/domain/model.d.ts
+npm notice 2.0kB dist/domain/model.d.ts.map
+npm notice 1.3kB dist/domain/model.js
+npm notice 1.3kB dist/domain/model.js.map
+npm notice 821B dist/domain/recurrence.d.ts
+npm notice 845B dist/domain/recurrence.d.ts.map
+npm notice 9.8kB dist/domain/recurrence.js
+npm notice 11.0kB dist/domain/recurrence.js.map
+npm notice 615B dist/domain/rrule.d.ts
+npm notice 714B dist/domain/rrule.d.ts.map
+npm notice 4.3kB dist/domain/rrule.js
+npm notice 5.8kB dist/domain/rrule.js.map
+npm notice 1.7kB dist/domain/time.d.ts
+npm notice 1.7kB dist/domain/time.d.ts.map
+npm notice 6.5kB dist/domain/time.js
+npm notice 8.4kB dist/domain/time.js.map
+npm notice 580B dist/domain/zone.d.ts
+npm notice 616B dist/domain/zone.d.ts.map
+npm notice 7.3kB dist/domain/zone.js
+npm notice 8.2kB dist/domain/zone.js.map
+npm notice 2.4kB dist/index.d.ts
+npm notice 2.1kB dist/index.d.ts.map
+npm notice 3.1kB dist/index.js
+npm notice 3.1kB dist/index.js.map
+npm notice 642B dist/interchange/compare.d.ts
+npm notice 682B dist/interchange/compare.d.ts.map
+npm notice 2.9kB dist/interchange/compare.js
+npm notice 4.0kB dist/interchange/compare.js.map
+npm notice 2.4kB dist/interchange/inspect.d.ts
+npm notice 2.5kB dist/interchange/inspect.d.ts.map
+npm notice 8.4kB dist/interchange/inspect.js
+npm notice 8.3kB dist/interchange/inspect.js.map
+npm notice 963B dist/transform/convert.d.ts
+npm notice 984B dist/transform/convert.d.ts.map
+npm notice 6.6kB dist/transform/convert.js
+npm notice 7.1kB dist/transform/convert.js.map
+npm notice 472B dist/validation/components.d.ts
+npm notice 415B dist/validation/components.d.ts.map
+npm notice 13.6kB dist/validation/components.js
+npm notice 13.8kB dist/validation/components.js.map
+npm notice 845B dist/validation/validate.d.ts
+npm notice 856B dist/validation/validate.d.ts.map
+npm notice 1.8kB dist/validation/validate.js
+npm notice 2.2kB dist/validation/validate.js.map
+npm notice 183B dist/version.d.ts
+npm notice 201B dist/version.d.ts.map
+npm notice 162B dist/version.js
+npm notice 239B dist/version.js.map
+npm notice 1.9kB package.json
+npm notice 7.0kB schemas/purqiek-discovery-1.schema.json
+npm notice Tarball Details
+npm notice name: zakruor
+npm notice version: 0.1.0
+npm notice filename: zakruor-0.1.0.tgz
+npm notice package size: 87.4 kB
+npm notice unpacked size: 402.6 kB
+npm notice shasum: 4a043e3a24694b59d15bf42a9f0b920514378ba1
+npm notice integrity: sha512-a/djFP4OrudPQ[...]J6Gx2Es/xBEDw==
+npm notice total files: 89
+npm notice
+zakruor-0.1.0.tgz
+PASS cli-contents — CHANGELOG.md,LICENSE,README.md,zakruor.js
+PASS web-contents — 4 entries
+PASS forward-slash-paths — no backslash separators
+SHA256SUMS.txt  0.3 KiB
+zakruor-cli-v0.1.0.zip  105.1 KiB
+zakruor-sdk-v0.1.0.tgz  85.3 KiB
+zakruor-web-v0.1.0.zip  81.9 KiB

@@ -1,4 +1,5 @@
-import type { RawComponent, RawDocument } from "../document/raw.js";
+import type { RawComponent, RawDocument, RawProperty } from "../document/raw.js";
+import { propertyToJcal, type JCalComponent, type JCalProperty } from "../adapters/jcal/jcal.js";
 
 export interface Difference {
   path: string;
@@ -8,104 +9,68 @@ export interface Difference {
   transformedValue?: string;
 }
 
-function propertyKey(property: RawComponent["properties"][number]): string {
-  const params = property.params
-    .map((param) => `${param.name}=${param.values.map((value) => value.value).join(",")}`)
-    .sort()
-    .join(";");
-  return `${property.name};${params}:${property.value}`;
-}
-
-function compareComponent(a: RawComponent, b: RawComponent, path: string, differences: Difference[]): void {
-  if (a.name !== b.name) {
-    differences.push({
-      path,
-      kind: "component",
-      message: "Component names differ.",
-      originalValue: a.name,
-      transformedValue: b.name,
-    });
-    return;
-  }
-  const countA = new Map<string, number>();
-  const countB = new Map<string, number>();
-  for (const property of a.properties) {
-    const key = propertyKey(property);
-    countA.set(key, (countA.get(key) ?? 0) + 1);
-  }
-  for (const property of b.properties) {
-    const key = propertyKey(property);
-    countB.set(key, (countB.get(key) ?? 0) + 1);
-  }
-  for (const [key, count] of countA) {
-    const other = countB.get(key) ?? 0;
-    if (other < count) {
-      const [head] = key.split(";");
-      differences.push({
-        path: `${path}/${head}`,
-        kind: "property",
-        message: `Property present ${count} time(s) in the original but ${other} time(s) after conversion.`,
-        originalValue: key,
-      });
-    }
-  }
-  for (const [key, count] of countB) {
-    const other = countA.get(key) ?? 0;
-    if (other < count) {
-      const [head] = key.split(";");
-      differences.push({
-        path: `${path}/${head}`,
-        kind: "property",
-        message: `Property present ${count} time(s) after conversion but ${other} time(s) in the original.`,
-        transformedValue: key,
-      });
-    }
-  }
-  const maxChildren = Math.max(a.components.length, b.components.length);
-  for (let i = 0; i < maxChildren; i += 1) {
-    const childA = a.components[i];
-    const childB = b.components[i];
-    if (!childA || !childB) {
-      differences.push({
-        path: `${path}[${i}]`,
-        kind: "order",
-        message: "Component count differs after conversion.",
-        originalValue: childA?.name,
-        transformedValue: childB?.name,
-      });
-      continue;
-    }
-    compareComponent(childA, childB, `${path}/${childA.name}[${i}]`, differences);
-  }
-}
-
 export interface DocumentComparison {
   identicalBytes: boolean;
   equivalentStructure: boolean;
   differences: Difference[];
 }
 
-export function compareDocuments(a: RawDocument, b: RawDocument): DocumentComparison {
-  const differences: Difference[] = [];
-  const maxRoots = Math.max(a.components.length, b.components.length);
-  for (let i = 0; i < maxRoots; i += 1) {
-    const rootA = a.components[i];
-    const rootB = b.components[i];
-    if (!rootA || !rootB) {
-      differences.push({
-        path: `[${i}]`,
-        kind: "order",
-        message: "Root component count differs.",
-        originalValue: rootA?.name,
-        transformedValue: rootB?.name,
-      });
-      continue;
-    }
-    compareComponent(rootA, rootB, `${rootA.name}[${i}]`, differences);
+function canonical(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(canonical);
+  if (!value || typeof value !== "object") return value;
+  return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
+    .map(([key, item]) => [key, canonical(item)]));
+}
+
+function propertyKey([name, params, type, ...values]: JCalProperty): string {
+  const normalized = Object.fromEntries(Object.entries(params).map(([key, value]) =>
+    [key, Array.isArray(value) && value.length === 1 ? value[0] : value]));
+  if (type === "binary" && String(normalized.encoding).toUpperCase() === "BASE64") delete normalized.encoding;
+  if (type === "recur" && values[0] && typeof values[0] === "object") {
+    const parts = Object.entries(values[0]).map(([key, value]) =>
+      [key, key.startsWith("by") ? (Array.isArray(value) ? [...value] : [value]).sort() : value]);
+    return JSON.stringify(canonical([name, normalized, type, Object.fromEntries(parts)]));
   }
-  return {
-    identicalBytes: a.sha256 === b.sha256,
-    equivalentStructure: differences.length === 0,
-    differences,
-  };
+  const items = values.map(value => JSON.stringify(canonical(value)));
+  if (["rdate", "exdate", "categories", "resources", "freebusy"].includes(name)) items.sort();
+  return JSON.stringify([name, canonical(normalized), type, items]);
+}
+
+function rawKey(property: RawProperty): string {
+  try {
+    return propertyKey(propertyToJcal(property));
+  } catch {
+    return JSON.stringify(["raw", property.raw]);
+  }
+}
+
+// Sort complete component subtrees. Repeated identical entries retain their multiplicity.
+function treeKey(name: string, properties: string[], children: string[]): string {
+  return JSON.stringify([name, properties.sort()]) + "{" + children.sort().join("") + "}";
+}
+
+function rawTree(component: RawComponent): string {
+  return treeKey(component.name.toLowerCase(), component.properties.map(rawKey), component.components.map(rawTree));
+}
+
+function jcalTree([name, properties, children]: JCalComponent): string {
+  return treeKey(name, properties.map(propertyKey), children.map(jcalTree));
+}
+
+export function sameJcal(a: JCalComponent[], b: JCalComponent[]): boolean {
+  return JSON.stringify(a.map(jcalTree).sort()) === JSON.stringify(b.map(jcalTree).sort());
+}
+
+export function compareDocuments(a: RawDocument, b: RawDocument): DocumentComparison {
+  const identicalBytes = a.bytes.length === b.bytes.length && a.bytes.every((byte, i) => byte === b.bytes[i]);
+  const differences: Difference[] = [];
+  const left = a.components.map(rawTree).sort();
+  const right = b.components.map(rawTree).sort();
+  for (let i = 0; i < Math.max(left.length, right.length); i++) {
+    if (left[i] !== right[i]) differences.push({
+      kind: "component", path: "VCALENDAR[" + i + "]",
+      message: "Typed property values, parameter sets, multiplicity or nested components differ.",
+    });
+  }
+  return { identicalBytes, equivalentStructure: differences.length === 0, differences };
 }

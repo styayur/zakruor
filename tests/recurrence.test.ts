@@ -9,6 +9,19 @@ function eventByUid(uid: string) {
   return event;
 }
 
+function complexEventByUid(uid: string) {
+  const inspection = inspectCalendar(readFixture("ics", "recurrence-complex.ics"));
+  const event = inspection.events.find((candidate) => candidate.uid === uid);
+  if (!event) throw new Error(`event ${uid} not found`);
+  return event;
+}
+
+function complexStarts(uid: string) {
+  const event = complexEventByUid(uid);
+  if (!event.recurrence?.expandable) throw new Error(`event ${uid} did not expand`);
+  return event.recurrence.instances.map((instance) => instance.start.value);
+}
+
 describe("recurrence expansion", () => {
   it("expands weekly BYDAY rules with COUNT", () => {
     const event = eventByUid("weekly-1@example.com");
@@ -62,7 +75,7 @@ describe("recurrence expansion", () => {
     expect(starts.filter((value) => value === "20240215T090000Z")).toHaveLength(1);
   });
 
-  it("does not expand unsupported monthly rules", () => {
+  it("expands monthly rules and never counts a month without the start day", () => {
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
@@ -73,6 +86,30 @@ describe("recurrence expansion", () => {
       "DTSTART:20240131T100000Z",
       "RRULE:FREQ=MONTHLY;COUNT=3",
       "SUMMARY:Monthly",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    const inspection = inspectCalendar(ics);
+    const event = inspection.events[0]!;
+    expect(event.recurrence?.expandable).toBe(true);
+    expect(event.recurrence?.instances.map((instance) => instance.start.value)).toEqual([
+      "20240131T100000Z",
+      "20240331T100000Z",
+      "20240531T100000Z",
+    ]);
+  });
+
+  it("retains a rule part it cannot expand", () => {
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Test//EN",
+      "BEGIN:VEVENT",
+      "UID:hourly-part@example.com",
+      "DTSTAMP:20240101T000000Z",
+      "DTSTART:20240101T100000Z",
+      "RRULE:FREQ=DAILY;BYHOUR=9;COUNT=3",
+      "SUMMARY:Time-of-day part",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
@@ -102,5 +139,68 @@ describe("recurrence expansion", () => {
     const inspection = inspectCalendar(ics);
     const diagnostic = inspection.diagnostics.find((entry) => entry.code === "RECURRENCE_NOT_EXPANDED");
     expect(diagnostic?.message).toContain("UNTIL");
+  });
+});
+
+describe("recurrence expansion of monthly and yearly rules", () => {
+  it("selects the last weekday of each month with negative BYSETPOS", () => {
+    expect(complexStarts("last-weekday@example.com")).toEqual([
+      "20240131T090000Z",
+      "20240229T090000Z",
+      "20240329T090000Z",
+      "20240430T090000Z",
+      "20240531T090000Z",
+      "20240628T090000Z",
+    ]);
+  });
+
+  it("skips months without the requested day without consuming COUNT", () => {
+    expect(complexStarts("month-end@example.com")).toEqual([
+      "20240131T120000Z",
+      "20240331T120000Z",
+      "20240531T120000Z",
+      "20240731T120000Z",
+    ]);
+  });
+
+  it("applies ordinal BYDAY, EXDATE exclusion and RDATE replacement together", () => {
+    expect(complexStarts("second-tuesday@example.com")).toEqual([
+      "20240109T100000Z",
+      "20240220T100000Z",
+      "20240312T100000Z",
+    ]);
+  });
+
+  it("expands BYWEEKNO with BYDAY against ISO week numbering", () => {
+    expect(complexStarts("iso-week@example.com")).toEqual([
+      "20240513T080000Z",
+      "20250512T080000Z",
+      "20260511T080000Z",
+    ]);
+  });
+
+  it("expands positive and negative BYYEARDAY within each year", () => {
+    expect(complexStarts("year-boundary@example.com")).toEqual([
+      "20240101T000000Z",
+      "20241231T000000Z",
+      "20250101T000000Z",
+      "20251231T000000Z",
+    ]);
+  });
+
+  it("ignores invalid leap-day occurrences without consuming COUNT", () => {
+    expect(complexStarts("leap-day@example.com")).toEqual([
+      "20240229T100000Z",
+      "20280229T100000Z",
+      "20320229T100000Z",
+    ]);
+  });
+
+  it("keeps wall-clock time for a floating monthly series", () => {
+    expect(complexStarts("floating-monthly@example.com")).toEqual([
+      "20240115T093000",
+      "20240215T093000",
+      "20240315T093000",
+    ]);
   });
 });

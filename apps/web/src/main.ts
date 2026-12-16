@@ -157,7 +157,7 @@ function renderOverview(): string {
         </tr>`,
       )
       .join("");
-    const excluded = bundle.ics?.excluded ?? [];
+    const excluded = bundle.excluded ?? [];
     return `
       <div class="grid">
         <div class="stat"><div class="stat-label">Bundle status</div><div class="stat-value"><span class="status-pill status-${esc(bundle.status)}">${esc(bundle.status)}</span></div></div>
@@ -259,7 +259,8 @@ function renderEvents(): string {
     .map((zone) => `<span class="chip">${esc(zone.tzid)} · ${zone.observances} observance(s)${zone.hasDefinition ? "" : " · no definition"}</span>`)
     .join("")}</div>` : ""}
     <div class="section-title">Events</div>
-    ${inspection.events.map(eventCard).join("")}`;
+    <input id="find-event" class="btn" type="search" aria-label="Find events" placeholder="Title, location or UID">
+    <p id="match-count" role="status"></p><div id="matches"></div><button class="btn" id="more-events">Show more</button>`;
 }
 
 function renderDiagnostics(): string {
@@ -280,11 +281,12 @@ function renderConvert(): string {
           <dt>SHA-256</dt><dd class="mono">${esc(bundle.ics?.sha256 ?? "n/a")}</dd>
         </dl>
         <div class="download-row">
+          ${bundle.diagnostics.some(d => d.code === "BUNDLE_LOSSY_BLOCKED") ? '<button class="btn" id="authorize-loss">Allow listed exclusions and generate ICS</button>' : ""}
           ${bundle.ics ? `<button class="btn primary" id="download-bundle-ics">Download generated ICS</button>` : ""}
           <button class="btn" id="download-bundle-report">Download import report</button>
         </div>
       </div>
-      ${bundle.ics?.excluded.length ? `<div class="section-title">Excluded</div>${bundle.ics.excluded
+      ${bundle.excluded?.length ? `<div class="section-title">Excluded</div>${bundle.excluded
         .map((entry) => `<p class="footnote"><span class="mono">${esc(entry.id)}</span> — ${esc(entry.code)}: ${esc(entry.reason)}</p>`)
         .join("")}` : ""}
       <div class="section-title">Import diagnostics</div>
@@ -344,7 +346,7 @@ function renderAll(): void {
   const sha = session.inspection?.input.sha256;
   $("file-detail").textContent = `${kindLabel} · ${formatBytes(session.bytes.length)}${sha ? ` · SHA-256 ${sha.slice(0, 16)}…` : ""}`;
   $("panel-overview").innerHTML = renderOverview();
-  $("panel-events").innerHTML = renderEvents();
+  $("panel-events").replaceChildren();
   $("panel-diagnostics").innerHTML = renderDiagnostics();
   renderConvertPanel();
 }
@@ -352,6 +354,11 @@ function renderAll(): void {
 function renderConvertPanel(): void {
   const panel = $("panel-convert");
   panel.innerHTML = renderConvert();
+  panel.querySelector("#authorize-loss")?.addEventListener("click", () => {
+    if (!session || session.kind !== "bundle") return;
+    session.bundle = importDiscoveryBundle(new TextDecoder().decode(session.bytes), { allowLossy: true });
+    renderAll();
+  });
   const bundleIcs = panel.querySelector<HTMLButtonElement>("#download-bundle-ics");
   if (bundleIcs && session?.bundle?.ics) {
     const ics = session.bundle.ics;
@@ -394,7 +401,36 @@ function renderConvertPanel(): void {
   }
 }
 
+function showEvents(): void {
+  const panel = $("panel-events");
+  if (panel.childElementCount) return;
+  panel.innerHTML = renderEvents();
+  const search = panel.querySelector<HTMLInputElement>("#find-event");
+  const events = session?.inspection?.events;
+  if (!events || !search) return;
+  const more = $("more-events");
+  let matches = events;
+  let shown = 0;
+  function nextPage(): void {
+    const page = matches.slice(shown, shown + 40);
+    $("matches").insertAdjacentHTML("beforeend", page.map(eventCard).join(""));
+    shown += page.length;
+    $("match-count").textContent = shown + " of " + matches.length + " events";
+    more.hidden = shown === matches.length;
+  }
+  more.addEventListener("click", nextPage);
+  search.addEventListener("input", () => {
+    const query = search.value.trim().toLowerCase();
+    matches = events.filter(e => !query || [e.summary, e.location, e.uid].some(v => v?.toLowerCase().includes(query)));
+    shown = 0;
+    $("matches").replaceChildren();
+    nextPage();
+  });
+  nextPage();
+}
+
 function activateTab(name: string): void {
+  if (name === "events") showEvents();
   for (const tab of document.querySelectorAll<HTMLButtonElement>(".tab")) {
     tab.classList.toggle("active", tab.dataset.tab === name);
     tab.setAttribute("aria-selected", String(tab.dataset.tab === name));
@@ -508,6 +544,7 @@ dropzone.addEventListener("click", (event) => {
   fileInput.click();
 });
 dropzone.addEventListener("keydown", (event) => {
+  if (event.target !== dropzone) return;
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     fileInput.click();

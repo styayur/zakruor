@@ -47,7 +47,9 @@ test("sample ICS: inspect, components, diagnostics, convert and restore", async 
   expect(Array.isArray(jcal)).toBe(true);
   expect(Array.isArray(jcal[0])).toBe(true);
   expect(jcal[0][0]).toBe("vcalendar");
-  expect(jcal[0].slice(2).filter((component: unknown) => Array.isArray(component) && component[0] === "vevent")).toHaveLength(2);
+  expect(jcal[0]).toHaveLength(3);
+  expect(Array.isArray(jcal[0][2])).toBe(true);
+  expect(jcal[0][2].filter((component: unknown) => Array.isArray(component) && component[0] === "vevent")).toHaveLength(2);
 
   const [reportDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Report", exact: true }).click()]);
   expect(reportDownload.suggestedFilename()).toBe("sample-weekly.inspection-report.json");
@@ -77,6 +79,8 @@ test("Purqiek bundle: import, evidence overview and guarded ICS export", async (
   await expect(overview).toContainText("Event candidates");
 
   await page.getByRole("tab", { name: "Convert" }).click();
+  await expect(page.locator("#download-bundle-ics")).toHaveCount(0);
+  await page.locator("#authorize-loss").click();
   const [icsDownload] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download generated ICS" }).click()]);
   expect(icsDownload.suggestedFilename()).toBe("sample-bundle.imported.ics");
   const ics = (await readDownload(icsDownload)).toString("utf8");
@@ -143,7 +147,7 @@ test("info dialog states version, scope and privacy", async ({ page }) => {
   await page.getByRole("button", { name: "About zakruor" }).click();
   const dialog = page.locator("#info-dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("v0.1.0 · Genesis");
+  await expect(dialog).toContainText("v1.0.0 · Stable");
   await expect(dialog).toContainText("files are processed in this tab only");
   await expect(dialog).toContainText("no backend");
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -173,4 +177,15 @@ test("workbench makes no cross-origin network requests", async ({ page }) => {
   await expect(page.locator("#panel-overview")).toContainText("Bundle status");
 
   expect(blocked).toEqual([]);
+});
+
+test("keyboard sample and local event search", async ({ page }) => {
+  await gotoWorkbench(page);
+  await page.locator("#sample-ics").press("Enter");
+  await page.locator('[data-tab="events"]').click();
+  const search = page.getByRole("searchbox");
+  await search.fill("no-such-event");
+  await expect(page.locator("#match-count")).toHaveText("0 of 0 events");
+  await search.clear();
+  await expect(page.locator(".event-card")).toHaveCount(2);
 });

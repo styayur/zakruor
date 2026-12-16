@@ -1,0 +1,1302 @@
+{
+  "purpose": "Compare Zakruor recurrence expansion against Python dateutil and ical.js, instance by instance.",
+  "versions": {
+    "node": "v26.14.0",
+    "zakruor": "0.1.0",
+    "dateutil": "4.0.0",
+    "icalJs": "2.2.1"
+  },
+  "sdkEntrySha256": "ff81e8af31338c69e3706e726ea820c73e8598353b4ab751a354b85552d28cb6",
+  "verdictsSha256": "c9c418d1f05c1afffe4d81e50947bc74b2f84be0b19ccee9bb75937d4d99dd3d",
+  "rulesSha256": "f3508b0ca66be764486426a5eda53e3b63ddb96f7955145f04e6756c652da9ec",
+  "categories": [
+    "ZAKRUOR_RFC_VIOLATION",
+    "RFC_EQUIVALENT",
+    "THIRD_PARTY_NONCONFORMING",
+    "THIRD_PARTY_INCOMPLETE",
+    "UNDETERMINED"
+  ],
+  "cases": [
+    {
+      "id": "monthly-invalid-dates-skipped",
+      "dtstart": "20240131T100000Z",
+      "rrule": "FREQ=MONTHLY;COUNT=3",
+      "extra": [],
+      "note": "Months without a 31st are ignored and never counted.",
+      "zakruor": {
+        "instances": [
+          "20240131T100000Z",
+          "20240331T100000Z",
+          "20240531T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240131T100000Z",
+            "20240331T100000Z",
+            "20240531T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240131T100000Z",
+            "20240331T100000Z",
+            "20240531T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-interval",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=MONTHLY;INTERVAL=2;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20240315T100000Z",
+          "20240515T100000Z",
+          "20240715T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20240315T100000Z",
+            "20240515T100000Z",
+            "20240715T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20240315T100000Z",
+            "20240515T100000Z",
+            "20240715T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-bymonthday-positive-negative",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=1,15,-1;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240115T100000Z",
+          "20240131T100000Z",
+          "20240201T100000Z",
+          "20240215T100000Z",
+          "20240229T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240115T100000Z",
+            "20240131T100000Z",
+            "20240201T100000Z",
+            "20240215T100000Z",
+            "20240229T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20240115T100000Z",
+            "20240131T100000Z",
+            "20240201T100000Z",
+            "20240215T100000Z",
+            "20240229T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-ordinal-byday-first",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=1MO;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240205T100000Z",
+          "20240304T100000Z",
+          "20240401T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240205T100000Z",
+            "20240304T100000Z",
+            "20240401T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20240205T100000Z",
+            "20240304T100000Z",
+            "20240401T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-ordinal-byday-last",
+      "dtstart": "20240128T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=-1SU;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240128T100000Z",
+          "20240225T100000Z",
+          "20240331T100000Z",
+          "20240428T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240128T100000Z",
+            "20240225T100000Z",
+            "20240331T100000Z",
+            "20240428T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240128T100000Z",
+            "20240225T100000Z",
+            "20240331T100000Z",
+            "20240428T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-ordinal-byday-mixed",
+      "dtstart": "20240109T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=2TU,-1FR;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240109T100000Z",
+          "20240126T100000Z",
+          "20240213T100000Z",
+          "20240223T100000Z",
+          "20240312T100000Z",
+          "20240329T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240109T100000Z",
+            "20240126T100000Z",
+            "20240213T100000Z",
+            "20240223T100000Z",
+            "20240312T100000Z",
+            "20240329T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240109T100000Z",
+            "20240126T100000Z",
+            "20240213T100000Z",
+            "20240223T100000Z",
+            "20240312T100000Z",
+            "20240329T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-bysetpos-last-weekday",
+      "dtstart": "20240131T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240131T100000Z",
+          "20240229T100000Z",
+          "20240329T100000Z",
+          "20240430T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240131T100000Z",
+            "20240229T100000Z",
+            "20240329T100000Z",
+            "20240430T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240131T100000Z",
+            "20240229T100000Z",
+            "20240329T100000Z",
+            "20240430T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-bysetpos-multiple",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=1,3;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240103T100000Z",
+          "20240201T100000Z",
+          "20240205T100000Z",
+          "20240301T100000Z",
+          "20240305T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240103T100000Z",
+            "20240201T100000Z",
+            "20240205T100000Z",
+            "20240301T100000Z",
+            "20240305T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20240103T100000Z",
+            "20240201T100000Z",
+            "20240205T100000Z",
+            "20240301T100000Z",
+            "20240305T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-bysetpos-second-monday",
+      "dtstart": "20240108T100000Z",
+      "rrule": "FREQ=MONTHLY;BYDAY=MO;BYSETPOS=2;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240108T100000Z",
+          "20240212T100000Z",
+          "20240311T100000Z",
+          "20240408T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240108T100000Z",
+            "20240212T100000Z",
+            "20240311T100000Z",
+            "20240408T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240108T100000Z",
+            "20240212T100000Z",
+            "20240311T100000Z",
+            "20240408T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-byday-limits-bymonthday",
+      "dtstart": "20240913T100000Z",
+      "rrule": "FREQ=MONTHLY;BYMONTHDAY=13;BYDAY=FR;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240913T100000Z",
+          "20241213T100000Z",
+          "20250613T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240913T100000Z",
+            "20241213T100000Z",
+            "20250613T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240913T100000Z",
+            "20241213T100000Z",
+            "20250613T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-bymonth-limit",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=MONTHLY;BYMONTH=1;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20250115T100000Z",
+          "20260115T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20250115T100000Z",
+            "20260115T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20250115T100000Z",
+            "20260115T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-until",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=MONTHLY;UNTIL=20240615T100000Z",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20240215T100000Z",
+          "20240315T100000Z",
+          "20240415T100000Z",
+          "20240515T100000Z",
+          "20240615T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20240315T100000Z",
+            "20240415T100000Z",
+            "20240515T100000Z",
+            "20240615T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20240315T100000Z",
+            "20240415T100000Z",
+            "20240515T100000Z",
+            "20240615T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-exdate",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=MONTHLY;COUNT=4",
+      "extra": [
+        "EXDATE:20240215T100000Z"
+      ],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20240315T100000Z",
+          "20240415T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20240315T100000Z",
+            "20240415T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20240315T100000Z",
+            "20240415T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "monthly-rdate",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=MONTHLY;COUNT=3",
+      "extra": [
+        "RDATE:20240220T100000Z"
+      ],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20240215T100000Z",
+          "20240220T100000Z",
+          "20240315T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20240220T100000Z",
+            "20240315T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20240220T100000Z",
+            "20240315T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-leap-day",
+      "dtstart": "20240229T100000Z",
+      "rrule": "FREQ=YEARLY;COUNT=3",
+      "extra": [],
+      "note": "29 February exists only in leap years and is never counted elsewhere.",
+      "zakruor": {
+        "instances": [
+          "20240229T100000Z",
+          "20280229T100000Z",
+          "20320229T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240229T100000Z",
+            "20280229T100000Z",
+            "20320229T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240229T100000Z",
+            "20250301T100000Z",
+            "20260301T100000Z"
+          ]
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-leap-day",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "value",
+          "zakruor": "20280229T100000Z",
+          "other": "20250301T100000Z",
+          "verdict": "INVALID-DATE-CLAMPED-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days pushes DTSTART's day-of-year into every year, and _nextByYearDay only guards day 366. A 29 February start therefore normalizes to 1 March in a non-leap year instead of being ignored. Python dateutil produces the same set as Zakruor."
+        },
+        {
+          "case": "yearly-leap-day",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "value",
+          "zakruor": "20320229T100000Z",
+          "other": "20260301T100000Z",
+          "verdict": "INVALID-DATE-CLAMPED-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days pushes DTSTART's day-of-year into every year, and _nextByYearDay only guards day 366. A 29 February start therefore normalizes to 1 March in a non-leap year instead of being ignored. Python dateutil produces the same set as Zakruor."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-bymonth-expands",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=YEARLY;BYMONTH=1,2;COUNT=4",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20240215T100000Z",
+          "20250115T100000Z",
+          "20250215T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20250115T100000Z",
+            "20250215T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20240215T100000Z",
+            "20250115T100000Z",
+            "20250215T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-bymonth-ordinal-byday",
+      "dtstart": "20240310T100000Z",
+      "rrule": "FREQ=YEARLY;BYMONTH=3;BYDAY=2SU;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240310T100000Z",
+          "20250309T100000Z",
+          "20260308T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240310T100000Z",
+            "20250309T100000Z",
+            "20260308T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240310T100000Z",
+            "20250309T100000Z",
+            "20260308T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-ordinal-byday-year-scope",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYDAY=1MO;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20250106T100000Z",
+          "20260105T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20250106T100000Z",
+            "20260105T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20250106T100000Z",
+            "20260105T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-ordinal-byday-month-scope",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYMONTH=1;BYDAY=1MO;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20250106T100000Z",
+          "20260105T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20250106T100000Z",
+            "20260105T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20250106T100000Z",
+            "20260105T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-byyearday",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYYEARDAY=1,100,-1;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240409T100000Z",
+          "20241231T100000Z",
+          "20250101T100000Z",
+          "20250410T100000Z",
+          "20251231T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240409T100000Z",
+            "20241231T100000Z",
+            "20250101T100000Z",
+            "20250410T100000Z",
+            "20251231T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20240409T100000Z",
+            "20241231T100000Z",
+            "20250101T100000Z",
+            "20250410T100000Z",
+            "20251231T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-byweekno-byday",
+      "dtstart": "20240513T100000Z",
+      "rrule": "FREQ=YEARLY;BYWEEKNO=20;BYDAY=MO;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240513T100000Z",
+          "20250512T100000Z",
+          "20260511T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240513T100000Z",
+            "20250512T100000Z",
+            "20260511T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240520T100000Z",
+            "20240527T100000Z",
+            "20240603T100000Z"
+          ]
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-byweekno-byday",
+          "reader": "icalJs",
+          "index": 0,
+          "kind": "value",
+          "zakruor": "20240513T100000Z",
+          "other": "20240520T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        },
+        {
+          "case": "yearly-byweekno-byday",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "value",
+          "zakruor": "20250512T100000Z",
+          "other": "20240527T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        },
+        {
+          "case": "yearly-byweekno-byday",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "value",
+          "zakruor": "20260511T100000Z",
+          "other": "20240603T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-byweekno-first-week",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYWEEKNO=1;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240102T100000Z",
+          "20240103T100000Z",
+          "20240104T100000Z",
+          "20240105T100000Z",
+          "20240106T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240102T100000Z",
+            "20240103T100000Z",
+            "20240104T100000Z",
+            "20240105T100000Z",
+            "20240106T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": []
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 0,
+          "kind": "missing",
+          "zakruor": "20240101T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        },
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "missing",
+          "zakruor": "20240102T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        },
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "missing",
+          "zakruor": "20240103T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        },
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 3,
+          "kind": "missing",
+          "zakruor": "20240104T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        },
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 4,
+          "kind": "missing",
+          "zakruor": "20240105T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        },
+        {
+          "case": "yearly-byweekno-first-week",
+          "reader": "icalJs",
+          "index": 5,
+          "kind": "missing",
+          "zakruor": "20240106T100000Z",
+          "other": null,
+          "verdict": "BYWEEKNO-ALONE-DROPPED-BY-READER",
+          "category": "THIRD_PARTY_INCOMPLETE",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js expand_year_days has an empty branch for a rule whose only BY part is BYWEEKNO (`partCount == 1 && \"BYWEEKNO\" in parts) ;`), so the interval yields no day and the whole series is empty."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-byweekno-last-week",
+      "dtstart": "20241229T100000Z",
+      "rrule": "FREQ=YEARLY;BYWEEKNO=-1;BYDAY=SU;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20241229T100000Z",
+          "20251228T100000Z",
+          "20270103T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20241229T100000Z",
+            "20251228T100000Z",
+            "20270103T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20241229T100000Z",
+            "20250105T100000Z",
+            "20250112T100000Z"
+          ]
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-byweekno-last-week",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "value",
+          "zakruor": "20251228T100000Z",
+          "other": "20250105T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        },
+        {
+          "case": "yearly-byweekno-last-week",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "value",
+          "zakruor": "20270103T100000Z",
+          "other": "20250112T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-byweekno-wkst-sunday",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYWEEKNO=1;BYDAY=MO;WKST=SU;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20241230T100000Z",
+          "20260105T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20241230T100000Z",
+            "20260105T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240108T100000Z",
+            "20240115T100000Z",
+            "20240122T100000Z"
+          ]
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-byweekno-wkst-sunday",
+          "reader": "icalJs",
+          "index": 0,
+          "kind": "value",
+          "zakruor": "20240101T100000Z",
+          "other": "20240108T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        },
+        {
+          "case": "yearly-byweekno-wkst-sunday",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "value",
+          "zakruor": "20241230T100000Z",
+          "other": "20240115T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        },
+        {
+          "case": "yearly-byweekno-wkst-sunday",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "value",
+          "zakruor": "20260105T100000Z",
+          "other": "20240122T100000Z",
+          "verdict": "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js filters with `this.by_data.BYWEEKNO.indexOf(weekno)` used as a boolean. The first listed week number sits at index 0 and is dropped, while every other week number returns -1 and is kept, which inverts the rule."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-bymonthday-with-bymonth",
+      "dtstart": "20240101T100000Z",
+      "rrule": "FREQ=YEARLY;BYMONTH=1,7;BYMONTHDAY=1,15;COUNT=6",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240101T100000Z",
+          "20240115T100000Z",
+          "20240701T100000Z",
+          "20240715T100000Z",
+          "20250101T100000Z",
+          "20250115T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240101T100000Z",
+            "20240115T100000Z",
+            "20240701T100000Z",
+            "20240715T100000Z",
+            "20250101T100000Z",
+            "20250115T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240101T100000Z",
+            "20240115T100000Z",
+            "20240701T100000Z",
+            "20240715T100000Z",
+            "20250101T100000Z",
+            "20250115T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-bysetpos-last-weekday",
+      "dtstart": "20241231T100000Z",
+      "rrule": "FREQ=YEARLY;BYDAY=MO,TU,WE,TH,FR;BYSETPOS=-1;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20241231T100000Z",
+          "20251231T100000Z",
+          "20261231T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20241231T100000Z",
+            "20251231T100000Z",
+            "20261231T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20241231T100000Z",
+            "20250101T100000Z",
+            "20250102T100000Z"
+          ]
+        }
+      },
+      "differences": [
+        {
+          "case": "yearly-bysetpos-last-weekday",
+          "reader": "icalJs",
+          "index": 1,
+          "kind": "value",
+          "zakruor": "20251231T100000Z",
+          "other": "20250101T100000Z",
+          "verdict": "BYSETPOS-YEAR-SCOPE-IGNORED-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js applies BYSETPOS only inside its BYDAY+BYMONTH branch and in next_month(). A YEARLY rule with BYDAY alone expands every matching weekday of the year and never selects a position, so it emits the whole weekday set."
+        },
+        {
+          "case": "yearly-bysetpos-last-weekday",
+          "reader": "icalJs",
+          "index": 2,
+          "kind": "value",
+          "zakruor": "20261231T100000Z",
+          "other": "20250102T100000Z",
+          "verdict": "BYSETPOS-YEAR-SCOPE-IGNORED-BY-READER",
+          "category": "THIRD_PARTY_NONCONFORMING",
+          "rfc": "RFC 5545 3.3.10",
+          "reason": "ical.js applies BYSETPOS only inside its BYDAY+BYMONTH branch and in next_month(). A YEARLY rule with BYDAY alone expands every matching weekday of the year and never selects a position, so it emits the whole weekday set."
+        }
+      ],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-interval",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=YEARLY;INTERVAL=2;COUNT=3",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20260115T100000Z",
+          "20280115T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20260115T100000Z",
+            "20280115T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20260115T100000Z",
+            "20280115T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-until",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=YEARLY;UNTIL=20260115T100000Z",
+      "extra": [],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20250115T100000Z",
+          "20260115T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20250115T100000Z",
+            "20260115T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20250115T100000Z",
+            "20260115T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    },
+    {
+      "id": "yearly-exdate",
+      "dtstart": "20240115T100000Z",
+      "rrule": "FREQ=YEARLY;COUNT=3",
+      "extra": [
+        "EXDATE:20250115T100000Z"
+      ],
+      "zakruor": {
+        "instances": [
+          "20240115T100000Z",
+          "20260115T100000Z"
+        ],
+        "truncated": false
+      },
+      "readers": {
+        "dateutil": {
+          "instances": [
+            "20240115T100000Z",
+            "20260115T100000Z"
+          ]
+        },
+        "icalJs": {
+          "instances": [
+            "20240115T100000Z",
+            "20260115T100000Z"
+          ]
+        }
+      },
+      "differences": [],
+      "unclassified": 0,
+      "status": "ADJUDICATED"
+    }
+  ],
+  "totals": {
+    "cases": 29,
+    "differences": 18,
+    "unclassified": 0,
+    "notExpanded": 0
+  },
+  "byCategory": {
+    "ZAKRUOR_RFC_VIOLATION": 0,
+    "RFC_EQUIVALENT": 0,
+    "THIRD_PARTY_NONCONFORMING": 12,
+    "THIRD_PARTY_INCOMPLETE": 6,
+    "UNDETERMINED": 0
+  },
+  "byVerdict": {
+    "INVALID-DATE-CLAMPED-BY-READER": 2,
+    "BYWEEKNO-ALONE-DROPPED-BY-READER": 6,
+    "BYWEEKNO-INDEXOF-TRUTHINESS-BY-READER": 8,
+    "BYSETPOS-YEAR-SCOPE-IGNORED-BY-READER": 2
+  },
+  "status": "PASS"
+}

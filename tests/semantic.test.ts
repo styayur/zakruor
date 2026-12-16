@@ -17,9 +17,16 @@ describe("semantic inspection", () => {
   it("tracks custom VTIMEZONE definitions and references", () => {
     const inspection = inspectCalendar(readFixture("ics", "timezone-custom.ics"));
     expect(inspection.calendar?.timezones).toEqual([
-      { tzid: "Custom/Office", hasDefinition: true, observances: 1, referenced: true },
+      { tzid: "Custom/Office", hasDefinition: true, observances: 1, standard: "OFFICE", daylight: undefined, referenced: true },
     ]);
     expect(inspection.events[0]?.start?.timezone).toBe("Custom/Office");
+  });
+
+  it("reports STANDARD and DAYLIGHT TZNAME values", () => {
+    const inspection = inspectCalendar(readFixture("ics", "basic.ics"));
+    expect(inspection.calendar?.timezones).toEqual([
+      { tzid: "America/New_York", hasDefinition: true, observances: 2, standard: "EST", daylight: "EDT", referenced: true },
+    ]);
   });
 
   it("preserves unknown properties and components", () => {

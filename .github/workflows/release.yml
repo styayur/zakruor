@@ -47,8 +47,18 @@ jobs:
         with:
           python-version: "3.13"
 
-      - run: python -m pip install --disable-pip-version-check icalendar
+      - run: python -m pip install --disable-pip-version-check icalendar==7.3.3 python-dateutil==4.0.0
       - run: npm run test:crosscheck
+
+      - name: Verify recurrence and jCal with independent readers
+        run: |
+          set -euo pipefail
+          mkdir -p test-results/biweekly
+          for path in net/sf/biweekly/biweekly/0.6.8/biweekly-0.6.8.jar com/github/mangstadt/vinnie/2.0.2/vinnie-2.0.2.jar com/fasterxml/jackson/core/jackson-core/2.23.0/jackson-core-2.23.0.jar; do
+            curl --fail --retry 3 --silent --show-error "https://repo.maven.apache.org/maven2/$path" -o "test-results/biweekly/${path##*/}"
+          done
+          node tools/z13-adjudicate.mjs
+          node tools/recurrence-crosscheck.mjs
 
       - name: Package release assets
         run: npm run package:release
@@ -59,9 +69,9 @@ jobs:
           name: release-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           path: |
-            release/zakruor-sdk-v0.1.0.tgz
-            release/zakruor-cli-v0.1.0.zip
-            release/zakruor-web-v0.1.0.zip
+            release/zakruor-sdk-v1.0.0.tgz
+            release/zakruor-cli-v1.0.0.zip
+            release/zakruor-web-v1.0.0.zip
             release/SHA256SUMS.txt
             CHANGELOG.md
 
@@ -92,10 +102,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            "release/zakruor-sdk-v0.1.0.tgz" \
-            "release/zakruor-cli-v0.1.0.zip" \
-            "release/zakruor-web-v0.1.0.zip" \
+            "release/zakruor-sdk-v1.0.0.tgz" \
+            "release/zakruor-cli-v1.0.0.zip" \
+            "release/zakruor-web-v1.0.0.zip" \
             "release/SHA256SUMS.txt" \
             --verify-tag \
-            --title "zakruor $GITHUB_REF_NAME — Genesis" \
+            --title "zakruor $GITHUB_REF_NAME — Stable" \
             --notes-file CHANGELOG.md

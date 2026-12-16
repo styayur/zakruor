@@ -25,17 +25,21 @@ def event_map(path: str):
         value = start.dt
         tzid = start.params.get("TZID")
         if isinstance(value, datetime):
-            if value.tzinfo is not None:
+            if tzid:
+                normalized = ("zoned-wall", tzid, value.replace(tzinfo=None).isoformat())
+            elif value.tzinfo is not None:
                 normalized = ("instant", value.astimezone(timezone.utc).isoformat())
-            elif tzid:
-                normalized = ("zoned-wall", tzid, value.isoformat())
             else:
                 normalized = ("floating", value.isoformat())
         elif isinstance(value, date):
             normalized = ("date", value.isoformat())
         else:
             normalized = ("unknown", str(value))
-        events[uid] = {
+        rid = component.get("RECURRENCE-ID")
+        key = uid if not rid else uid + "|" + rid.to_ical().decode()
+        if key in events:
+            raise ValueError("Duplicate UID and recurrence identity")
+        events[key] = {
             "start": normalized,
             "status": str(component.get("STATUS")) if component.get("STATUS") else None,
         }
@@ -96,6 +100,10 @@ def main() -> int:
 
     purqiek = event_map(args.purqiek_ics)
     zakruor = event_map(args.zakruor_ics)
+    for name, path in (("purqiek", args.purqiek_ics), ("zakruor", args.zakruor_ics)):
+        calendar = Calendar.from_ical(open(path, "rb").read())
+        zones = [str(z["TZID"]) for z in calendar.walk("VTIMEZONE")]
+        check(name + "-zone-definition", zones == ["Custom/Office"], str(zones))
     check("event-count", len(purqiek) == 8 and len(zakruor) == 8, f"{len(purqiek)} / {len(zakruor)}")
     check("uid-set-equal", set(purqiek) == set(zakruor), ",".join(sorted(set(purqiek) ^ set(zakruor))) or "equal")
     mismatches = [uid for uid in purqiek if uid in zakruor and purqiek[uid]["start"] != zakruor[uid]["start"]]
@@ -117,8 +125,8 @@ def main() -> int:
     output = {
         "bundle": {"file": args.bundle, "sha256": digest_bytes(bundle_bytes), "bytes": len(bundle_bytes), "schema": bundle.get("schema"), "eventCandidates": len(bundle.get("eventCandidates", []))},
         "ics": {
-            "purqiek": {"file": args.purqiek_ics, "sha256": digest_bytes(purqiek_text.encode()), "events": len(purqiek)},
-            "zakruor": {"file": args.zakruor_ics, "sha256": digest_bytes(zakruor_text.encode()), "events": len(zakruor)},
+            "purqiek": {"file": args.purqiek_ics, "sha256": digest_bytes(open(args.purqiek_ics, "rb").read()), "events": len(purqiek)},
+            "zakruor": {"file": args.zakruor_ics, "sha256": digest_bytes(open(args.zakruor_ics, "rb").read()), "events": len(zakruor)},
         },
         "originals": originals,
         "importStatus": report.get("status"),

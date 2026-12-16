@@ -1,3 +1,7 @@
+# Candidate architecture
+
+The bounded raw parser feeds typed property conversion, validation and the explicit observance engine. ical.js is used for independent comparisons. See [current API and data flow](docs/engineering/candidate.md). The following sections document Genesis.
+
 # Architecture
 
 Zakruor separates what it can prove about bytes from what it infers about

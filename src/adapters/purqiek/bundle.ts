@@ -1,19 +1,27 @@
+import { readJson } from "../jcal/json.js";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import * as addFormatsModule from "ajv-formats";
 import schema from "../../../schemas/purqiek-discovery-1.schema.json" with { type: "json" };
 import { diag, type ConversionStatus, type Diagnostic } from "../../diagnostics/diagnostics.js";
 import { sha256Hex } from "../../document/sha256.js";
-import { parseTime } from "../../domain/time.js";
-import { jcalToIcs, type JCalProperty } from "../jcal/jcal.js";
+import { parseContentLine, parseRaw, getProperty } from "../../document/raw.js";
+import { validateCalendar } from "../../validation/validate.js";
+import { parseTime, utcInstantKey } from "../../domain/time.js";
+import { jcalToIcs, rawToJcal, propertyToJcal, type JCalComponent, type JCalProperty } from "../jcal/jcal.js";
 import { PRODID } from "../../version.js";
 
 export const DISCOVERY_SCHEMA = "purqiek-discovery/1";
 
-const KNOWN_BUNDLE_FIELDS = new Set([
-  "schema", "generator", "createdAt", "resources", "eventCandidates", "evidence", "coverage", "originals", "warnings",
-]);
+const CREDENTIAL = /(?:^|[^a-z0-9])(?:access[_-]?token|refresh[_-]?token|auth[_-]?token|token|key|api[_-]?key|sig(?:nature)?|auth|password|passwd|secret|private|session(?:id)?|jwt|code|id[_-]?token|authorization|client[_-]?secret|x-(?:amz|goog)-(?:signature|credential|security-token))["']?\s*[:=]/i;
 
-const SENSITIVE_PARAM_RE = /^(token|key|apikey|api_key|sig|signature|auth|password|passwd|secret|private|session|code|access_token)$/i;
+function sensitive(value?: string): boolean {
+  if (!value) return false;
+  let plain = value;
+  for (let i = 0; i < 4 && /%[\da-f]{2}/i.test(plain); i++) {
+    try { plain = decodeURIComponent(plain); } catch { return true; }
+  }
+  return CREDENTIAL.test(plain) || /\beyJ[\w-]+\.[\w-]+\.[\w-]+|\bbearer\s+\S+/i.test(plain) || /\/\/[^/?#\s]*@|(?:https?|webcal):\/\/\S*#|%[\da-f]{2}/i.test(plain);
+}
 
 interface TimeValue {
   kind: "date" | "date-time" | "unknown";
@@ -40,6 +48,7 @@ interface BundleResource {
 }
 
 interface BundleCandidate {
+  fields?: Record<string, unknown>;
   id: string;
   resourceId: string;
   uid?: string;
@@ -70,6 +79,7 @@ interface BundleCoverage {
   resourceId: string;
   scope: string;
   basis: string;
+  dateWindow?: { start?: string; end?: string };
 }
 
 interface BundleOriginal {
@@ -116,6 +126,7 @@ export interface ImportResult {
   resources: { id: string; resourceType: string; title?: string; contentAccess: string; detectionMethod: string; coverageScope?: string; sensitiveUrl: boolean }[];
   candidates: { id: string; title?: string; uid?: string; timeSemantics: string; start?: string; end?: string; status: string }[];
   diagnostics: Diagnostic[];
+  excluded?: ExcludedCandidate[];
   ics?: {
     text: string;
     sha256: string;
@@ -128,6 +139,7 @@ export interface ImportResult {
 
 export interface ImportOptions {
   generateIcs?: boolean;
+  allowLossy?: boolean;
   dtstamp?: string;
   maxBytes?: number;
 }
@@ -139,16 +151,7 @@ const validateBundleSchema = ajv.compile(schema as object);
 
 function isSensitiveUrl(url: string | undefined): boolean {
   if (!url) return false;
-  try {
-    const parsed = new URL(url);
-    if (parsed.username || parsed.password) return true;
-    for (const key of parsed.searchParams.keys()) {
-      if (SENSITIVE_PARAM_RE.test(key)) return true;
-    }
-  } catch {
-    if (/:\/\/[^/@]+@/.test(url)) return true;
-  }
-  return false;
+  return sensitive(url);
 }
 
 interface IcsTime {
@@ -162,6 +165,10 @@ interface IcsTime {
 function convertBundleTime(time: TimeValue | undefined, semantics: BundleCandidate["timeSemantics"], field: string): { ok: true; time: IcsTime } | { ok: false; reason: string } {
   if (!time || time.kind === "unknown") return { ok: false, reason: `${field} is missing or explicitly unknown.` };
   if (semantics === "unknown") return { ok: false, reason: "Candidate time semantics are unknown; no time is invented." };
+  if ((time.timezone !== undefined && semantics !== "zoned") ||
+      (time.offset !== undefined && (semantics !== "offset" || !/^[-+]\d{2}:\d{2}$/.test(time.offset) || !time.value.endsWith(time.offset)))) {
+    return { ok: false, reason: "Time metadata and declared semantics disagree." };
+  }
   if (time.kind === "date") {
     const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(time.value.trim());
     if (!match) return { ok: false, reason: `${field} is not a valid ISO date.` };
@@ -185,7 +192,9 @@ function convertBundleTime(time: TimeValue | undefined, semantics: BundleCandida
     const offset = suffix.replace(":", "");
     const parsed = parseTime(`${datePart}${offset}`);
     if (!parsed.ok) return { ok: false, reason: parsed.error ?? `${field} is invalid.` };
-    return { ok: true, time: { type: "date-time", value: `${datePart}${offset}`, kind: "offset" } };
+    const utc = parsed.time && utcInstantKey(parsed.time);
+    if (!utc) return { ok: false, reason: "Offset instant is outside the supported range." };
+    return { ok: true, time: { type: "date-time", value: utc, kind: "offset" } };
   }
   if (semantics === "zoned") {
     if (!time.timezone) return { ok: false, reason: `${field} is zoned but carries no time zone identifier.` };
@@ -210,15 +219,15 @@ function toJcalDateValue(icsValue: string): string {
 }
 
 function timeProperty(name: string, time: IcsTime): JCalProperty {
-  const params: Record<string, string[]> = {};
-  if (time.tzid) params.tzid = [time.tzid];
-  if (time.type === "date") params.value = ["DATE"];
+  const params: Record<string, string> = {};
+  if (time.tzid) params.tzid = time.tzid;
   return [name, params, time.type, toJcalDateValue(time.value)];
 }
 
 function decodeBase64(data: string): Uint8Array | null {
   try {
     const binary = globalThis.atob(data);
+    if (globalThis.btoa(binary) !== data) return null;
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
     return bytes;
@@ -248,17 +257,19 @@ function blockedResult(schemaName: string | null, diagnostics: Diagnostic[]): Im
 export function importDiscoveryBundle(input: string | object, options: ImportOptions = {}): ImportResult {
   const diagnostics: Diagnostic[] = [];
   const maxBytes = options.maxBytes ?? 12 * 1024 * 1024;
-  const text = typeof input === "string" ? input : JSON.stringify(input);
-  if (new TextEncoder().encode(text).byteLength > maxBytes) {
+  let text: string;
+  try { text = typeof input === "string" ? input : JSON.stringify(input); }
+  catch { return blockedResult(null, [diag("BUNDLE_INVALID_JSON", "error", "The bundle is not serializable.")]); }
+  if (!text || !Number.isSafeInteger(maxBytes) || text.length > maxBytes || new TextEncoder().encode(text).byteLength > maxBytes) {
     diagnostics.push(diag("BUNDLE_SIZE_LIMIT", "error", `Bundle exceeds the ${maxBytes} byte limit.`, { status: "BLOCKED" }));
     return blockedResult(null, diagnostics);
   }
 
   let data: unknown;
   try {
-    data = typeof input === "string" ? JSON.parse(input) : input;
+    data = readJson(text, 16, 8_000_000);
   } catch (error) {
-    diagnostics.push(diag("BUNDLE_INVALID_JSON", "error", `Bundle is not valid JSON: ${(error as Error).message}`, { status: "BLOCKED" }));
+    diagnostics.push(diag("BUNDLE_INVALID_JSON", "error", "Bundle is not valid JSON.", { status: "BLOCKED" }));
     return blockedResult(null, diagnostics);
   }
   if (typeof data !== "object" || data === null || Array.isArray(data)) {
@@ -267,7 +278,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
   }
 
   const declaredSchema = (data as { schema?: unknown }).schema;
-  const schemaName = typeof declaredSchema === "string" ? declaredSchema : null;
+  const schemaName = typeof declaredSchema === "string" && /^purqiek-discovery\/[0-9]+$/.test(declaredSchema) ? declaredSchema : null;
   if (schemaName && schemaName.startsWith("purqiek-discovery/") && schemaName !== DISCOVERY_SCHEMA) {
     diagnostics.push(
       diag("BUNDLE_SCHEMA_UNSUPPORTED", "error", `Bundle schema "${schemaName}" is not supported; this engine reads "${DISCOVERY_SCHEMA}".`, {
@@ -291,10 +302,29 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
   }
 
   const bundle = data as DiscoveryBundle;
-  for (const key of Object.keys(bundle)) {
-    if (!KNOWN_BUNDLE_FIELDS.has(key)) {
-      diagnostics.push(diag("BUNDLE_UNKNOWN_FIELD", "warning", `Unknown top-level field "${key}" was ignored but is not covered by the v1 schema.`));
+  function unknown(record: object, known: object, path: string) {
+    for (const key of Object.keys(record)) {
+      if (!Object.hasOwn(known, key)) diagnostics.push(diag("BUNDLE_UNKNOWN_FIELD", "warning",
+        "Unrecognized field omitted from projection.", { sourcePath: path + "/" + (sensitive(key) ? "[redacted]" : key.slice(0, 80)), status: "LOSSY" }));
     }
+  }
+  unknown(bundle, schema.properties, "");
+  unknown(bundle.generator, schema.properties.generator.properties, "/generator");
+  const generator = { name: bundle.generator.name, version: bundle.generator.version };
+  const defs = schema.$defs;
+  const groups = [
+    [bundle.resources, defs.resource], [bundle.eventCandidates, defs.eventCandidate], [bundle.originals, defs.original],
+    [bundle.evidence, defs.evidence], [bundle.coverage, defs.coverage], [bundle.warnings ?? [], defs.warning],
+  ] as const;
+  for (const [group, definition] of groups) {
+    for (const item of group) unknown(item, definition.properties, definition === defs.warning ? "warning" : ("id" in item ? item.id : "record"));
+  }
+  for (const item of bundle.coverage) {
+    if (item.dateWindow) unknown(item.dateWindow, defs.coverage.properties.dateWindow.properties, item.id + "/dateWindow");
+  }
+  for (const item of bundle.eventCandidates) {
+    for (const time of [item.start, item.end]) if (time) unknown(time, defs.timeValue.properties, item.id);
+    if (item.fields) unknown(item.fields, { icalProperties: true, vtimezone: true, location: true, description: true, url: true, organizer: true }, item.id);
   }
   if (bundle.createdAt && Number.isNaN(Date.parse(bundle.createdAt))) {
     diagnostics.push(diag("BUNDLE_INVALID_CREATED_AT", "warning", `createdAt "${bundle.createdAt}" is not a valid date-time.`));
@@ -304,6 +334,34 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
   const evidenceIds = new Set<string>();
   const coverageIds = new Map<string, BundleCoverage>();
   let integrityFailure = false;
+  const zoneSources = new Map<string, Map<string, JCalComponent>>();
+  function failure(code: string, id: string) {
+    integrityFailure = true;
+    diagnostics.push(diag(code, "error", "Bundle integrity violation.", { sourcePath: id, status: "BLOCKED" }));
+  }
+  const candidates = new Map(bundle.eventCandidates.map(c => [c.id, c]));
+  const evidenceMap = new Map(bundle.evidence.map(e => [e.id, e]));
+  const resources = new Map(bundle.resources.map(r => [r.id, r]));
+  for (const [kind, group] of [["CANDIDATE", bundle.eventCandidates], ["COVERAGE", bundle.coverage], ["ORIGINAL", bundle.originals]] as const) {
+    const seen = new Set<string>();
+    for (const item of group) {
+      if (seen.has(item.id)) failure("BUNDLE_DUPLICATE_" + kind + "_ID", item.id);
+      seen.add(item.id);
+    }
+  }
+  for (const warning of bundle.warnings ?? []) {
+    if (warning.resourceId && !resources.has(warning.resourceId)) failure("BUNDLE_ORPHAN_WARNING", warning.resourceId);
+  }
+  if (sensitive(bundle.generator.name)) return blockedResult(schemaName, [diag("BUNDLE_SENSITIVE_FIELD", "error", "Unsafe generator metadata.")]);
+  for (const item of bundle.eventCandidates) {
+    const ev = evidenceMap.get(item.evidenceId);
+    if (ev && (ev.resourceId !== item.resourceId || (ev.candidateId && ev.candidateId !== item.id))) failure("BUNDLE_EVIDENCE_MISMATCH", item.id);
+    if ([item.uid, item.title, item.recurrenceId, item.start?.value, item.end?.value, item.start?.timezone, item.end?.timezone,
+      JSON.stringify(item.fields ?? {})].some(sensitive)) failure("BUNDLE_SENSITIVE_FIELD", item.id);
+    if (item.start && !convertBundleTime(item.start, item.timeSemantics, "start").ok) {
+      diagnostics.push(diag("BUNDLE_TIME_MISMATCH", "warning", "Invalid time semantics.", { sourcePath: item.id }));
+    }
+  }
 
   for (const resource of bundle.resources) {
     if (resourceIds.has(resource.id)) {
@@ -320,6 +378,13 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
     }
   }
   for (const evidence of bundle.evidence) {
+    if (evidence.candidateId) {
+      const candidate = candidates.get(evidence.candidateId);
+      if (!candidate || candidate.resourceId !== evidence.resourceId || candidate.evidenceId !== evidence.id) failure("BUNDLE_ORPHAN_EVIDENCE_CANDIDATE", evidence.id);
+    }
+    if ([evidence.pageUrl, evidence.textSnippet, evidence.selector, evidence.jsonPath].some(sensitive)) {
+      diagnostics.push(diag("BUNDLE_SENSITIVE_URL", "warning", "Sensitive evidence withheld.", { sourcePath: evidence.id }));
+    }
     if (evidenceIds.has(evidence.id)) {
       diagnostics.push(diag("BUNDLE_DUPLICATE_EVIDENCE_ID", "error", `Evidence id "${evidence.id}" appears more than once.`, { status: "BLOCKED" }));
       integrityFailure = true;
@@ -331,6 +396,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
     }
   }
   for (const coverage of bundle.coverage) {
+    if (resources.get(coverage.resourceId)?.coverageId !== coverage.id) failure("BUNDLE_COVERAGE_MISMATCH", coverage.id);
     coverageIds.set(coverage.id, coverage);
     if (!resourceIds.has(coverage.resourceId)) {
       diagnostics.push(diag("BUNDLE_ORPHAN_COVERAGE", "error", `Coverage "${coverage.id}" references unknown resource "${coverage.resourceId}".`, { status: "BLOCKED" }));
@@ -353,7 +419,32 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       integrityFailure = true;
     }
   }
+  const itemNeedsZone = new Set(bundle.eventCandidates.filter(c => c.timeSemantics === "zoned").map(c => c.resourceId));
+  function addZone(resourceId: string, id: string, zone: import("../../document/raw.js").RawComponent) {
+    const allowed = new Set(["TZID", "DTSTART", "TZOFFSETFROM", "TZOFFSETTO", "TZNAME", "RDATE", "RRULE"]);
+    if (zone.components.some(c => !["STANDARD", "DAYLIGHT"].includes(c.name) || c.components.length)) return;
+    if ([zone, ...zone.components].some(c => c.properties.some(p => !allowed.has(p.name) || sensitive(p.raw)))) return;
+    const [result] = rawToJcal([{ name: "VCALENDAR", line: 1, components: [zone], properties: [] }]);
+    const value = result?.[2][0];
+    if (!value) return;
+    const zones = zoneSources.get(resourceId) ?? new Map<string, JCalComponent>();
+    if (zones.has(id) && JSON.stringify(zones.get(id)) !== JSON.stringify(value)) failure("BUNDLE_ZONE_CONFLICT", resourceId);
+    zones.set(id, value);
+    zoneSources.set(resourceId, zones);
+  }
+  for (const candidate of bundle.eventCandidates) {
+    const value = candidate.fields?.vtimezone;
+    const id = candidate.start?.timezone;
+    if (!id || typeof value !== "string" || value.length > 32768) continue;
+    const raw = parseRaw("BEGIN:VCALENDAR\r\n" + value + "\r\nEND:VCALENDAR\r\n");
+    const zone = raw.document?.components[0]?.components[0];
+    if (zone?.name === "VTIMEZONE" && getProperty(zone, "TZID")?.value === id && !raw.diagnostics.length) addZone(candidate.resourceId, id, zone);
+  }
+  const originalHashes = new Map<string, Set<string>>();
   for (const original of bundle.originals) {
+    const hashes = originalHashes.get(original.resourceId) ?? new Set<string>();
+    hashes.add(original.sha256);
+    originalHashes.set(original.resourceId, hashes);
     if (!resourceIds.has(original.resourceId)) {
       diagnostics.push(diag("BUNDLE_ORPHAN_ORIGINAL", "error", `Original "${original.id}" references unknown resource "${original.resourceId}".`, { status: "BLOCKED" }));
       integrityFailure = true;
@@ -377,8 +468,25 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       integrityFailure = true;
     }
     if (bytes.byteLength !== original.size) {
-      diagnostics.push(diag("BUNDLE_ORIGINAL_SIZE_MISMATCH", "warning", `Original "${original.id}" size differs from its recorded size.`));
+      failure("BUNDLE_ORIGINAL_SIZE_MISMATCH", original.id);
     }
+    const resource = resources.get(original.resourceId)!;
+    if (resource.sha256 === original.sha256 && resource.size !== undefined && resource.size !== bytes.length) failure("BUNDLE_RESOURCE_SIZE_MISMATCH", resource.id);
+    if (resource.sha256 === original.sha256 && itemNeedsZone.has(resource.id)) {
+      const decoded = parseRaw(bytes);
+      if (decoded.document && !decoded.diagnostics.some(d => d.status === "LOSSY" || d.severity === "error")) {
+        for (const calendar of decoded.document.components) {
+          for (const zone of calendar.components.filter(c => c.name === "VTIMEZONE")) {
+            const id = getProperty(zone, "TZID")?.value;
+            if (id) addZone(resource.id, id, zone);
+          }
+        }
+      }
+    }
+  }
+  for (const resource of resources.values()) {
+    const hashes = originalHashes.get(resource.id);
+    if (hashes && resource.sha256 && !hashes.has(resource.sha256)) failure("BUNDLE_RESOURCE_HASH_MISMATCH", resource.id);
   }
 
   if (integrityFailure) {
@@ -386,7 +494,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       ok: false,
       status: "BLOCKED",
       schema: schemaName,
-      generator: bundle.generator,
+      generator,
       createdAt: bundle.createdAt,
       counts: {
         resources: bundle.resources.length,
@@ -413,7 +521,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
   const resourceSummaries = bundle.resources.map((resource) => ({
     id: resource.id,
     resourceType: resource.resourceType,
-    title: resource.title,
+    title: sensitive(resource.title) ? undefined : resource.title,
     contentAccess: resource.contentAccess,
     detectionMethod: resource.detectionMethod,
     coverageScope: coverageIds.get(resource.coverageId)?.scope,
@@ -437,7 +545,7 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       ok: counts.error === 0,
       status,
       schema: schemaName,
-      generator: bundle.generator,
+      generator,
       createdAt: bundle.createdAt,
       counts: {
         resources: bundle.resources.length,
@@ -455,9 +563,13 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
   const dtstamp = (options.dtstamp ?? new Date().toISOString()).replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
   const excluded: ExcludedCandidate[] = [];
   const included: string[] = [];
-  let partialLosses = 0;
+  const usedZones = new Map<string, JCalComponent>();
+  if (!/^\d{8}T\d{6}Z$/.test(dtstamp) || !parseTime(dtstamp).ok) {
+    return blockedResult(schemaName, [diag("BUNDLE_DTSTAMP", "error", "Expected a UTC generation timestamp.")]);
+  }
   const events: JCalProperty[][] = [];
   const seenUids = new Map<string, string>();
+  const owners = new Map<string, string>();
   for (const candidate of bundle.eventCandidates) {
     if (!candidate.start) {
       excluded.push({ id: candidate.id, code: "MISSING_START", reason: "Candidate has no start time." });
@@ -470,81 +582,131 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
       diagnostics.push(diag("BUNDLE_CANDIDATE_EXCLUDED", "warning", `Candidate "${candidate.id}" excluded from ICS: ${start.reason}`, { status: "LOSSY" }));
       continue;
     }
+    function exclude(code: string, reason: string) {
+      excluded.push({ id: candidate.id, code, reason });
+      diagnostics.push(diag(code, "warning", reason, { status: "LOSSY", sourcePath: candidate.id }));
+    }
+    const zoneId = start.time.tzid;
+    const zone = zoneId && zoneSources.get(candidate.resourceId)?.get(zoneId);
+    if (zoneId && (!zone || (usedZones.has(zoneId) && JSON.stringify(usedZones.get(zoneId)) !== JSON.stringify(zone)))) {
+      exclude("BUNDLE_TIMEZONE_UNAVAILABLE", "Matching, unambiguous VTIMEZONE is required.");
+      continue;
+    }
     let end: IcsTime | undefined;
     if (candidate.end) {
-      const parsedEnd = convertBundleTime(candidate.end, candidate.timeSemantics, "end");
-      if (!parsedEnd.ok) {
-        partialLosses += 1;
-        diagnostics.push(
-          diag("BUNDLE_END_EXCLUDED", "warning", `Candidate "${candidate.id}" keeps DTSTART but its end time was excluded: ${parsedEnd.reason}`, {
-            status: "LOSSY",
-          }),
-        );
-      } else if (start.time.kind === "date" && parsedEnd.time.kind === "date" && parsedEnd.time.value <= start.time.value) {
-        partialLosses += 1;
-        diagnostics.push(
-          diag("BUNDLE_END_NOT_AFTER_START", "warning", `Candidate "${candidate.id}" end date is not after its start date; end time was excluded.`, {
-            status: "LOSSY",
-          }),
-        );
-      } else {
-        end = parsedEnd.time;
-      }
-    }
-    const uid = candidate.uid ?? candidate.id;
-    if (!candidate.recurrenceId) {
-      const existing = seenUids.get(uid);
-      if (existing) {
-        excluded.push({ id: candidate.id, code: "DUPLICATE_UID", reason: `UID "${uid}" duplicates candidate "${existing}".` });
-        diagnostics.push(diag("BUNDLE_DUPLICATE_UID", "error", `Candidate "${candidate.id}" excluded from ICS: UID "${uid}" is already used.`, { status: "LOSSY" }));
+      const result = convertBundleTime(candidate.end, candidate.timeSemantics, "end");
+      if (!result.ok || result.time.tzid !== zoneId || result.time.value <= start.time.value) {
+        exclude("BUNDLE_UNSAFE_END", "Inconsistent or non-positive event interval.");
         continue;
       }
-      seenUids.set(uid, candidate.id);
+      end = result.time;
     }
-
+    const uid = candidate.uid?.trim() ? candidate.uid : candidate.id;
+    const recurrence = candidate.recurrenceId === undefined ? undefined : convertBundleTime(
+      { kind: start.time.type, value: candidate.recurrenceId, timezone: zoneId }, candidate.timeSemantics, "recurrenceId",
+    );
+    if (recurrence && (!candidate.uid?.trim() || !recurrence.ok)) {
+      exclude("BUNDLE_UNSAFE_RECURRENCE_ID", "A recurrence instance requires the original UID and a compatible DTSTART.");
+      continue;
+    }
+    const identity = JSON.stringify([uid, recurrence?.time.value ?? ""]);
+    const owner = JSON.stringify([candidate.resourceId, start.time.kind, zoneId]);
+    if (owners.has(uid) && owners.get(uid) !== owner) {
+      exclude("BUNDLE_UID_SCOPE_CONFLICT", "UID has a different calendar or time basis.");
+      continue;
+    }
+    if (seenUids.has(identity)) {
+      exclude("BUNDLE_DUPLICATE_UID", "UID and recurrence instance already present in the projection.");
+      continue;
+    }
     const properties: JCalProperty[] = [
       ["uid", {}, "text", uid],
-      ["dtstamp", {}, "date-time", `${dtstamp.slice(0, 4)}-${dtstamp.slice(4, 6)}-${dtstamp.slice(6, 8)}T${dtstamp.slice(9, 11)}:${dtstamp.slice(11, 13)}:${dtstamp.slice(13, 15)}Z`],
+      ["dtstamp", {}, "date-time", toJcalDateValue(dtstamp)],
       timeProperty("dtstart", start.time),
     ];
     if (end) properties.push(timeProperty("dtend", end));
     if (candidate.title !== undefined) properties.push(["summary", {}, "text", candidate.title]);
-    if (candidate.recurrenceId) properties.push(["recurrence-id", {}, "date-time", candidate.recurrenceId]);
+    if (recurrence) properties.push(timeProperty("recurrence-id", recurrence.time));
+    const fields = candidate.fields ?? {};
+    const extra = fields.icalProperties ?? [];
+    try {
+      if (!Array.isArray(extra) || extra.length > 256) throw new Error();
+      for (const line of extra) {
+        if (typeof line !== "string" || /[\r\n]/.test(line) || line.length > 32768) throw new Error();
+        const prop = parseContentLine(line);
+        if (!prop || !["DURATION", "RRULE", "RDATE", "EXDATE", "ATTENDEE", "ORGANIZER", "LOCATION", "DESCRIPTION", "URL", "STATUS"].includes(prop.name)) throw new Error();
+        // A UTC DTSTART can fall on a different calendar date than the offset wall time.
+        if (start.time.kind === "offset" && ["RRULE", "RDATE", "EXDATE"].includes(prop.name)) {
+          throw new Error("Cannot project an offset recurrence set to UTC.");
+        }
+        if (prop.name === "STATUS" && (prop.value !== "TENTATIVE" || candidate.status !== "unknown")) throw new Error();
+        properties.push(propertyToJcal({ ...prop, raw: line, line: 1 }));
+      }
+      for (const name of ["location", "description", "url", "organizer"]) {
+        const value = fields[name];
+        if (value === undefined) continue;
+        if (typeof value !== "string" || value.length > 32768 || properties.some(p => p[0] === name)) throw new Error();
+        if (name === "organizer" && !/^mailto:/i.test(value)) properties.push(["x-purqiek-organizer", {}, "unknown", value]);
+        else properties.push([name, {}, name === "url" ? "uri" : name === "organizer" ? "cal-address" : "text", value]);
+      }
+    } catch {
+      exclude("BUNDLE_UNSAFE_FIELDS", "Unsupported calendar fields or invalid parameter encoding.");
+      continue;
+    }
+    if (candidate.warnings.some(w => /invalid|unsupported|unparsed|duplicate|truncated|redacted|partial-|missing-vtimezone/i.test(w))) {
+      exclude("BUNDLE_UNSAFE_CANDIDATE", "The detector reported unsafe or incomplete calendar properties.");
+      continue;
+    }
+    if (zoneId && zone) usedZones.set(zoneId, zone);
+    owners.set(uid, owner);
+    seenUids.set(identity, candidate.id);
     if (candidate.status === "cancelled") properties.push(["status", {}, "text", "CANCELLED"]);
-    else if (candidate.status !== "confirmed") properties.push(["x-purqiek-status", {}, "text", candidate.status]);
-    properties.push(["x-purqiek-generated", {}, "text", "1"]);
-    properties.push(["x-purqiek-resource", {}, "text", candidate.resourceId]);
-    properties.push(["x-purqiek-evidence", {}, "text", candidate.evidenceId]);
+    else if (candidate.status === "confirmed") properties.push(["status", {}, "text", "CONFIRMED"]);
+    else properties.push(["x-purqiek-status", {}, "text", candidate.status]);
+    properties.push(["x-purqiek-generated", {}, "unknown", "1"]);
+    properties.push(["x-purqiek-resource", {}, "unknown", candidate.resourceId]);
+    properties.push(["x-purqiek-evidence", {}, "unknown", candidate.evidenceId]);
     if (candidate.start.timezone) properties.push(["x-purqiek-source-tzid", {}, "text", candidate.start.timezone]);
     events.push(properties);
     included.push(candidate.id);
   }
 
-  const jcal = [
+  const jcal: JCalComponent = [
     "vcalendar",
     [
       ["version", {}, "text", "2.0"],
       ["prodid", {}, "text", PRODID],
       ["calscale", {}, "text", "GREGORIAN"],
-      ["x-purqiek-bundle", {}, "text", DISCOVERY_SCHEMA],
+      ["x-purqiek-bundle", {}, "unknown", DISCOVERY_SCHEMA],
       ["x-purqiek-generator", {}, "text", `${bundle.generator.name} ${bundle.generator.version}`],
     ],
-    ...events.map((properties) => ["vevent", properties] as [string, JCalProperty[]]),
-  ] as [string, JCalProperty[], ...[string, JCalProperty[]][]];
+    [...usedZones.values(), ...events.map((properties): JCalComponent => ["vevent", properties, []])],
+  ];
 
   const composed = jcalToIcs([jcal]);
   diagnostics.push(...composed.diagnostics);
   const icsText = composed.text;
   const bytes = new TextEncoder().encode(icsText);
 
+  const checked = validateCalendar(icsText);
+  if (!checked.valid || checked.diagnostics.some(d => d.status === "BLOCKED")) {
+    diagnostics.push(...checked.diagnostics);
+    diagnostics.push(diag("BUNDLE_VERIFICATION_FAILED", "error", "No validated iCalendar can be generated.", { status: "BLOCKED" }));
+  }
+  const lossy = excluded.length > 0 || diagnostics.some(d => d.status === "LOSSY");
+  if (lossy && options.allowLossy !== true) {
+    diagnostics.push(diag("BUNDLE_LOSSY_BLOCKED", "error", "Review exclusions before setting allowLossy=true.", { status: "BLOCKED" }));
+  }
+  if (lossy && options.allowLossy === true) diagnostics.push(diag("LOSSY_AUTHORIZED", "info",
+    "allowLossy=true for bundle SHA-256 " + sha256Hex(new TextEncoder().encode(text)), { status: "LOSSY" }));
   const counts = totalCount(diagnostics);
-  const status: ConversionStatus = counts.error > 0 ? "BLOCKED" : excluded.length > 0 || partialLosses > 0 ? "LOSSY" : counts.warning > 0 ? "PRESERVED" : "NORMALIZED";
+  const status: ConversionStatus = counts.error > 0 ? "BLOCKED" : lossy ? "LOSSY" : counts.warning > 0 ? "PRESERVED" : "NORMALIZED";
 
   return {
     ok: counts.error === 0,
     status,
     schema: schemaName,
-    generator: bundle.generator,
+    generator,
     createdAt: bundle.createdAt,
     counts: {
       resources: bundle.resources.length,
@@ -556,7 +718,8 @@ export function importDiscoveryBundle(input: string | object, options: ImportOpt
     resources: resourceSummaries,
     candidates: candidateSummaries,
     diagnostics,
-    ics: {
+    excluded,
+    ics: counts.error > 0 ? undefined : {
       text: icsText,
       sha256: sha256Hex(bytes),
       bytes: bytes.byteLength,

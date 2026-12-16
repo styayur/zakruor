@@ -1,6 +1,6 @@
 {
   "name": "zakruor",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "An auditable, local-first calendar data interoperability engine.",
   "keywords": [
     "icalendar",
@@ -49,6 +49,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:crosscheck": "node tools/crosscheck.mjs",
+    "test:recurrence": "npm run build:sdk && node tools/recurrence-crosscheck.mjs",
     "license-audit": "node tools/license-audit.mjs",
     "secret-scan": "node tools/secret-scan.mjs",
     "bench": "node tools/bench.mjs",

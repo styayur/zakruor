@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0
+
+Inspect and search local calendars by title, location or UID. Review monthly and yearly series, including supported BYSETPOS and THISANDFUTURE changes. Keep original ICS bytes for recovery. Regenerate legacy jCal from ICS and review exclusions before authorizing lossy output. Reader differences remain for time zones, typed values and some recurrence rules. See [field-level evidence](docs/acceptance/rc2/z13-adjudication.md).
+
+Typed jCal, temporal validation and bounded recurrence, byte and loss checks, Bundle graph checks, and CLI atomic writes. See the [candidate migration guide](docs/engineering/candidate.md).
+
 All notable changes to this project are documented here. The format follows
 Keep a Changelog and the project uses Semantic Versioning.
 
