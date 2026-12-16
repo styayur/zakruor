@@ -7,3 +7,4 @@ schemas/purqiek-discovery-1.schema.json text eol=lf
 docs/acceptance/v1.0.0/evidence/** -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
 docs/acceptance/v1.0.0/SHA256SUMS.txt text eol=lf
 docs/acceptance/rc2/evidence/** -text whitespace=cr-at-eol,blank-at-eol,blank-at-eof,space-before-tab
+docs/acceptance/stable/*.json -text

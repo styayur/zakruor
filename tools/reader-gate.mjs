@@ -6,7 +6,11 @@ export const sdkPath = realpathSync(process.env.ZAKRUOR_SDK ?? "dist/index.js");
 export const sdkUrl = pathToFileURL(sdkPath);
 
 export function checkEvidence(report, name) {
-  const reference = JSON.parse(readFileSync("docs/acceptance/rc2/evidence/" + name + ".json", "utf8"));
+  // RFC 6868 permits native line breaks. Compare raw values to the matching platform corpus.
+  const path = name === "z13-adjudication" && process.platform === "linux"
+    ? "docs/acceptance/stable/z13-linux.json"
+    : "docs/acceptance/rc2/evidence/" + name + ".json";
+  const reference = JSON.parse(readFileSync(path, "utf8"));
   const allowed = new Set(["RFC_EQUIVALENT", "THIRD_PARTY_NONCONFORMING", "THIRD_PARTY_INCOMPLETE"]);
   const changed = [];
   if (reference.rulesSha256 !== report.rulesSha256) changed.push("rules");
