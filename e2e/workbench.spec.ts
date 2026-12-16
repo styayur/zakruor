@@ -147,7 +147,7 @@ test("info dialog states version, scope and privacy", async ({ page }) => {
   await page.getByRole("button", { name: "About zakruor" }).click();
   const dialog = page.locator("#info-dialog");
   await expect(dialog).toBeVisible();
-  await expect(dialog).toContainText("v0.1.0 · Genesis");
+  await expect(dialog).toContainText("v1.0.0 · Stable");
   await expect(dialog).toContainText("files are processed in this tab only");
   await expect(dialog).toContainText("no backend");
   await page.getByRole("button", { name: "Close", exact: true }).click();
@@ -177,4 +177,15 @@ test("workbench makes no cross-origin network requests", async ({ page }) => {
   await expect(page.locator("#panel-overview")).toContainText("Bundle status");
 
   expect(blocked).toEqual([]);
+});
+
+test("keyboard sample and local event search", async ({ page }) => {
+  await gotoWorkbench(page);
+  await page.locator("#sample-ics").press("Enter");
+  await page.locator('[data-tab="events"]').click();
+  const search = page.getByRole("searchbox");
+  await search.fill("no-such-event");
+  await expect(page.locator("#match-count")).toHaveText("0 of 0 events");
+  await search.clear();
+  await expect(page.locator(".event-card")).toHaveCount(2);
 });

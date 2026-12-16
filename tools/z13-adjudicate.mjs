@@ -5,10 +5,11 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
 import { delimiter, join } from "node:path";
+import { checkEvidence, sdkPath, sdkUrl } from "./reader-gate.mjs";
 import ICAL from "ical.js";
-import { convertCalendar, VERSION } from "../dist/index.js";
 import { VERDICTS, CATEGORIES } from "./z13-verdicts.mjs";
 
+const { VERSION, convertCalendar } = await import(sdkUrl);
 const FIXTURES = [
   "ics/timezone-custom.ics", "ics/basic.ics", "ics/utc-floating.ics", "ics/all-day.ics",
   "ics/recurring.ics", "ics/recurrences-overrides.ics", "ics/rdate-exdate.ics", "ics/valarm.ics",
@@ -114,7 +115,7 @@ function compileJava() {
   const classpath = [dir];
   for (const [name, digest] of JAR) {
     const source = join("test-results", "biweekly", name);
-    if (!existsSync(source)) throw new Error(`Missing ${name}. Run tools/biweekly-jcal.mjs once to stage verified jars.`);
+    if (!existsSync(source)) throw new Error(`Missing ${name}. Stage the pinned jars as shown in the CI workflow.`);
     const bytes = readFileSync(source);
     if (sha(bytes) !== digest) throw new Error(`Digest mismatch for ${name}.`);
     const file = join(dir, name);
@@ -140,7 +141,7 @@ const java = compileJava();
 const report = {
   purpose: "Adjudicate every raw difference between the SDK and three independent readers.",
   versions: { node: process.version, zakruor: VERSION, icalJs: JSON.parse(readFileSync("node_modules/ical.js/package.json", "utf8")).version },
-  sdkEntrySha256: sha(readFileSync("dist/index.js")),
+  sdkEntrySha256: sha(readFileSync(sdkPath)),
   verdictsSha256: sha(readFileSync("tools/z13-verdicts.mjs")),
   categories: CATEGORIES,
   cases: [],
@@ -230,10 +231,11 @@ report.byVerdict = Object.fromEntries(VERDICTS.map((verdict) => [
   verdict.id,
   report.cases.flatMap((row) => row.differences ?? []).filter((entry) => entry.verdict === verdict.id).length,
 ]));
-report.status = report.totals.unclassified ? "FAILED" : "PASS";
-const evidence = "docs/acceptance/rc2/evidence/z13-adjudication.json";
-mkdirSync("docs/acceptance/rc2/evidence", { recursive: true });
+report.status = checkEvidence(report, "z13-adjudication");
+if (report.reviewRequired.length) console.error(report.reviewRequired);
+const evidence = "test-results/z13-adjudication.json";
+mkdirSync("test-results", { recursive: true });
 writeFileSync(evidence, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({ status: report.status, ...report.totals, byCategory: report.byCategory }));
 console.log(JSON.stringify({ evidence, sha256: sha(readFileSync(evidence)) }));
-if (report.totals.unclassified) process.exitCode = 1;
+if (report.status !== "PASS") process.exitCode = 1;

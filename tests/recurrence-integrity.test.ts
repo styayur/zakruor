@@ -117,11 +117,13 @@ describe("recurrence set construction", () => {
     const input = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z");
     const result = preview(input);
     expect(result).toMatchObject({ expandable: true, total: 4, truncated: false });
+    expect(result.instances[2]?.cancelled).toBe(true);
+    expect(result.instances[3]?.recurrenceId).toBe("20240104T100000Z");
     expect(result.instances.map(i => i.start.value)).toEqual([
-      "20240101T100000Z", "20240102T140000Z", "20240103T140000Z", "20240104T140000Z",
+      "20240101T100000Z", "20240102T140000Z", "20240103T100000Z", "20240104T140000Z",
     ]);
     expect(result.instances.map(i => i.end?.value)).toEqual([
-      "20240101T110000Z", "20240102T150000Z", "20240103T150000Z", "20240104T150000Z",
+      "20240101T110000Z", "20240102T150000Z", "20240103T110000Z", "20240104T150000Z",
     ]);
   });
 
@@ -146,10 +148,18 @@ describe("recurrence set construction", () => {
     expect(preview(lines).instances.map(i => i.start.value)).toEqual([
       "20240101T100000Z", "20240102T140000Z", "20240103T090000Z", "20240104T090000Z",
     ]);
-    const excluded = overrides.replace("RECURRENCE-ID:20240102T100000Z", "RECURRENCE-ID;RANGE=THISANDFUTURE:20240102T100000Z")
-      .replace("DTEND:20240102T150000Z", "DTEND:20240102T150000Z\r\nEXDATE:20240103T140000Z");
+    const excluded = readFixture("ics", "range-thisandfuture.ics")
+      .replace("DTEND:20240103T150000Z", "DTEND:20240103T150000Z\r\nEXDATE:20240104T140000Z");
     expect(preview(excluded).instances.map(i => i.start.value)).toEqual([
-      "20240101T100000Z", "20240102T140000Z", "20240104T140000Z",
+      "20240101T100000Z", "20240102T100000Z", "20240103T140000Z",
+    ]);
+  });
+
+  it("shifts only original members through UNTIL and master exclusions", () => {
+    const series = readFixture("ics", "range-thisandfuture.ics")
+      .replace("COUNT=4", "UNTIL=20240105T100000Z\r\nEXDATE:20240104T100000Z");
+    expect(preview(series).instances.map(i => i.start.value)).toEqual([
+      "20240101T100000Z", "20240102T100000Z", "20240103T140000Z", "20240105T140000Z",
     ]);
   });
 

@@ -7,22 +7,22 @@ iCalendar exactly, keeps the original bytes restorable, explains what it
 understands versus what it merely preserves, and converts to jCal without
 inventing data.
 
-**v0.1.0 · Genesis** · Apache-2.0 · Web workbench: https://styayur.github.io/zakruor/
+**v1.0.0 · Stable** · Apache-2.0 · Web workbench: https://styayur.github.io/zakruor/
 
-## Unreleased candidate
+## Using version 1
 
-[Candidate guide](docs/engineering/candidate.md) · [Data contract](docs/engineering/data-contract.md) · [Release decision](docs/acceptance/v1.0.0/final-report.md)
+Inspect and search local calendars by title, location or UID. Review monthly and yearly series, including supported BYSETPOS and THISANDFUTURE changes. Keep original ICS bytes for recovery. Regenerate legacy jCal from ICS and review exclusions before authorizing lossy output. Reader differences remain for time zones, typed values and some recurrence rules. See [field-level evidence](docs/acceptance/rc2/z13-adjudication.md).
 
-This branch contains unreleased changes. The typed jCal representation and validation results have changed. Review the exclusion report and explicitly authorize any lossy conversion. The Genesis instructions below describe the public release.
+[Migration guide](docs/engineering/candidate.md) · [Discovery v1 contract](docs/engineering/data-contract.md)
 
-## What works in v0.1.0
+## What works in v1.0.0
 
 | Capability | Status |
 | --- | --- |
 | ICS structural parsing (CRLF/LF, folding, quoted parameters, UTF-8 validation) | Implemented |
 | Time semantics: DATE, floating, zoned (TZID), UTC, numeric offset | Implemented; no UTC instant inferred for floating/zoned time |
 | VEVENT, VTIMEZONE, VALARM inspection; unknown properties/components preserved | Implemented |
-| DAILY / WEEKLY recurrence preview (INTERVAL, COUNT, UNTIL, BYDAY, WKST, RDATE, EXDATE, overrides, cancellations) | Implemented within declared limits |
+| DAILY / WEEKLY / MONTHLY / YEARLY recurrence preview (INTERVAL, COUNT, UNTIL, BYDAY, WKST, RDATE, EXDATE, overrides, cancellations) | Implemented within declared limits |
 | ICS → jCal (RFC 7265 subset) and jCal → ICS with structural verification | Implemented |
 | Byte-exact original restore (SHA-256) | Implemented |
 | Purqiek Discovery Bundle import and reviewed ICS generation | Implemented |
@@ -31,7 +31,7 @@ This branch contains unreleased changes. The typed jCal representation and valid
 | CalDAV, OAuth, JSCalendar, IANA time zone database, cloud sync | Out of scope |
 
 The exact matrix, including preserved-only and unsupported details, is in
-[docs/SCOPE.md](docs/SCOPE.md). Preservation is not proof that another calendar
+[docs/engineering/candidate.md](docs/engineering/candidate.md). Preservation is not proof that another calendar
 understands the data.
 
 ## Install and use the SDK
@@ -39,7 +39,7 @@ understands the data.
 Build artifacts are attached to the GitHub release.
 
 ```bash
-npm install ./zakruor-sdk-v0.1.0.tgz
+npm install ./zakruor-sdk-v1.0.0.tgz
 ```
 
 ```ts

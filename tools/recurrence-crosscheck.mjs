@@ -4,12 +4,13 @@
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { checkEvidence, sdkPath, sdkUrl } from "./reader-gate.mjs";
 import ICAL from "ical.js";
-import { parseRaw } from "../dist/document/raw.js";
-import { inspectParsed } from "../dist/interchange/inspect.js";
-import { VERSION } from "../dist/index.js";
 import { CATEGORIES, VERDICTS } from "./recurrence-verdicts.mjs";
 
+const { VERSION } = await import(sdkUrl);
+const { parseRaw } = await import(new URL("document/raw.js", sdkUrl));
+const { inspectParsed } = await import(new URL("interchange/inspect.js", sdkUrl));
 const LIMIT = 64;
 const sha = (value) => createHash("sha256").update(value).digest("hex");
 const python = [".venv/Scripts/python.exe", ".venv/bin/python"].find((path) => existsSync(path))
@@ -98,7 +99,7 @@ const report = {
     node: process.version, zakruor: VERSION, dateutil: dateutil.dateutil,
     icalJs: JSON.parse(readFileSync("node_modules/ical.js/package.json", "utf8")).version,
   },
-  sdkEntrySha256: sha(readFileSync("dist/index.js")),
+  sdkEntrySha256: sha(readFileSync(sdkPath)),
   verdictsSha256: sha(readFileSync("tools/recurrence-verdicts.mjs")),
   rulesSha256: sha(readFileSync("fixtures/recurrence/rules.json")),
   categories: CATEGORIES,
@@ -160,9 +161,10 @@ report.byVerdict = Object.fromEntries(VERDICTS.map((verdict) => [
   verdict.id,
   report.cases.flatMap((row) => row.differences).filter((entry) => entry.verdict === verdict.id).length,
 ]));
-report.status = report.totals.unclassified || report.totals.notExpanded ? "FAILED" : "PASS";
-const evidence = "docs/acceptance/rc2/evidence/recurrence-crosscheck.json";
-mkdirSync("docs/acceptance/rc2/evidence", { recursive: true });
+report.status = checkEvidence(report, "recurrence-crosscheck");
+if (report.reviewRequired.length) console.error(report.reviewRequired);
+const evidence = "test-results/recurrence-crosscheck.json";
+mkdirSync("test-results", { recursive: true });
 writeFileSync(evidence, JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({ status: report.status, ...report.totals, byCategory: report.byCategory, byVerdict: report.byVerdict }));
 console.log(JSON.stringify({ evidence, sha256: sha(readFileSync(evidence)) }));

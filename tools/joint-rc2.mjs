@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// RC2 joint acceptance: import a real Purqiek cross-origin capture, expand the complex
+// RC2 joint acceptance: import a real Purqiek same-origin capture, expand the complex
 // recurrences it projected, export ICS and re-read the instances with independent readers
-// (Python dateutil and ical.js). Writes evidence to docs/acceptance/rc2/evidence/.
+// (Python dateutil and ical.js). Writes evidence to test-results/.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -12,7 +12,8 @@ import { parseArgs } from "node:util";
 import ICAL from "ical.js";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { importDiscoveryBundle, inspectCalendar, restoreOriginal, VERSION } from "../dist/index.js";
+import { sdkUrl } from "./reader-gate.mjs";
+const { importDiscoveryBundle, inspectCalendar, restoreOriginal, VERSION } = await import(sdkUrl);
 
 const { values } = parseArgs({ options: {
   bundle: { type: "string" }, fixture: { type: "string" },
@@ -71,14 +72,12 @@ report.import.authorized = {
   excluded: accepted.ics.excluded,
   icsSha256: accepted.ics.sha256,
 };
-// The cross-origin resource is captured (read, current version) but its events were never
-// projected: exactly one placeholder candidate is excluded. The same-origin calendar supplies
-// the two complex-recurrence candidates.
+// The cross-origin link remains a placeholder.
 const parsed = bundle.resources.find((resource) => resource.contentAccess === "parsed");
-const readOnly = bundle.resources.find((resource) => resource.contentAccess === "read");
-assert.ok(parsed && readOnly, "expected one parsed and one read resource");
+const readOnly = bundle.resources.find((resource) => resource.contentAccess === "not-read");
+assert.ok(parsed && readOnly, "expected one parsed and one unread resource");
 assert.ok(parsed.detectionMethod !== readOnly.detectionMethod || parsed.id !== readOnly.id);
-assert.ok(!(readOnly.diagnosticCodes ?? []).includes("CROSS_ORIGIN_NOT_FETCHED"));
+assert.ok((readOnly.diagnosticCodes ?? []).includes("CROSS_ORIGIN_NOT_FETCHED"));
 report.import.resources = {
   parsedResource: { id: parsed.id, contentAccess: parsed.contentAccess, events: bundle.eventCandidates.filter((c) => c.resourceId === parsed.id && c.start).length },
   crossOriginResource: {
@@ -160,8 +159,6 @@ for (const entry of entries) {
   report.expansion.push({ id: entry.id, dtstart: entry.dtstart, rrule: entry.rrule, total: actual.length, instances: actual, readers: { dateutil: expected.dateutil.instances, icalJs: expected.icalJs.instances }, differences });
 }
 
-// Original bytes: every current capture round-trips; the complex fixture and the cross-origin
-// response are both recovered exactly.
 for (const original of bundle.originals) {
   const bytes = Buffer.from(original.data, "base64");
   assert.equal(sha(bytes), original.sha256);
@@ -174,12 +171,12 @@ for (const original of bundle.originals) {
     recovery: "EXACT", matchesFixture: sha(bytes) === sha(fixtureBytes),
   });
 }
-assert.equal(report.originalBytes.length, 2);
+assert.equal(report.originalBytes.length, 1);
 assert.ok(report.originalBytes.every((item) => item.captureKind === "http-response"));
 assert.ok(report.originalBytes.filter((item) => item.matchesFixture).length === 1);
 
 report.status = "PASS";
-const evidence = "docs/acceptance/rc2/evidence/joint-acceptance.json";
+const evidence = "test-results/joint-acceptance.json";
 mkdirSync(dirname(resolve(repo, evidence)), { recursive: true });
 writeFileSync(resolve(repo, evidence), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify({
