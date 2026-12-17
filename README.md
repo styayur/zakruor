@@ -1,6 +1,6 @@
 # zakruor
 
-[English](README.md) · [简体中文](docs/zh-CN/README.md)
+[English](README.md) · [简体中文](README.zh-CN.md)
 
 An auditable, local-first calendar data interoperability engine. Zakruor reads
 iCalendar exactly, keeps the original bytes restorable, explains what it
@@ -15,28 +15,9 @@ Inspect and search local calendars by title, location or UID. Review monthly and
 
 [Migration guide](docs/engineering/candidate.md) · [Discovery v1 contract](docs/engineering/data-contract.md)
 
-## What works in v1.0.0
-
-| Capability | Status |
-| --- | --- |
-| ICS structural parsing (CRLF/LF, folding, quoted parameters, UTF-8 validation) | Implemented |
-| Time semantics: DATE, floating, zoned (TZID), UTC, numeric offset | Implemented; no UTC instant inferred for floating/zoned time |
-| VEVENT, VTIMEZONE, VALARM inspection; unknown properties/components preserved | Implemented |
-| DAILY / WEEKLY / MONTHLY / YEARLY recurrence preview (INTERVAL, COUNT, UNTIL, BYDAY, WKST, RDATE, EXDATE, overrides, cancellations) | Implemented within declared limits |
-| ICS → jCal (RFC 7265 subset) and jCal → ICS with structural verification | Implemented |
-| Byte-exact original restore (SHA-256) | Implemented |
-| Purqiek Discovery Bundle import and reviewed ICS generation | Implemented |
-| CLI `zakruor` with inspect / validate / convert / roundtrip / import-discovery | Implemented |
-| Browser workbench (drag/drop, diagnostics, conversion, downloads, restore) | Implemented |
-| CalDAV, OAuth, JSCalendar, IANA time zone database, cloud sync | Out of scope |
-
-The exact matrix, including preserved-only and unsupported details, is in
-[docs/engineering/candidate.md](docs/engineering/candidate.md). Preservation is not proof that another calendar
-understands the data.
-
 ## Install and use the SDK
 
-Build artifacts are attached to the GitHub release.
+Download the SDK tarball from [v1.0.0](https://github.com/styayur/zakruor/releases/tag/v1.0.0). The example uses a browser File named `file`.
 
 ```bash
 npm install ./zakruor-sdk-v1.0.0.tgz
@@ -61,8 +42,10 @@ The SDK runs in browsers and Node.js; the published build uses no Node-only APIs
 
 ## CLI
 
+Unzip the CLI archive from the same release. Run these commands beside `zakruor.js` with your own input files. Lossy conversion is blocked by default. Preserved fields may be uninterpreted. Floating and zoned times do not imply a UTC instant.
+
 ```bash
-node zakruor.js inspect fixtures/ics/basic.ics
+node zakruor.js inspect event.ics
 node zakruor.js validate event.ics --json
 node zakruor.js convert event.ics --to jcal --output event.json
 node zakruor.js roundtrip event.ics

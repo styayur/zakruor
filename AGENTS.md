@@ -47,3 +47,7 @@ Build the SDK before running `test:crosscheck`; it imports `dist/index.js`.
 - TypeScript strict, ESM with `.js` specifiers, no Node-only APIs in `src/`.
 - Prefer small pure functions. Avoid speculative abstractions.
 - Comments only for non-obvious constraints; no change-log comments.
+
+## Documentation
+
+Update existing guides first. Verify examples against the implementation and distinguish released features from development work. Keep key facts aligned across README translations. Link to the canonical design and change history. Keep temporary reports, agent handoffs and historical checklists out of READMEs.
