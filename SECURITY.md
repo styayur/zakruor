@@ -7,8 +7,9 @@ See the [security and migration notes](docs/engineering/candidate.md). Review ra
 ## Reporting
 
 Report vulnerabilities through GitHub Security Advisories on
-https://github.com/styayur/zakruor. Do not open a public issue for an
-unfixed vulnerability. Supported version for security fixes: `0.1.x`.
+https://github.com/styayur/zakruor/security/advisories/new . Do not open a public issue for an
+unfixed vulnerability. Security fixes cover the current `1.0.x` release line
+and the previously listed `0.1.x` line. Include the exact version in reports.
 
 ## Threat model
 
