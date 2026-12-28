@@ -3,6 +3,10 @@ name: Deploy web workbench
 on:
   push:
     branches: [main]
+    # Neither file contributes to dist-web. Dispatch explicitly for a deployment-only change.
+    paths-ignore:
+      - SECURITY.md
+      - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions: {}
