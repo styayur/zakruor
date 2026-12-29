@@ -2,12 +2,9 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-An auditable, local-first calendar data interoperability engine. Zakruor reads
-iCalendar exactly, keeps the original bytes restorable, explains what it
-understands versus what it merely preserves, and converts to jCal without
-inventing data.
+Open an iCalendar file in the [workbench](https://styayur.github.io/zakruor/). Preview recurring events and check which fields Zakruor understands and which it only preserves. Convert the supported subset to jCal and keep the original bytes for recovery.
 
-**v1.0.0 · Stable** · Apache-2.0 · Web workbench: https://styayur.github.io/zakruor/
+**v1.0.0 · Stable** · Apache-2.0 · [Download the CLI, SDK or web app](https://github.com/styayur/zakruor/releases/tag/v1.0.0)
 
 ## Using version 1
 
