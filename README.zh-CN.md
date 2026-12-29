@@ -1,6 +1,6 @@
 # Zakruor
 
-在本机检查 iCalendar 文件，预览重复事件，在 ICS 与 jCal 子集之间转换，并保留可逐字节恢复的原始输入。
+在工作台打开 iCalendar 文件，预览重复事件，区分已解析的字段与仅原样保留的字段。可在 ICS 与 jCal 支持的子集之间转换，并保留原始字节供恢复。
 
 [在线工作台](https://styayur.github.io/zakruor/) · [下载稳定版 v1.0.0](https://github.com/styayur/zakruor/releases/tag/v1.0.0) · [English](README.md)
 
