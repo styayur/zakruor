@@ -1,4 +1,4 @@
-# Zakruor
+# zakruor
 
 在工作台打开 iCalendar 文件，预览重复事件，区分已解析的字段与仅原样保留的字段。可在 ICS 与 jCal 支持的子集之间转换，并保留原始字节供恢复。
 
@@ -8,13 +8,15 @@
 
 拖入 ICS，按标题、地点或 UID 搜索。可预览日、周、月、年重复规则，检查时区和例外，也可审阅 Purqiek Discovery Bundle 后生成 ICS。
 
-保留字段并不意味着理解其语义。浮动时间和带时区的时间不会被自动推断为 UTC 瞬间。默认阻止有损转换。需要原件时请选择 Original 或使用 `restoreOriginal`，重新序列化可能改变字节。
+部分字段只会原样保留。工作台不会把浮动时间或带时区的时间自动当作 UTC 时刻，默认也会阻止有损转换。需要原件时，在工作台选择 **Original**，或在 SDK 中调用 `restoreOriginal`。重新序列化可能改变文件字节。
+
+不同日历程序对时区、带类型的值和部分重复规则的解释仍有差异。转换前可查阅[字段对照记录](docs/acceptance/rc2/z13-adjudication.md)。
 
 [支持范围与迁移](docs/engineering/candidate.md) · [数据契约](docs/engineering/data-contract.md)
 
 ## SDK
 
-下载发行版中的 SDK，在本地安装。示例中的 `file` 为浏览器 File 对象。
+SDK 可在浏览器和 Node.js 中运行。下载发行版中的 SDK，在本地安装。示例中的 `file` 为浏览器 File 对象。
 
 ```bash
 npm install ./zakruor-sdk-v1.0.0.tgz
@@ -47,8 +49,10 @@ node zakruor.js roundtrip event.ics
 node zakruor.js import-discovery bundle.json --to-ics reviewed.ics
 ```
 
+退出码 `0` 表示成功，`1` 表示校验出错，`2` 表示命令用法有误，`3` 表示转换或导入被阻止，`4` 表示程序内部错误，`5` 表示读写出错。
+
 ## 隐私与许可
 
-工作台在浏览器本地处理文件，无后端或遥测。项目采用 [Apache-2.0](LICENSE)。
+打开站点时，浏览器会下载工作台。日历的解析和转换都在本地完成。工作台不会上传日历文件，也不收集遥测数据。项目采用 [Apache-2.0](LICENSE)。
 
 [架构](ARCHITECTURE.md) · [安全](SECURITY.md) · [贡献](CONTRIBUTING.md)

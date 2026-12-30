@@ -2,13 +2,13 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Open an iCalendar file in the [workbench](https://styayur.github.io/zakruor/). Preview recurring events and check which fields Zakruor understands and which it only preserves. Convert the supported subset to jCal and keep the original bytes for recovery.
+Open an iCalendar file in the [workbench](https://styayur.github.io/zakruor/). Preview recurring events and see which fields zakruor understands and which it preserves without interpretation. Convert the supported subset to jCal and keep the original bytes for recovery.
 
 **v1.0.0 · Stable** · Apache-2.0 · [Download the CLI, SDK or web app](https://github.com/styayur/zakruor/releases/tag/v1.0.0)
 
 ## Using version 1
 
-Inspect and search local calendars by title, location or UID. Review monthly and yearly series, including supported BYSETPOS and THISANDFUTURE changes. Keep original ICS bytes for recovery. Regenerate legacy jCal from ICS and review exclusions before authorizing lossy output. Reader differences remain for time zones, typed values and some recurrence rules. See [field-level evidence](docs/acceptance/rc2/z13-adjudication.md).
+Inspect and search local calendars by title, location or UID. Review monthly and yearly series, including supported BYSETPOS and THISANDFUTURE changes. Choose **Original** in the workbench or call `restoreOriginal` in the SDK to recover the exact input bytes. Reserializing the calendar can change them. Regenerate legacy jCal from ICS and review exclusions before authorizing lossy output. Reader differences remain for time zones, typed values and some recurrence rules. See [field-level evidence](docs/acceptance/rc2/z13-adjudication.md).
 
 [Migration guide](docs/engineering/candidate.md) · [Discovery v1 contract](docs/engineering/data-contract.md)
 
@@ -35,7 +35,7 @@ if (converted.ok && converted.verification.equivalent) {
 const restored = restoreOriginal(bytes); // original bytes, same SHA-256
 ```
 
-The SDK runs in browsers and Node.js; the published build uses no Node-only APIs.
+The SDK runs in browsers and Node.js. The published build uses no Node-only APIs.
 
 ## CLI
 
@@ -83,5 +83,5 @@ Architecture: [ARCHITECTURE.md](ARCHITECTURE.md) · Scope:
 
 ## Privacy and licensing
 
-Files never leave the user's machine. The web build makes no network requests.
-Source is licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+The browser downloads the workbench when you open the site. The workbench parses and converts calendars locally, without uploading your files.
+The source is available under the [Apache License 2.0](LICENSE).
