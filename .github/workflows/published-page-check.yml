@@ -1,0 +1,79 @@
+name: Published page check
+on:
+  push:
+    branches: [verify/page-info-16fe9cd6b]
+permissions: {}
+jobs:
+  browser:
+    if: github.repository_id == '1492901801' && github.actor_id == '324560549' && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    env:
+      ZAKRUOR_BASE_URL: https://styayur.github.io/zakruor/
+    steps:
+      - run: |
+          pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          python - <<'PYCODE'
+          from playwright.sync_api import sync_playwright,expect
+          import hashlib
+          import os
+          url=os.environ["ZAKRUOR_BASE_URL"]
+          sha='16fe9cd6bd22d1996986ad14fbabb61a218701cf'
+          with sync_playwright() as pw:
+           b=pw.chromium.launch()
+           for width in [1280,375]:
+            p=b.new_page(viewport=dict(width=width,height=840),locale='zh-CN')
+            r=p.goto(url)
+            assert r.ok
+            import json
+            assert r.ok
+            info=p.request.get(url+'source-info.json',headers={'Cache-Control':'no-cache'}).json()
+            assert info['commit']==sha and info['indexSha256']==hashlib.sha256(r.body()).hexdigest()
+            expect(p.locator('#empty-note')).to_contain_text('review exclusions before export')
+            p.locator('#open-info').click()
+            dialog=p.locator('#info-dialog')
+            expect(dialog).to_be_visible()
+            expect(dialog).to_contain_text('Lossy output is blocked by default')
+            expect(dialog).to_contain_text('Check downloads for private details')
+            for text,doc in [('time and recurrence','time-semantics'),('jCal compatibility','jcal')]:
+             link=dialog.get_by_role('link',name=text,exact=True)
+             link.scroll_into_view_if_needed()
+             expect(link).to_have_attribute('href','https://github.com/styayur/zakruor/blob/v1.0.0/docs/engineering/'+doc+'.md')
+             assert link.evaluate('e=>e.getBoundingClientRect().right<=innerWidth+1')
+            assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+            p.keyboard.press('Escape')
+            expect(dialog).to_be_hidden()
+            p.locator('#sample-ics').press('Enter')
+            p.locator('[data-tab=events]').click()
+            p.locator('#find-event').fill('weekly sync')
+            expect(p.locator('#matches')).to_contain_text('Sample weekly sync')
+            expect(p.locator('.event-card')).to_have_count(1)
+            def download_bytes(selector):
+             with p.expect_download() as item:
+              p.locator(selector).click()
+             return item.value.path().read_bytes()
+            source=download_bytes('#restore-btn')
+            report=json.loads(download_bytes('#report-btn'))
+            assert b'BEGIN:VCALENDAR' in source and hashlib.sha256(source).hexdigest()==report['input']['sha256']
+            p.locator('[data-tab=convert]').click()
+            expect(p.locator('#allow-lossy')).not_to_be_checked()
+            p.locator('#run-convert').click()
+            expect(p.locator('#panel-convert')).to_contain_text('structurally equivalent')
+            assert json.loads(download_bytes('#download-artifact'))[0][0]=='vcalendar'
+            p.locator('#sample-bundle').click()
+            p.locator('[data-tab=convert]').click()
+            expect(p.locator('#download-bundle-ics')).to_have_count(0)
+            expect(p.locator('#panel-convert')).to_contain_text('BUNDLE_LOSSY_BLOCKED')
+            p.locator('#authorize-loss').click()
+            ics=download_bytes('#download-bundle-ics')
+            assert b'X-PURQIEK-BUNDLE:purqiek-discovery/1' in ics and b'token=' not in ics and b'webcal://' not in ics
+            p.locator('#clear-btn').click()
+            expect(p.locator('#workspace')).to_be_hidden()
+            print(width,sha,'versioned guides, event search, original digest, jCal and guarded sample bundle OK')
+
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+            print(width,sha,'PASS')
+            p.close()
+           b.close()
+          PYCODE
