@@ -1,4 +1,4 @@
-# Zakruor candidate guide
+# Zakruor SDK and migration guide
 
 ## API and compatibility
 
@@ -24,6 +24,11 @@ Regenerate legacy variadic jCal from the stored ICS. The stream contains three-f
 Run `npm run typecheck`, `npm test` and `npm run build`. Install Python icalendar and dateutil in the local virtual environment. Run `npm run test:crosscheck`, `node tools/jcal-crosscheck.mjs`, `node tools/time-crosscheck.mjs`, `node tools/installed-smoke.mjs`, `npm run bench` and `npm run e2e`. The installed test creates a disposable consumer directory, uses the tarball and invokes a CLI process. Optional arguments select an already built SDK tarball and extracted CLI script. Python readers can disagree on custom zones and encoded or multi-valued fields. Review the saved per-field differences.
 
 ## Testing and release
+
+For the published version, see [v1.0.0 downloads](https://github.com/styayur/zakruor/releases/tag/v1.0.0)
+and the [later reader comparison](../acceptance/rc2/z13-adjudication.md).
+The instructions below document the earlier candidate and its release gates.
+The version number and open checks refer to that candidate.
 
 Use the committed npm lock with `npm ci`. Run strict checks, the Vitest corpus, builds, license audit, secret scan, npm audit and Playwright on the candidate commit. Pin checks to that commit. Package to a fresh directory with `npm run package:release -- --candidate` and verify each digest in `release/candidate/SHA256SUMS.txt`. Keep existing releases intact. The candidate still uses the source version 0.1.0. Never distribute it as the public Genesis or as a stable release.
 

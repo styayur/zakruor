@@ -16,7 +16,7 @@
 
 ## SDK
 
-SDK 可在浏览器和 Node.js 中运行。下载发行版中的 SDK，在本地安装。示例中的 `file` 为浏览器 File 对象。
+SDK 可在浏览器和 Node.js 中运行。下载发行版中的 SDK，在本地安装。示例中的 `file` 是浏览器的 `File` 对象。请保留原始字节并将其传给 `restoreOriginal`。解析成功时可从结果中取得字节副本和哈希值。从 jCal 转回 ICS 无法保证逐字节还原。
 
 ```bash
 npm install ./zakruor-sdk-v1.0.0.tgz
@@ -34,12 +34,17 @@ if (converted.ok && converted.verification.equivalent) {
   console.log(converted.output);
 }
 
-const restored = restoreOriginal(bytes); // original bytes, same SHA-256
+const restored = restoreOriginal(bytes);
+if (restored.ok && restored.bytes) {
+  console.log(restored.bytes.length, restored.sha256);
+} else {
+  console.warn(restored.diagnostics);
+}
 ```
 
 ## 命令行
 
-解压 CLI，在 `zakruor.js` 所在目录用自己的文件运行。默认拒绝覆盖输入文件，除非明确传入 `--force`。
+使用 Node.js 20.19 或更高版本。解压 CLI，在 `zakruor.js` 所在目录用自己的文件运行。默认拒绝覆盖输入文件，除非明确传入 `--force`。
 
 ```bash
 node zakruor.js inspect event.ics
@@ -50,6 +55,10 @@ node zakruor.js import-discovery bundle.json --to-ics reviewed.ics
 ```
 
 退出码 `0` 表示成功，`1` 表示校验出错，`2` 表示命令用法有误，`3` 表示转换或导入被阻止，`4` 表示程序内部错误，`5` 表示读写出错。
+
+## 本地开发
+
+在仓库根目录运行 `npm ci` 和 `npm run build`。构建会生成 SDK、命令行工具及 `dist-web/` 静态站点。浏览器测试需要这个站点，独立解析器交叉检查需要 SDK。详见[贡献指南](CONTRIBUTING.md)。
 
 ## 隐私与许可
 
