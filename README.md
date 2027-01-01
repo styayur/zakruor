@@ -14,7 +14,9 @@ Inspect and search local calendars by title, location or UID. Review monthly and
 
 ## Install and use the SDK
 
-Download the SDK tarball from [v1.0.0](https://github.com/styayur/zakruor/releases/tag/v1.0.0). The example uses a browser File named `file`.
+Download the SDK tarball from [v1.0.0](https://github.com/styayur/zakruor/releases/tag/v1.0.0). The example uses a browser `File` named `file`. Keep its original bytes.
+`restoreOriginal` takes those bytes as input and returns a copy and its hash
+when parsing succeeds. Converting back from jCal cannot guarantee byte-for-byte recovery.
 
 ```bash
 npm install ./zakruor-sdk-v1.0.0.tgz
@@ -32,14 +34,19 @@ if (converted.ok && converted.verification.equivalent) {
   console.log(converted.output);
 }
 
-const restored = restoreOriginal(bytes); // original bytes, same SHA-256
+const restored = restoreOriginal(bytes);
+if (restored.ok && restored.bytes) {
+  console.log(restored.bytes.length, restored.sha256);
+} else {
+  console.warn(restored.diagnostics);
+}
 ```
 
 The SDK runs in browsers and Node.js. The published build uses no Node-only APIs.
 
 ## CLI
 
-Unzip the CLI archive from the same release. Run these commands beside `zakruor.js` with your own input files. Lossy conversion is blocked by default. Preserved fields may be uninterpreted. Floating and zoned times do not imply a UTC instant.
+Use Node.js 20.19 or later. Unzip the CLI archive from the same release. Run these commands beside `zakruor.js` with your own input files. Lossy conversion is blocked by default. Preserved fields may be uninterpreted. Floating and zoned times do not imply a UTC instant.
 
 ```bash
 node zakruor.js inspect event.ics
@@ -69,17 +76,16 @@ npm run build:web   # writes dist-web/
 npm ci
 npm run typecheck
 npm test                 # Vitest
-npm run build:sdk
-python -m venv .venv && .venv/Scripts/python -m pip install icalendar  # or bin/python
+npm run build            # builds the SDK for cross-checks and dist-web/ for preview
+python -m venv .venv
+# On Windows use .venv/Scripts/python.exe instead of .venv/bin/python
+.venv/bin/python -m pip install icalendar
 npm run test:crosscheck  # independent Python parser cross-check
 npx playwright install chromium
 npm run e2e              # real Chromium against a local preview
-npm run build
 ```
 
-Architecture: [ARCHITECTURE.md](ARCHITECTURE.md) · Scope:
-[docs/SCOPE.md](docs/SCOPE.md) · Decisions: [docs/adr](docs/adr) · Security:
-[SECURITY.md](SECURITY.md) · Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
+[Architecture](ARCHITECTURE.md) · [Version 1 API and migration](docs/engineering/candidate.md) · [Historical v0.1.0 scope](docs/SCOPE.md) · [Decisions](docs/adr) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
 ## Privacy and licensing
 

@@ -1,8 +1,8 @@
-# Candidate security and privacy
-
-See the [security and migration notes](docs/engineering/candidate.md). Review raw calendar content locally before sharing any evidence. The original bytes and generated projections have different privacy guarantees.
-
 # Security policy
+
+Review calendar data locally before sharing a report. The original file, diagnostics
+and converted calendars can all contain private event details. See the
+[version 1 migration guide](docs/engineering/candidate.md).
 
 ## Reporting
 
@@ -46,7 +46,15 @@ and attacks that require modifying the user's local build.
 - CI runs type checking, unit tests, independent-parser cross-check, real
   Chromium E2E, license audit, secret pattern scan and CodeQL.
 
-## Known limitations
+## Known limitations in v0.1.0
+
+For v1.0.0, see the [time rules](docs/engineering/time-semantics.md) and
+[field-level checks](docs/acceptance/rc2/z13-adjudication.md). Version 1 supports
+bounded monthly and yearly expansion and uses supported `VTIMEZONE` definitions
+from the file for daylight saving transitions. It never substitutes a system
+time zone database.
+
+The earlier v0.1.0 release had the following limits.
 
 - No IANA time zone database; VTIMEZONE is preserved, not expanded across DST.
 - Recurrence expansion supports DAILY/WEEKLY only; complex rules are preserved
