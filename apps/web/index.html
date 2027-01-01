@@ -43,7 +43,7 @@
             <button class="btn" id="sample-ics">Sample ICS</button>
             <button class="btn" id="sample-bundle">Sample bundle</button>
           </div>
-          <p class="dz-note">Everything stays in this tab. No uploads, no accounts.</p>
+          <p class="dz-note">Files are processed in this tab. No uploads, no accounts.</p>
         </div>
         <input type="file" id="file-input" accept=".ics,.json,.ical,text/calendar,application/json" hidden />
       </section>
@@ -73,7 +73,7 @@
         <div id="panel-diagnostics" class="panel" hidden></div>
         <div id="panel-convert" class="panel" hidden></div>
       </section>
-      <p class="empty-note" id="empty-note">Local-only processing. Nothing leaves your browser.</p>
+      <p class="empty-note" id="empty-note">Try Sample ICS to preview events, or Sample bundle to review exclusions before export.</p>
     </main>
 
     <dialog id="info-dialog">
@@ -81,7 +81,7 @@
         <h2>zakruor <span class="version">v1.0.0 · Stable</span></h2>
         <button class="icon-btn" id="close-info" aria-label="Close">✕</button>
       </div>
-      <p class="dialog-lede">An auditable, local-first calendar data interoperability engine. It inspects iCalendar, preserves original bytes, explains what it understands, and converts to jCal without inventing data.</p>
+      <p class="dialog-lede">Choose Components to search calendar events by title, location or UID. Use Original to save the input bytes. Converted files can differ from the original.</p>
       <div class="dialog-grid">
         <div>
           <h3>Supported in v1.0.0</h3>
@@ -96,14 +96,14 @@
         <div>
           <h3>Scope and limits</h3>
           <ul>
-            <li>Preserved data is not proof that another calendar understands it</li>
+            <li>Lossy output is blocked by default. Review exclusions before allowing it.</li>
             <li>No CalDAV, OAuth, cloud sync or JSCalendar conversion</li>
-            <li>No IANA time zone database; VTIMEZONE is preserved</li>
-            <li>Exact support matrix in docs/SCOPE.md</li>
+            <li>Time zone calculations use definitions in your file. The workbench has no IANA database.</li>
+            <li>See the v1.0.0 guides for <a href="https://github.com/styayur/zakruor/blob/v1.0.0/docs/engineering/time-semantics.md" target="_blank" rel="noreferrer">time and recurrence</a> and <a href="https://github.com/styayur/zakruor/blob/v1.0.0/docs/engineering/jcal.md" target="_blank" rel="noreferrer">jCal compatibility</a>. Other apps may ignore preserved fields.</li>
           </ul>
         </div>
       </div>
-      <p class="dialog-foot">Privacy: files are processed in this tab only. The site has no backend, telemetry or analytics. <a href="https://github.com/styayur/zakruor" target="_blank" rel="noreferrer">Source</a> · Apache-2.0</p>
+      <p class="dialog-foot">Privacy: files are processed in this tab only. The site has no backend, telemetry or analytics. Check downloads for private details before sharing. <a href="https://github.com/styayur/zakruor" target="_blank" rel="noreferrer">Source</a> · Apache-2.0</p>
     </dialog>
 
     <script type="module" src="./src/main.ts"></script>
